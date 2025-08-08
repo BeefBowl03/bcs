@@ -435,6 +435,7 @@ quantity-input + .product-info__add-button {
   .product-details .disclosure__content {
     padding-bottom: calc(8 * var(--space-unit));
   }
+<<<<<<< HEAD
 }
 
 .shipping-options {
@@ -520,3 +521,6 @@ margin-bottom: 2px;
   display: inline-block;
 }
 
+=======
+}
+>>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35

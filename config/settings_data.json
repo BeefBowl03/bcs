@@ -13,19 +13,34 @@
     "text_color": "#2a2b2a",
     "link_color": "#2a2b2a",
     "star_color": "#ff9f1c",
+<<<<<<< HEAD
     "button_bg_color": "#2478cc",
     "button_text_color": "#ffffff",
     "button_alt_bg_color": "#ffffff",
     "button_alt_text_color": "#2478cc",
+=======
+    "button_bg_color": "#ff580d",
+    "button_text_color": "#ffffff",
+    "button_alt_bg_color": "#ffffff",
+    "button_alt_text_color": "#2a2b2a",
+>>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
     "color_scheme_1_bg": "#f4f4f4",
     "color_scheme_1_bg_grad": "linear-gradient(180deg, rgba(244, 244, 244, 1), rgba(244, 244, 244, 1) 100%)",
     "color_scheme_1_heading": "#2a2b2a",
     "color_scheme_1_text": "#2a2b2a",
+<<<<<<< HEAD
     "color_scheme_1_btn_bg": "#2478cc",
     "color_scheme_2_bg": "#2a2b2a",
     "color_scheme_2_bg_grad": "linear-gradient(225deg, rgba(51, 59, 67, 0.88) 8%, rgba(41, 47, 54, 1) 56%, rgba(20, 20, 20, 1) 92%)",
     "color_scheme_2_heading": "#ff580d",
     "color_scheme_2_btn_bg": "#2478cc",
+=======
+    "color_scheme_1_btn_bg": "#ff580d",
+    "color_scheme_2_bg": "#2a2b2a",
+    "color_scheme_2_bg_grad": "linear-gradient(225deg, rgba(51, 59, 67, 0.88) 8%, rgba(41, 47, 54, 1) 56%, rgba(20, 20, 20, 1) 92%)",
+    "color_scheme_2_heading": "#ff580d",
+    "color_scheme_2_btn_bg": "#ff580d",
+>>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
     "color_scheme_3_bg": "#ff580d",
     "color_scheme_3_bg_grad": "linear-gradient(46deg, rgba(234, 73, 0, 1) 8%, rgba(234, 73, 0, 1) 32%, rgba(255, 88, 13, 0.88) 92%)",
     "color_scheme_3_heading": "#ffffff",
@@ -46,7 +61,11 @@
     "max_page_width": 1260,
     "section_gap": "48",
     "input_button_border_width": "2",
+<<<<<<< HEAD
     "input_button_border_radius": 0,
+=======
+    "input_button_border_radius": 26,
+>>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
     "slider_show_arrows": "hover",
     "slider_button_style": "btn--secondary",
     "drawer_border_radius": 16,
