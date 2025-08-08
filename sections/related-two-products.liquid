@@ -1,0 +1,50 @@
+{% comment %}
+  Custom Related Products (2 only) with "Choose Options"
+{% endcomment %}
+
+<div class="related-two-products">
+  <h3>You may also need:</h3>
+  <div class="related-two-products_grid">
+    {% assign recommendations = recommendations.products | slice: 0, 2 %}
+
+    {% for product in recommendations %}
+      <div class="related-two-products_item">
+        <div class="related-two-products_image">
+          <a href="{{ product.url }}">
+            {{ product.featured.image | image_url: width: 200 | image_tag }}
+          </a>
+        </div>
+        <div class="related-two-products_info">
+          <h4>{{ product.title }}</h4>
+          <p class="vendor">{{ product.vendor }}</p>
+          <p class="price">
+            {% render 'price', product: product %}
+          </p>
+
+          {% if product.selected_or_first_available_variant.inventory_quantity > 0 %}
+            <p class="stock in-stock">
+              In Stock ({{ product.selected_or_first_available_variant.inventory_quantity }} units)
+            </p>
+          {% else %}
+            <p class="stock out-of-stock">Out of stock</p>
+          {% endif %}
+
+          <a href="{{ product.url }}" class="btn btn--secondary">Choose Options</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Related Two Products",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Related Two Products",
+      "category": "Products"
+    }
+  ]
+}
+{% endschema %}
