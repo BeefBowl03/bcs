@@ -31,41 +31,9 @@
   if product_not_for_sale and product.has_only_default_variant
     assign always_open_quickbuy = true
   endif
-<<<<<<< HEAD
   assign variant = product.selected_or_first_available_variant
   assign stock = variant.inventory_quantity
   assign first_collection = product.collections | first
--%}
-
-<div
-  class="card card--row card--related border rounded p-4 bg-white flex items-center gap-4"
-  {% if id %}
-    id="{{ id }}"
-  {% endif %}
->
-  <!-- Product Image -->
-  <div class="card__media" style="flex-shrink: 0;">
-    {% if product.featured_media %}
-      <a href="{{ product.url }}">
-        <img
-          src="{{ product.featured_media | image_url: width: 80 }}"
-          alt="{{ product.featured_media.alt | escape }}"
-          style="max-width:80px; border-radius: 4px; border: 1px solid #ddd;"
-        >
-      </a>
-    {% else %}
-      {{ 'image' | placeholder_svg_tag: 'media_placeholder dark' }}
-    {% endif %}
-  </div>
-
-  <!-- Product Info -->
-  <div class="card__info" style="flex-grow: 1;">
-    {% if first_collection %}
-      <p class="text-sm text-gray-500 mb-1">{{ first_collection.title }}</p>
-    {% endif %}
-
-    <p class="h6 mb-1">
-=======
 -%}
 
 <div class="card card--row card--related {{ classes }} relative flex"{% if id %} id="{{ id }}"{% endif %}>
@@ -85,74 +53,11 @@
 
   <div class="card__info">
     <p class="h6 regular-text mt-2 mb-1">
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
       <a href="{{ product.url }}" class="card-link text-current">
         {{ product.title | escape }}
       </a>
     </p>
 
-<<<<<<< HEAD
-    <!-- Price and Discount -->
-    <p class="font-bold mb-1">
-      {{ product.price | money }}
-      {% if product.compare_at_price > product.price %}
-        <span style="background: #d4f7d4; color: green; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; margin-left: 10px;">
-          {{
-            100
-            | times: product.compare_at_price
-            | minus: product.price
-            | divided_by: product.compare_at_price
-            | round
-          -}}
-          % Discount
-        </span>
-      {% endif %}
-    </p>
-
-    <!-- Stock Message with Dot -->
-    {% if variant.available %}
-      {% if stock > 20 %}
-        <p style="color: green; font-size: 0.85rem;">
-          <span
-            style="display:inline-block;width:8px;height:8px;background:green;border-radius:50%;margin-right:6px;"
-          ></span>
-          In stock ({{ stock }} units)
-        </p>
-      {% elsif stock > 0 %}
-        <p style="color: orange; font-size: 0.85rem;">
-          <span
-            style="display:inline-block;width:8px;height:8px;background:orange;border-radius:50%;margin-right:6px;"
-          ></span>
-          Low stock ({{ stock }} units)
-        </p>
-      {% else %}
-        <p style="color: red; font-size: 0.85rem;">
-          <span
-            style="display:inline-block;width:8px;height:8px;background:red;border-radius:50%;margin-right:6px;"
-          ></span>
-          Out of stock
-        </p>
-      {% endif %}
-    {% else %}
-      <p style="color: red; font-size: 0.85rem;">
-        <span
-          style="display:inline-block;width:8px;height:8px;background:red;border-radius:50%;margin-right:6px;"
-        ></span>
-        Out of stock
-      </p>
-    {% endif %}
-  </div>
-
-  <!-- Choose Options Button -->
-  <div class="card__button" style="flex-shrink: 0; align-self: center;">
-    <a href="{{ product.url }}" class="btn btn--secondary btn--sm" style="white-space: nowrap;">
-      {% if product.has_only_default_variant and product_not_for_sale == false %}
-        {{ 'products.product.add_to_cart' | t }}
-      {% else %}
-        {{ 'products.product.choose_options' | t }}
-      {% endif %}
-    </a>
-=======
     {%- render 'price', product: product -%}
 
     {%- unless disable_quickbuy or settings.enable_quick_add == false -%}
@@ -207,6 +112,5 @@
         {% render 'icon-close' %}
       </button>
     {%- endif -%}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
   </div>
 </div>

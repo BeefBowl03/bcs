@@ -14,7 +14,6 @@
       "blocks": {
         "vendor-sku": {
           "type": "vendor-sku",
-<<<<<<< HEAD
           "settings": {
             "show_vendor": true,
             "show_sku": true,
@@ -92,91 +91,15 @@
             "heading": "You may also need:",
             "products_to_show": 2,
             "layout": "list"
-=======
-          "settings": {}
-        },
-        "product-labels": {
-          "type": "product-labels",
-          "settings": {}
-        },
-        "title": {
-          "type": "title",
-          "settings": {}
-        },
-        "price": {
-          "type": "price",
-          "settings": {}
-        },
-        "divider-0": {
-          "type": "divider",
-          "settings": {}
-        },
-        "variant-picker": {
-          "type": "variant-picker",
-          "settings": {}
-        },
-        "divider-1": {
-          "type": "divider",
-          "settings": {}
-        },
-        "buy-buttons": {
-          "type": "buy-buttons",
-          "settings": {}
-        },
-        "message-1": {
-          "type": "message",
-          "settings": {
-            "icon": "clock",
-            "title": "<p><strong>Popular right now<br/></strong>Lots of people have looked at this recently</p>",
-            "show_over_media": true,
-            "visibility_duration": 4
-          }
-        },
-        "message-2": {
-          "type": "message",
-          "settings": {
-            "icon": "price_tag",
-            "title": "<p><strong>Selling fast!<br/></strong>Grab yours while you can</p>",
-            "show_over_media": true,
-            "visibility_duration": 5
-          }
-        },
-        "collapsible-content-1": {
-          "type": "collapsible-content",
-          "settings": {
-            "heading": "Care information",
-            "icon": "heart",
-            "text": "<p>Display general product information or specific product information using metafields.</p>"
-          }
-        },
-        "collapsible-content-2": {
-          "type": "collapsible-content",
-          "settings": {
-            "heading": "Delivery and Shipping",
-            "icon": "truck",
-            "text": "<p>Add some general information about your delivery and shipping policies.</p>"
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
           }
         },
         "share": {
           "type": "share",
-<<<<<<< HEAD
           "disabled": true,
           "settings": {
             "show_twitter": true,
             "show_facebook": true,
             "show_pinterest": true
-=======
-          "settings": {}
-        },
-        "message-3": {
-          "type": "message",
-          "settings": {
-            "icon": "none",
-            "title": "<p>Add a stand out message for your customers</p>",
-            "close": "once",
-            "show_over_media": false
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
           }
         }
       },
@@ -185,15 +108,11 @@
         "product-labels",
         "title",
         "price",
-<<<<<<< HEAD
         "inventory_status_6db9T4",
-=======
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
         "divider-0",
         "variant-picker",
         "divider-1",
         "buy-buttons",
-<<<<<<< HEAD
         "complementary_feenWr",
         "share"
       ],
@@ -224,18 +143,6 @@
         "bg_color": "#f4f4f4",
         "enable_media_grouping": false,
         "media_grouping_option": "Color,Colour,Couleur,Farbe"
-=======
-        "message-1",
-        "message-2",
-        "collapsible-content-1",
-        "collapsible-content-2",
-        "share",
-        "message-3"
-      ],
-      "settings": {
-        "sticky_atc_panel": true,
-        "border_color": "#eeeeee"
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
       }
     },
     "details": {
@@ -243,7 +150,6 @@
       "blocks": {
         "highlight-text": {
           "type": "highlight-text",
-<<<<<<< HEAD
           "settings": {
             "title": "Description",
             "text": "{{ product.description }}"
@@ -261,20 +167,10 @@
           "settings": {
             "icon": "image",
             "open": false
-=======
-          "settings": {}
-        },
-        "tabs": {
-          "type": "tabs",
-          "settings": {
-            "style": "collapsible",
-            "show_description": true
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
           }
         },
         "payment-methods": {
           "type": "payment-methods",
-<<<<<<< HEAD
           "disabled": true,
           "settings": {
             "title": "Payment & Security",
@@ -284,24 +180,16 @@
             "title2": "",
             "text2": ""
           }
-=======
-          "settings": {}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
         }
       },
       "block_order": [
         "highlight-text",
-<<<<<<< HEAD
         "custom-features-benefits",
         "custom-specifications",
-=======
-        "tabs",
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
         "payment-methods"
       ],
       "settings": {}
     },
-<<<<<<< HEAD
     "product_list_nqMrCc": {
       "type": "product-list",
       "name": "Product list",
@@ -324,20 +212,15 @@
         "button_style": "btn btn--primary"
       }
     },
-=======
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
     "product-features": {
       "type": "product-features",
       "blocks": {
         "product-features-feature-0": {
           "type": "feature",
           "settings": {
-<<<<<<< HEAD
             "heading": "Feature name",
             "text": "<p>Add some text describing the product feature.</p>",
             "content_align": "text-start",
-=======
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
             "hotspot_x": 28,
             "hotspot_y": 38
           }
@@ -345,12 +228,9 @@
         "product-features-feature-1": {
           "type": "feature",
           "settings": {
-<<<<<<< HEAD
             "heading": "Feature name",
             "text": "<p>Add some text describing the product feature.</p>",
             "content_align": "text-start",
-=======
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
             "hotspot_x": 60,
             "hotspot_y": 29
           }
@@ -358,12 +238,9 @@
         "product-features-feature-2": {
           "type": "feature",
           "settings": {
-<<<<<<< HEAD
             "heading": "Feature name",
             "text": "<p>Add some text describing the product feature.</p>",
             "content_align": "text-start",
-=======
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
             "hotspot_x": 73,
             "hotspot_y": 54
           }
@@ -371,12 +248,9 @@
         "product-features-feature-3": {
           "type": "feature",
           "settings": {
-<<<<<<< HEAD
             "heading": "Feature name",
             "text": "<p>Add some text describing the product feature.</p>",
             "content_align": "text-start",
-=======
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
             "hotspot_x": 50,
             "hotspot_y": 66
           }
@@ -388,13 +262,9 @@
         "product-features-feature-2",
         "product-features-feature-3"
       ],
-<<<<<<< HEAD
       "disabled": true,
       "settings": {
         "product": "",
-=======
-      "settings": {
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
         "show_content": true,
         "layout": "text_first",
         "text_align": "text-center",
@@ -402,16 +272,12 @@
         "heading_size": "h1",
         "enlarge_text": false,
         "title": "Product features",
-<<<<<<< HEAD
         "description": "<p>Use this section to highlight specific product features to your customers.</p>",
         "button_label": "",
         "button_link": "",
         "hotspot_color": "#070707",
         "color_scheme": "none",
         "button_style": "btn btn--primary"
-=======
-        "description": "<p>Use this section to highlight specific product features to your customers.</p>"
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
       }
     },
     "product-comparison-grid": {
@@ -419,15 +285,11 @@
       "blocks": {
         "comparison-product-1": {
           "type": "product",
-<<<<<<< HEAD
           "settings": {
             "show_image": true,
             "show_title": true,
             "show_button": true
           }
-=======
-          "settings": {}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
         },
         "comparison-vendor-2": {
           "type": "vendor",
@@ -439,14 +301,10 @@
         },
         "comparison-description-4": {
           "type": "description",
-<<<<<<< HEAD
           "settings": {
             "truncate_description": false,
             "words_to_show": 20
           }
-=======
-          "settings": {}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
         }
       },
       "block_order": [
@@ -455,7 +313,6 @@
         "comparison-price-3",
         "comparison-description-4"
       ],
-<<<<<<< HEAD
       "disabled": true,
       "settings": {
         "heading": "Product comparison grid",
@@ -471,16 +328,12 @@
         "color_scheme": "none",
         "highlight_row": false
       }
-=======
-      "settings": {}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
     },
     "collection-list": {
       "type": "collection-list",
       "blocks": {
         "collection-list-collection-1": {
           "type": "collection",
-<<<<<<< HEAD
           "settings": {
             "collection": ""
           }
@@ -514,29 +367,6 @@
           "settings": {
             "collection": ""
           }
-=======
-          "settings": {}
-        },
-        "collection-list-collection-2": {
-          "type": "collection",
-          "settings": {}
-        },
-        "collection-list-collection-3": {
-          "type": "collection",
-          "settings": {}
-        },
-        "collection-list-collection-4": {
-          "type": "collection",
-          "settings": {}
-        },
-        "collection-list-collection-5": {
-          "type": "collection",
-          "settings": {}
-        },
-        "collection-list-collection-6": {
-          "type": "collection",
-          "settings": {}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
         }
       },
       "block_order": [
@@ -547,7 +377,6 @@
         "collection-list-collection-5",
         "collection-list-collection-6"
       ],
-<<<<<<< HEAD
       "disabled": true,
       "settings": {
         "title": "Our Collections",
@@ -561,13 +390,6 @@
         "show_border": true,
         "color_scheme": "none",
         "full_width": true
-=======
-      "settings": {
-        "title": "Our Collections",
-        "heading_align": "text-start",
-        "layout": "carousel",
-        "card_size": "medium"
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
       }
     },
     "image-banner": {
@@ -575,7 +397,6 @@
       "blocks": {
         "image-banner-heading": {
           "type": "heading",
-<<<<<<< HEAD
           "settings": {
             "heading": "Image banner",
             "heading_size": "h1",
@@ -599,17 +420,6 @@
             "button_2_link": "",
             "button_2_style": "btn btn--primary"
           }
-=======
-          "settings": {}
-        },
-        "image-banner-text": {
-          "type": "text",
-          "settings": {}
-        },
-        "image-banner-button": {
-          "type": "button",
-          "settings": {}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
         }
       },
       "block_order": [
@@ -617,7 +427,6 @@
         "image-banner-text",
         "image-banner-button"
       ],
-<<<<<<< HEAD
       "disabled": true,
       "settings": {
         "url": "",
@@ -634,19 +443,10 @@
         "tint_color": "#000000",
         "tint_opacity": 40,
         "prevent_animation": false
-=======
-      "settings": {
-        "height_mode": "fixed",
-        "fixed_height_desktop": 640,
-        "fixed_height_mobile": 480,
-        "mobile_stacked": false,
-        "full_width": false
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
       }
     },
     "recommendations": {
       "type": "product-recommendations",
-<<<<<<< HEAD
       "disabled": true,
       "settings": {
         "heading": "You may also like",
@@ -656,18 +456,12 @@
         "card_size": "small",
         "products_to_show": 8
       }
-=======
-      "settings": {}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
     }
   },
   "order": [
     "main",
     "details",
-<<<<<<< HEAD
     "product_list_nqMrCc",
-=======
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
     "product-features",
     "product-comparison-grid",
     "collection-list",

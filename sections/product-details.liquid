@@ -3,7 +3,6 @@
   {%- for block in section.blocks -%}
     {%- if block.settings.show_reviews and block.settings.custom_reviews == blank and block.type == 'tabs' -%}
       <script>
-<<<<<<< HEAD
         document.addEventListener(
           'DOMContentLoaded',
           () => {
@@ -16,16 +15,6 @@
           },
           { once: true }
         );
-=======
-        document.addEventListener('DOMContentLoaded', () => {
-          if (document.getElementById('shopify-product-reviews')) {
-            const link = document.createElement('link');
-            link.rel = "stylesheet";
-            link.href = "{{ 'reviews.css' | asset_url }}";
-            document.body.appendChild(link);
-          }
-        }, { once: true });
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
       </script>
     {%- elsif block.type == 'highlight-text' and found_highlight_text == false -%}
       <link rel="stylesheet" href="{{ 'product-highlights.css' | asset_url }}" media="print" onload="this.media='all'">
@@ -199,16 +188,12 @@
 
                 {%- if block.settings.style == 'collapsible' and prevent_tab_render == false -%}
                   <details-disclosure>
-<<<<<<< HEAD
                     <details
                       class="disclosure disclosure--row"
                       {% if first_tab_rendered == false and block.settings.open_first %}
                         open
                       {% endif %}
                     >
-=======
-                    <details class="disclosure disclosure--row"{% if first_tab_rendered == false and block.settings.open_first %} open{% endif %}>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                       <summary>
                         <div class="flex justify-between items-center">
                           <h2 class="disclosure__title h5 mb-0">{{ title }}</h2>
@@ -225,19 +210,11 @@
                         <div class="disclosure__content{% unless i == "4" %} rte product-description{% endunless %}">
                           {%- if forloop.first and block.settings.show_description -%}
                             {{ product.description }}
-<<<<<<< HEAD
                           {%- elsif i == '4' and specification != blank -%}
                             <ul class="product-spec">
                               {{ specification }}
                             </ul>
                           {%- elsif i == '5' and block.settings.show_reviews -%}
-=======
-                          {%- elsif i == "4"  and specification != blank -%}
-                            <ul class="product-spec">
-                              {{ specification }}
-                            </ul>
-                          {%- elsif i == "5" and block.settings.show_reviews -%}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                             {%- if block.settings.custom_reviews == blank -%}
                               <div class="spr-reviews" id="shopify-product-reviews" data-id="{{ product.id }}">
                                 {{ product.metafields.spr.reviews }}
@@ -278,7 +255,6 @@
                       assign text_id = 'tab_' | append: i | append: '_text'
                       assign page_id = 'tab_' | append: i | append: '_page'
                     -%}
-<<<<<<< HEAD
                     <div
                       id="panel-{{ i }}"
                       role="tabpanel"
@@ -288,26 +264,15 @@
                         hidden
                       {% endunless %}
                     >
-=======
-                    <div id="panel-{{ i }}" role="tabpanel" tabindex="0" aria-labelledby="tab-{{ i }}"{% unless forloop.first %} hidden{% endunless %}>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                       {%- if forloop.first and block.settings.show_description -%}
                         <div class="rte product-description">
                           {{ product.description }}
                         </div>
-<<<<<<< HEAD
                       {%- elsif i == '4' and specification != blank -%}
                         <ul class="product-spec">
                           {{ specification }}
                         </ul>
                       {%- elsif i == '5' and block.settings.show_reviews -%}
-=======
-                      {%- elsif i == "4" and specification != blank -%}
-                        <ul class="product-spec">
-                          {{ specification }}
-                        </ul>
-                      {%- elsif i == "5" and block.settings.show_reviews -%}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                         {%- if block.settings.custom_reviews == blank -%}
                           <div class="spr-reviews" id="shopify-product-reviews" data-id="{{ product.id }}">
                             {{ product.metafields.spr.reviews }}
@@ -346,7 +311,6 @@
           </div>
 
         {%- when 'divider' -%}
-<<<<<<< HEAD
           <hr
             class="{{ block.settings.spacing }}{% unless block.settings.show_line %} invisible{% endunless %}"
             {{ block.shopify_attributes }}
@@ -389,37 +353,6 @@
                 <div class="text-base leading-relaxed text-gray-800 text-left">
                   {{ block.settings.text }}
                 </div>
-=======
-          <hr class="{{ block.settings.spacing }}{% unless block.settings.show_line %} invisible{% endunless %}" {{ block.shopify_attributes }}>
-
-        {%- when 'highlight-text' -%}
-          {%- liquid
-          assign last_section_index = forloop.index0 | minus: 1
-          assign next_section_index = forloop.index
-          assign last_section_was_highlight = false
-          assign next_section_is_highlight = false
-          
-          if last_section_index > -1 and section.blocks[last_section_index].type == 'highlight-text'
-          assign last_section_was_highlight = true
-          endif
-          
-          if section.blocks[next_section_index].type == 'highlight-text'
-          assign next_section_is_highlight = true
-          endif
-          -%}
-          
-          {%- if last_section_was_highlight == false and next_section_is_highlight -%}
-            <div class="product-details__block product-details__highlight-grid grid sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
-            {%- endif -%}
-            
-          {%- if block.settings.title != blank or block.settings.text != blank -%}
-            <div class="{% unless last_section_was_highlight or next_section_is_highlight %}product-details__block {% endunless %}product-details__highlight text-center" {{ block.shopify_attributes }}>
-              {%- if block.settings.title != blank -%}
-                <p class="h4">{{- block.settings.title | escape -}}</p>
-              {%- endif -%}
-              {%- if block.settings.text != blank -%}
-                <div class="rte large-text">{{ block.settings.text }}</div>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
               {%- endif -%}
             </div>
           {%- endif -%}
@@ -428,7 +361,6 @@
             </div>
           {%- endif -%}
 
-<<<<<<< HEAD
         {%- when 'custom-features-benefits' -%}
           {%- assign features_benefits = product.metafields.custom.features_benefits -%}
           {%- if features_benefits != blank -%}
@@ -527,8 +459,6 @@
             </div>
           {%- endif -%}
 
-=======
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
         {%- when 'payment-methods' -%}
           <div class="product-details__block panel" {{ block.shopify_attributes }}>
             {%- if block.settings.title != blank -%}
@@ -541,7 +471,6 @@
 
             {%- if block.settings.show_payment_icons -%}
               <div class="mb-4">
-<<<<<<< HEAD
                 <ul
                   class="payment-icons flex flex-wrap"
                   role="list"
@@ -549,9 +478,6 @@
                     aria-labelledby="payment-methods-title"
                   {% endif %}
                 >
-=======
-                <ul class="payment-icons flex flex-wrap" role="list" {%- if block.settings.title1 != blank -%}aria-labelledby="payment-methods-title"{% endif %}>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                   {%- for type in shop.enabled_payment_types -%}
                     <li>{{ type | payment_type_svg_tag: class: 'payment-icon' }}</li>
                   {%- endfor -%}
@@ -568,25 +494,13 @@
             {%- endif -%}
 
             {%- if block.settings.image -%}
-<<<<<<< HEAD
               {% render 'image', image: block.settings.image, src_width: block.settings.image.width, class: 'mb-4' %}
-=======
-              {% render 'image',
-                image: block.settings.image,
-                src_width: block.settings.image.width,
-                class: "mb-4"
-              %}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
             {%- endif -%}
 
             {%- if block.settings.text2 != blank -%}
               <div class="rte mb-4">{{ block.settings.text2 }}</div>
             {%- endif -%}
           </div>
-<<<<<<< HEAD
-=======
-
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
       {%- endcase -%}
     {%- endfor -%}
   </div>
@@ -827,7 +741,6 @@
       ]
     },
     {
-<<<<<<< HEAD
       "type": "custom-features-benefits",
       "name": "Features & Benefits",
       "settings": [
@@ -884,8 +797,6 @@
       ]
     },
     {
-=======
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
       "type": "payment-methods",
       "name": "Payment methods",
       "limit": 1,

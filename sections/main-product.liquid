@@ -3,11 +3,7 @@
 {{ 'product.css' | asset_url | stylesheet_tag }}
 {{ 'product-page.css' | asset_url | stylesheet_tag }}
 
-<<<<<<< HEAD
 {%- assign messages = section.blocks | where: 'type', 'message' -%}
-=======
-{%- assign messages = section.blocks | where: "type", "message" -%}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
 {%- if messages -%}
   <script src="{{ 'product-message.js' | asset_url }}" defer="defer"></script>
   {{ 'product-message.css' | asset_url | stylesheet_tag }}
@@ -23,7 +19,6 @@
 
 {%- if product.metafields.reviews.rating.value != blank -%}
   <script>
-<<<<<<< HEAD
     document.addEventListener(
       'DOMContentLoaded',
       () => {
@@ -36,16 +31,6 @@
       },
       { once: true }
     );
-=======
-    document.addEventListener('DOMContentLoaded', () => {
-      if (document.getElementById('shopify-product-reviews')) {
-        const link = document.createElement('link');
-        link.rel = "stylesheet";
-        link.href = "{{ 'reviews.css' | asset_url }}";
-        document.body.appendChild(link);
-      }
-    }, { once: true });
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
   </script>
 {%- endif -%}
 
@@ -109,16 +94,12 @@
 {%- endstyle -%}
 
 {%- if first_3d_model -%}
-<<<<<<< HEAD
   <link
     rel="stylesheet"
     href="https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css"
     media="print"
     onload="this.media='all'"
   >
-=======
-  <link rel="stylesheet" href="https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css" media="print" onload="this.media='all'">
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
   <link rel="stylesheet" href="{{ 'model-viewer.css' | asset_url }}" media="print" onload="this.media='all'">
   <script src="{{ 'product-model.js' | asset_url }}" defer></script>
 {%- endif -%}
@@ -147,7 +128,6 @@
       {%- endif -%}
     </div>
 
-<<<<<<< HEAD
     <div
       class="product-info{% if section.settings.stick_on_scroll %} product-info--sticky{% endif %}"
       id="product-info-{{ section.id }}"
@@ -159,15 +139,6 @@
         <script src="{{ 'sticky-scroll-direction.js' | asset_url }}" defer="defer"></script>
         <sticky-scroll-direction data-min-sticky-size="md">
           <div class="product-info__sticky">
-=======
-    <div class="product-info{% if section.settings.stick_on_scroll %} product-info--sticky{% endif %}"
-         id="product-info-{{ section.id }}"
-         {% if section.settings.stick_on_scroll %}data-sticky-height-elems="#product-media,.cc-main-product + .cc-product-details .container"{% endif %}>
-      {%- if section.settings.stick_on_scroll -%}
-      <script src="{{ 'sticky-scroll-direction.js' | asset_url }}" defer="defer"></script>
-      <sticky-scroll-direction data-min-sticky-size="md">
-        <div class="product-info__sticky">
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
       {%- endif -%}
 
       {%- assign has_variant_picker = false -%}
@@ -184,7 +155,6 @@
 
           {%- when 'vendor-sku' -%}
             {%- if block.settings.show_vendor or block.settings.show_sku or block.settings.show_barcode -%}
-<<<<<<< HEAD
               <div
                 class="product-info__block product-info__block--sm product-vendor-sku text-sm"
                 {{ block.shopify_attributes }}
@@ -214,31 +184,12 @@
                     {%- elsif block.settings.show_vendor and product.collections.size > 0 -%}
                       &nbsp;|&nbsp;
                     {%- endif -%}
-=======
-              <div class="product-info__block product-info__block--sm product-vendor-sku text-sm" {{ block.shopify_attributes }}>
-                {%- if block.settings.show_vendor and product.vendor != blank -%}
-                  {%- liquid
-                    assign vendor_handle = product.vendor | handle
-                    if collections[vendor_handle].handle == vendor_handle
-                      assign vendor_url = collections[vendor_handle].url
-                    else
-                      assign vendor_url = product.vendor | url_for_vendor
-                    endif
-                  -%}
-                  <span class="product-vendor">{{ product.vendor | link_to: vendor_url }}</span>
-                {%- endif -%}
-
-                {%- if block.settings.show_sku -%}
-                  <span class="product-sku"{% if current_variant.sku == blank %} hidden{% endif %}>
-                    {%- if block.settings.show_vendor and product.vendor != blank %} &nbsp;|&nbsp; {% endif -%}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                     <span>{{ 'products.product.sku' | t }}</span>
                     <span class="product-sku__value">{{ current_variant.sku }}</span>
                   </span>
                 {%- endif -%}
 
                 {%- if block.settings.show_barcode -%}
-<<<<<<< HEAD
                   <span
                     class="product-info__barcode"
                     {% if current_variant.barcode == blank %}
@@ -254,18 +205,11 @@
                         {{ current_variant.barcode }}
                       {%- endif -%}
                     </span>
-=======
-                  <span class="product-info__barcode"{% if current_variant.barcode == blank %} hidden{% endif %}>
-                    {%- if block.settings.show_vendor or block.settings.show_sku %} &nbsp;|&nbsp; {% endif -%}
-                    <span>{{ 'products.product.barcode' | t }}</span>
-                    <span class="product-info__barcode-value">{% if current_variant.barcode %}{{ current_variant.barcode }}{% endif %}</span>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                   </span>
                 {%- endif -%}
               </div>
             {%- endif -%}
 
-<<<<<<< HEAD
           {%- when 'type' -%}
             {%- if product.type != blank -%}
               <div class="product-info__block product-info__block--sm text-sm" {{ block.shopify_attributes }}>
@@ -282,46 +226,23 @@
             {%- endif -%}
 
           {%- when 'title' -%}
-=======
-        {%- when 'type' -%}
-          {%- if product.type != blank -%}
-            <div class="product-info__block product-info__block--sm text-sm" {{ block.shopify_attributes }}>
-              {%- liquid
-                assign product_type_handle = product.type | handle
-                if collections[product_type_handle].handle == product_type_handle
-                  assign type_url = collections[product_type_handle].url
-                else
-                  assign type_url = product.type | url_for_type
-                endif
-              -%}
-              {{ product.type | link_to: type_url }}
-            </div>
-          {%- endif -%}
-
-        {%- when 'title' -%}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
             <div class="product-info__block product-info__block--sm product-info__title" {{ block.shopify_attributes }}>
               <h1 class="product-title h5">
                 {{ product.title | escape }}
 
                 {% if block.settings.show_weight %}
-<<<<<<< HEAD
                   <span
                     class="product-info__weight text-body-extra_small"
                     {% unless current_variant.weight > 0 %}
                       hidden
                     {% endunless %}
                   >
-=======
-                  <span class="product-info__weight text-body-extra_small"{% unless current_variant.weight > 0 %} hidden{% endunless %}>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                     {% if current_variant.weight > 0 %}
                       {{ current_variant.weight | weight_with_unit: current_variant.weight_unit }}
                     {% endif %}
                   </span>
                 {% endif %}
               </h1>
-<<<<<<< HEAD
 
               {%- if product.metafields.custom.main_description != blank -%}
                 <div class="product-main-description text-bold">
@@ -338,19 +259,12 @@
                 hidden
               {% endunless %}
             >
-=======
-            </div>
-
-          {%- when 'weight' -%}
-            <div class="product-info__block product-info__block--sm product-info__weight" {{ block.shopify_attributes }}{% unless current_variant.weight > 0 %} hidden{% endunless %}>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
               {% if current_variant.weight > 0 %}
                 {{ current_variant.weight | weight_with_unit: current_variant.weight_unit }}
               {% endif %}
             </div>
 
           {%- when 'barcode' -%}
-<<<<<<< HEAD
             <div
               class="product-info__block product-info__block--sm product-info__barcode text-sm"
               {{ block.shopify_attributes -}}
@@ -362,11 +276,6 @@
               <span class="product-info__barcode-value">
                 {%- if current_variant.barcode %}{{ current_variant.barcode }}{% endif -%}
               </span>
-=======
-            <div class="product-info__block product-info__block--sm product-info__barcode text-sm" {{ block.shopify_attributes }}{% if current_variant.barcode == blank %} hidden{% endif %}>
-              <span class="product-info-label">{{ 'products.product.barcode' | t }}</span>
-              <span class="product-info__barcode-value">{% if current_variant.barcode %}{{ current_variant.barcode }}{% endif %}</span>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
             </div>
 
           {%- when 'price' -%}
@@ -397,14 +306,10 @@
 
           {%- when 'rating' -%}
             {%- if product.metafields.reviews.rating.value != blank -%}
-<<<<<<< HEAD
               <div
                 class="product-info__block product-info__block--sm product-info__rating"
                 {{ block.shopify_attributes }}
               >
-=======
-              <div class="product-info__block product-info__block--sm product-info__rating" {{ block.shopify_attributes }}>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                 {% render 'rating',
                   rating_value: product.metafields.reviews.rating.value,
                   rating_count: product.metafields.reviews.rating_count
@@ -418,11 +323,7 @@
               {%- if section.settings.sticky_atc_panel and product.available -%}
                 <a class="product-options--anchor" id="variants" rel="nofollow"></a>
               {%- endif -%}
-<<<<<<< HEAD
               <div class="product-info__block product-options" {{ block.shopify_attributes }}>
-=======
-                <div class="product-info__block product-options" {{ block.shopify_attributes }}>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                 {% render 'variant-picker',
                   product: product,
                   product_form_id: product_form_id,
@@ -445,37 +346,72 @@
               {% render 'product-inventory', product: product, current_variant: current_variant, block: block %}
             {%- endif -%}
 
-<<<<<<< HEAD
-            <div class="shipping-options">
-              <!-- In Store Pickup -->
-              <div class="shipping-option">
-                <div class="shipping-option_title">In Store Pickup</div>
+            <div class="fulfillment-options">
+              <!-- Local Availability Section -->
+              <div class="fulfillment-section">
+                <h3 class="fulfillment-section__title">Local Availability</h3>
+                <div class="fulfillment-section__stock-status">
+                  <span class="stock-dot stock-dot--low"></span>
+                  <span class="stock-status-text">Very low stock (3 units)</span>
+                </div>
+                
+                <div class="fulfillment-card fulfillment-card--selected">
+                  <div class="fulfillment-card__header">
+                    <h4 class="fulfillment-card__title">Instore Pick Up</h4>
+                    <div class="fulfillment-card__selection-indicator">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="10" fill="#007bff"/>
+                        <path d="M8 13L5 10L6.4 8.6L8 10.2L13.6 4.6L15 6L8 13Z" fill="white"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="fulfillment-card__content">
+                    <p class="fulfillment-card__availability">Available today at Dallas Location.</p>
+                    <a href="#" class="fulfillment-card__change-link">Change Store</a>
+                    <div class="fulfillment-card__cost">No Cost</div>
+                  </div>
+                </div>
+              </div>
 
-                {%- assign seconds_in_day = 86400 -%}
-                {%- assign tomorrow_ts = 'now' | date: '%s' | plus: seconds_in_day -%}
-                {%- assign tomorrow_weekday = tomorrow_ts | date: '%A' -%}
-                {%- assign tomorrow_md = tomorrow_ts | date: '%-m/%-d' -%}
-                <div class="shipping-option_subtitle">
-                  Available (in Dallas) {{ tomorrow_weekday }}
-                  {{ tomorrow_md }}
+              <!-- Delivery Options Section -->
+              <div class="fulfillment-section">
+                <h3 class="fulfillment-section__title">Delivery options</h3>
+                <div class="fulfillment-section__stock-status">
+                  <span class="stock-dot stock-dot--normal"></span>
+                  <span class="stock-status-text">In stock (274 units)</span>
+                </div>
+                
+                <div class="fulfillment-card">
+                  <div class="fulfillment-card__header">
+                    <h4 class="fulfillment-card__title">Ship to Store</h4>
+                    <div class="fulfillment-card__info-icon">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <circle cx="8" cy="8" r="7" stroke="#6c757d" stroke-width="1.5"/>
+                        <path d="M8 4v4M8 12h.01" stroke="#6c757d" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="fulfillment-card__content">
+                    <p class="fulfillment-card__availability">Get it as soon as Wednesday 10/15</p>
+                    <div class="fulfillment-card__cost">No Cost for orders over $50</div>
+                  </div>
                 </div>
 
-                <div class="shipping-option_note text-success">No Shipping</div>
-              </div>
-              <!-- Ship It -->
-              <div class="shipping-option">
-                <div class="shipping-option_title">Ship It</div>
-                <div class="shipping-option_subtitle">Usually Next Day</div>
-
-                {%- if customer -%}
-                  <div class="shipping-option_note text-success">
-                    <span id="shipping-cost-note">Checking rates…</span>
+                <div class="fulfillment-card">
+                  <div class="fulfillment-card__header">
+                    <h4 class="fulfillment-card__title">Delivery</h4>
+                    <div class="fulfillment-card__info-icon">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <circle cx="8" cy="8" r="7" stroke="#6c757d" stroke-width="1.5"/>
+                        <path d="M8 4v4M8 12h.01" stroke="#6c757d" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+                    </div>
                   </div>
-                {%- else -%}
-                  <div class="shipping-option_note text-success">
-                    <span id="shipping-cost-note">Log in to view estimated shipping rate</span>
+                  <div class="fulfillment-card__content">
+                    <p class="fulfillment-card__availability">Usually ships next day</p>
+                    <div class="fulfillment-card__cost">Calculated at checkout</div>
                   </div>
-                {%- endif -%}
+                </div>
               </div>
             </div>
 
@@ -483,15 +419,6 @@
             <div class="product-info__block" {{ block.shopify_attributes }}>
               <product-form>
                 {%- form 'product', product, class: 'js-product-form js-product-form-main', id: product_form_id -%}
-=======
-          {%- when 'buy-buttons' -%}
-            <div class="product-info__block" {{ block.shopify_attributes }}>
-              <product-form>
-                {%- form 'product', product,
-                  class: 'js-product-form js-product-form-main',
-                  id: product_form_id
-                -%}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                   {%- liquid
                     assign gift_card_recipient_feature_active = false
                     if block.settings.show_gift_card_recipient and product.gift_card?
@@ -510,24 +437,16 @@
                     {% render 'gift-card-recipient', section: section %}
                   {%- endif -%}
 
-<<<<<<< HEAD
                   <div
                     class="alert mb-8 bg-error-bg text-error-text js-form-error text-start"
                     role="alert"
                     hidden
                   ></div>
-=======
-                  <div class="alert mb-8 bg-error-bg text-error-text js-form-error text-start" role="alert" hidden></div>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
 
                   <input type="hidden" name="id" value="{{ current_variant.id }}">
                   <div class="product-info__add-to-cart flex{% if enable_dynamic_checkout %} qty-input--secondary-btn{% endif %}">
                     {%- if block.settings.show_qty_selector -%}
-<<<<<<< HEAD
                       {% render 'quantity-input', layout_style: 'combined' %}
-=======
-                      {% render 'quantity-input', layout_style: "combined" %}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                     {%- else -%}
                       <input type="hidden" name="quantity" value="1">
                     {%- endif -%}
@@ -541,7 +460,6 @@
                         {%- endif -%}
                       {%- endcapture -%}
 
-<<<<<<< HEAD
                       <button
                         type="submit"
                         data-add-to-cart-text="{{ add_to_cart_text | escape }}"
@@ -556,11 +474,6 @@
                       >
                         {% if section.settings.select_first_variant == false and product.variants.size > 1 -%}
                           {{ 'products.variant.not_selected' | t }}
-=======
-                      <button type="submit" data-add-to-cart-text="{{ add_to_cart_text | escape }}" class="btn {% if enable_dynamic_checkout %}btn--secondary{% else %}btn--primary{% endif %} w-full" name="add"{% if product.available == false or section.settings.select_first_variant == false and product.variants.size > 1 %} disabled{% endif %}>
-                        {% if section.settings.select_first_variant == false and product.variants.size > 1 -%}
-                          {{ "products.variant.not_selected" | t }}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                         {%- elsif product.available -%}
                           {{- add_to_cart_text -}}
                         {%- else -%}
@@ -584,7 +497,7 @@
             </div>
 
           {%- when 'complementary' -%}
-            <div class="product-info__block" {{ block.shopify_attributes }}>
+            <div class="product-info__block complementary-products-section" {{ block.shopify_attributes }}>
               {%- liquid
                 if block.settings.layout == 'carousel'
                   assign grid_classes = 'grid grid-flow-col auto-cols-1 gap-x-theme'
@@ -602,16 +515,12 @@
           {%- when 'collapsible-content' -%}
             {%- if block.settings.text != blank or block.settings.page.content != blank -%}
               <details-disclosure {{ block.shopify_attributes }}>
-<<<<<<< HEAD
                 <details
                   class="disclosure disclosure--row"
                   {% if block.settings.open %}
                     open
                   {% endif %}
                 >
-=======
-                <details class="disclosure disclosure--row"{% if block.settings.open %} open{% endif %}>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                   <summary>
                     <div class="flex justify-between items-center">
                       <h2 class="disclosure__title product-info__disclosure font-body font-bold text-body flex flex-auto items-center mb-0">
@@ -655,7 +564,6 @@
                   <div class="rte mb-4">{{ block.settings.text }}</div>
                 {%- endif -%}
 
-<<<<<<< HEAD
                 {%- assign id = 'product-signup' -%}
                 {%- form 'contact', id: id, class: 'form' -%}
                   <input type="hidden" name="return_to" value="{{ product.url }}?contact_posted=true">
@@ -663,20 +571,10 @@
                   <input type="hidden" name="contact[Product ID]" value="{{ product.id }}">
                   <input type="hidden" name="contact[Product URL]" value="{{ shop.url }}{{ product.url }}">
                   <input type="hidden" name="contact[Product Title]" value="{{ product.title | escape }}">
-=======
-                {%- assign id = "product-signup" -%}
-                {%- form 'contact', id: id, class: 'form' -%}
-                  <input type="hidden" name="return_to" value="{{ product.url }}?contact_posted=true">
-                  <input type="hidden" name="contact[Message]" value="Customer has completed the product signup form."/>
-                  <input type="hidden" name="contact[Product ID]" value="{{ product.id }}"/>
-                  <input type="hidden" name="contact[Product URL]" value="{{ shop.url }}{{ product.url }}"/>
-                  <input type="hidden" name="contact[Product Title]" value="{{ product.title | escape }}"/>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
 
                   <div class="form__field">
                     <label class="label visually-hidden" for="{{ id }}">{{- 'product_signup.label' | t -}}</label>
                     <div class="input-with-button">
-<<<<<<< HEAD
                       <input
                         type="email"
                         class="input w-full focus-inset"
@@ -695,24 +593,6 @@
                         aria-required="true"
                         required
                       >
-=======
-                      <input type="email"
-                       class="input w-full focus-inset"
-                       id="{{ id }}"
-                       name="contact[email]"
-                       value="{{ form.email }}"
-                       placeholder="{{ 'product_signup.placeholder' | t }}"
-                       autocomplete="email"
-                       {%- if form.posted_successfully? %}
-                         aria-describedby="{{ id }}-success"
-                       {%- elsif form.errors %}
-                         aria-invalid="true"
-                         aria-describedby="{{ id }}-error"
-                         autofocus
-                       {%- endif %}
-                       aria-required="true"
-                       required>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                       <button class="btn focus-inset has-ltr-icon">
                         <span class="visually-hidden">{{- 'product_signup.button_label' | t -}}</span>
                         {% render 'icon-arrow-right' %}
@@ -721,13 +601,8 @@
 
                     {%- if form.errors -%}
                       <p class="form__field-error" id="{{ id }}-error">
-<<<<<<< HEAD
                         {{ form.errors.translated_fields.email | capitalize }}
                         {{ form.errors.messages.email }}
-=======
-                        {{ form.errors.translated_fields['email'] | capitalize }}
-                        {{ form.errors.messages['email'] }}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                       </p>
                     {%- endif -%}
                   </div>
@@ -755,22 +630,17 @@
                 <div class="rte mb-4">{{ block.settings.text }}</div>
               {%- endif -%}
 
-<<<<<<< HEAD
               {% render 'newsletter-signup',
                 id: 'product-newsletter-signup',
                 tags: 'product page',
                 arrow_button: true
               %}
-=======
-              {% render 'newsletter-signup', id: 'product-newsletter-signup', tags: 'product page', arrow_button: true %}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
             </div>
 
           {%- when 'share' -%}
             <div class="product-info__block" {{ block.shopify_attributes }}>
               <div class="social-share flex items-center">
                 <p class="social-share__heading mb-0 font-bold">{{ 'general.social.share_heading' | t }}:</p>
-<<<<<<< HEAD
                 {% render 'social-share',
                   share_twitter: block.settings.show_twitter,
                   share_facebook: block.settings.show_facebook,
@@ -779,15 +649,6 @@
                   share_url: product.url,
                   share_image: product
                 %}
-=======
-                {% render 'social-share', 
-                  share_twitter: block.settings.show_twitter,
-                  share_facebook: block.settings.show_facebook,
-                  share_pinterest: block.settings.show_pinterest,
-                  share_title: product.title, 
-                  share_url: product.url, 
-                  share_image: product %}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
               </div>
             </div>
 
@@ -810,21 +671,12 @@
                     {%- if block.settings.url != blank -%}
                       <a href="{{ block.settings.url }}">
                     {%- endif -%}
-<<<<<<< HEAD
                     {% render 'image',
                       image: block.settings.image,
                       src_width: block.settings.image_width,
                       quality: 1,
                       srcset_2x: true
                     %}
-=======
-                      {% render 'image',
-                        image: block.settings.image,
-                        src_width: block.settings.image_width,
-                        quality: 1,
-                        srcset_2x: true
-                      %}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                     {%- if block.settings.url != blank -%}
                       </a>
                     {%- endif -%}
@@ -838,7 +690,6 @@
           {%- when 'link' -%}
             {%- if block.settings.button_label != blank -%}
               <div class="product-info__block" {{ block.shopify_attributes }}>
-<<<<<<< HEAD
                 <a
                   class="{{ block.settings.button_style }}"
                   {% if block.settings.button_link != blank %}
@@ -850,9 +701,6 @@
                     target="_blank"
                   {% endif %}
                 >
-=======
-                <a class="{{ block.settings.button_style }}" {% if block.settings.button_link != blank %}href="{{ block.settings.button_link }}"{% else %}role="link" aria-disabled="true"{% endif %}{% if block.settings.open_in_new_tab %} target="_blank"{% endif %}>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                   {{- block.settings.button_label | escape -}}
                 </a>
               </div>
@@ -874,7 +722,6 @@
             </div>
 
           {%- when 'divider' -%}
-<<<<<<< HEAD
             <hr
               class="{{ block.settings.spacing }}{% unless block.settings.show_line %} invisible{% endunless %}"
               {{ block.shopify_attributes }}
@@ -891,15 +738,6 @@
                 {% endif %}
                 data-block-id="{{ block.id }}"
               >
-=======
-            <hr class="{{ block.settings.spacing }}{% unless block.settings.show_line %} invisible{% endunless %}" {{ block.shopify_attributes }}>
-
-          {%- when 'message' -%}
-            {%- if block.settings.title != blank and block.settings.show_over_media == false -%}
-              <product-message class="product-message product-message--info product-message--out has-motion relative"
-                               style="--bg-color: {{ block.settings.bg_color }};--text-color: {{ block.settings.text_color }};"
-                      {{ block.shopify_attributes }} {% if block.settings.close == "persistent" %}data-persistent-close="true"{% endif %} data-block-id="{{ block.id }}">
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                 <div class="product-message__inner">
                   {%- if block.settings.icon != 'none' -%}
                     {% render 'icon', icon: block.settings.icon, width: 32, height: 32 %}
@@ -907,11 +745,7 @@
 
                   <div class="rte rte--inherit-heading-color">{{ block.settings.title }}</div>
 
-<<<<<<< HEAD
                   {%- if block.settings.close != 'none' -%}
-=======
-                  {%- if block.settings.close != "none" -%}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                     <button type="button" class="product-message__close tap-target text-current js-close-message">
                       <span class="visually-hidden">{{ 'accessibility.close' | t }}</span>
                       {% render 'icon-close' %}
@@ -924,16 +758,12 @@
           {%- when 'description' -%}
             {%- if block.settings.show_as_collapsible_content -%}
               <details-disclosure {{ block.shopify_attributes }}>
-<<<<<<< HEAD
                 <details
                   class="disclosure disclosure--row"
                   {% if block.settings.open %}
                     open
                   {% endif %}
                 >
-=======
-                <details class="disclosure disclosure--row"{% if block.settings.open %} open{% endif %}>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                   <summary>
                     <div class="flex justify-between items-center">
                       <h2 class="disclosure__title product-info__disclosure font-body font-bold text-body flex flex-auto items-center mb-0">
@@ -943,21 +773,12 @@
                         {{ 'products.product.description' | t }}
                       </h2>
                       <span class="disclosure__toggle">
-<<<<<<< HEAD
                         {%- if settings.disclosure_toggle == 'plus' -%}
                           {% render 'icon-plus' %}
                         {%- else -%}
                           {% render 'icon-chevron-down' %}
                         {%- endif -%}
                       </span>
-=======
-                          {%- if settings.disclosure_toggle == 'plus' -%}
-                            {% render 'icon-plus' %}
-                          {%- else -%}
-                            {% render 'icon-chevron-down' %}
-                          {%- endif -%}
-                        </span>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                     </div>
                   </summary>
                   <div class="disclosure__panel has-motion">
@@ -968,14 +789,10 @@
                 </details>
               </details-disclosure>
             {%- else -%}
-<<<<<<< HEAD
               <div
                 class="product-info__block product-info__block--sm rte product-description"
                 {{ block.shopify_attributes }}
               >
-=======
-              <div class="product-info__block product-info__block--sm rte product-description" {{ block.shopify_attributes }}>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                 {{ product.description }}
               </div>
             {%- endif -%}
@@ -1004,14 +821,10 @@
             {%- endcapture -%}
 
             {%- if variant_labels != blank -%}
-<<<<<<< HEAD
               <variant-label
                 class="block product-info__block product-info__block--sm"
                 data-current-variant-id="{{ current_variant.id }}"
               >
-=======
-              <variant-label class="block product-info__block product-info__block--sm" data-current-variant-id="{{ current_variant.id }}">
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                 {{ variant_labels }}
               </variant-label>
               <script src="{{ 'variant-label.js' | asset_url }}" defer="defer"></script>
@@ -1023,19 +836,14 @@
                 assign custom_option_input_id = product_form_id | append: '-custom-' | append: forloop.index
                 assign custom_input_name = block.settings.label | escape | prepend: 'properties[' | append: ']'
               -%}
-<<<<<<< HEAD
               <div
                 class="product-info__block product-info__block--sm custom-option{% if block.settings.show_in_quickbuy == false %} quick-add-hidden{% endif %}"
                 {{ block.shopify_attributes }}
               >
-=======
-              <div class="product-info__block product-info__block--sm custom-option{% if block.settings.show_in_quickbuy == false %} quick-add-hidden{% endif %}" {{ block.shopify_attributes }}>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                 <div class="custom-option__inner">
                   {% case block.settings.type %}
                     {% when 'text' %}
                       <div class="{% if block.settings.text_required %} is-required{% endif %}">
-<<<<<<< HEAD
                         <label for="{{ custom_option_input_id }}" class="label">
                           {{- block.settings.label | escape -}}
                         </label>
@@ -1049,15 +857,10 @@
                             aria-required="true" required
                           {% endif %}
                         >
-=======
-                        <label for="{{ custom_option_input_id }}" class="label">{{ block.settings.label | escape }}</label>
-                        <input class="input w-full" type="text" id="{{ custom_option_input_id }}" form="{{ product_form_id }}" name="{{ custom_input_name }}"{% if block.settings.text_required %} aria-required="true" required{% endif %}>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                       </div>
 
                     {% when 'textarea' %}
                       <div class="{% if block.settings.long_text_required %} is-required{% endif %}">
-<<<<<<< HEAD
                         <label for="{{ custom_option_input_id }}" class="label">
                           {{- block.settings.label | escape -}}
                         </label>
@@ -1071,15 +874,10 @@
                             aria-required="true" required
                           {% endif -%}
                         ></textarea>
-=======
-                        <label for="{{ custom_option_input_id }}" class="label">{{ block.settings.label | escape }}</label>
-                        <textarea class="input w-full" rows="5" id="{{ custom_option_input_id }}" form="{{ product_form_id }}" name="{{ custom_input_name }}"{% if block.settings.long_text_required %} aria-required="true" required{% endif %}></textarea>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                       </div>
 
                     {% when 'checkbox' %}
                       <div>
-<<<<<<< HEAD
                         <input
                           type="hidden"
                           form="{{ product_form_id }}"
@@ -1094,25 +892,17 @@
                           name="{{ custom_input_name }}"
                           value="{{ block.settings.checkbox_checked_value | escape }}"
                         >
-=======
-                        <input type="hidden" form="{{ product_form_id }}" name="{{ custom_input_name }}" value="{{ block.settings.checkbox_unchecked_value | escape }}">
-                        <input type="checkbox" class="checkbox checkbox--small" id="{{ product_form_id }}-{{ forloop.index }}" form="{{ product_form_id }}" name="{{ custom_input_name }}" value="{{ block.settings.checkbox_checked_value | escape }}">
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                         <label for="{{ product_form_id }}-{{ forloop.index }}" class="label">
                           {{ block.settings.label | escape }}
                         </label>
                       </div>
 
                     {% when 'dropdown' %}
-<<<<<<< HEAD
                       {%- assign custom_options = block.settings.dropdown_options
                         | newline_to_br
                         | strip_newlines
                         | split: '<br />'
                       -%}
-=======
-                      {%- assign custom_options = block.settings.dropdown_options | newline_to_br | strip_newlines | split: '<br />' -%}
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                       <div data-selector-type="dropdown">
                         <script src="{{ 'custom-select.js' | asset_url }}" defer></script>
                         {% render 'custom-select',
@@ -1125,10 +915,6 @@
                           native_form_id: product_form_id
                         %}
                       </div>
-<<<<<<< HEAD
-=======
-
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
                   {% endcase %}
                 </div>
               </div>
@@ -1138,11 +924,7 @@
 
       {%- if section.settings.stick_on_scroll -%}
         </div>
-<<<<<<< HEAD
         </sticky-scroll-direction>
-=======
-      </sticky-scroll-direction>
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
       {%- endif -%}
     </div>
   </div>
@@ -1179,15 +961,9 @@
       <div class="card__buttons">
         {%- liquid
           if has_variant_picker
-<<<<<<< HEAD
             assign anchor = 'variants'
           else
             assign anchor = 'product-info'
-=======
-            assign anchor = "variants"
-          else
-            assign anchor = "product-info"
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
           endif
         -%}
         {%- if product.has_only_default_variant -%}
@@ -2867,7 +2643,6 @@
           "info": "One option on each line"
         }
       ]
-<<<<<<< HEAD
     },
     {
       "type": "custom-features-benefits",
@@ -2946,8 +2721,6 @@
           "default": false
         }
       ]
-=======
->>>>>>> eb46b39649edcdfc4d7cfd4384908c1e71ad2e35
     }
   ]
 }
