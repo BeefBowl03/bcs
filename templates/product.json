@@ -7,6 +7,7 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
+
 {
   "sections": {
     "main": {
@@ -38,18 +39,6 @@
             "show_tax_and_shipping": true
           }
         },
-        "inventory_status_6db9T4": {
-          "type": "inventory-status",
-          "settings": {
-            "show_indicator_bar": true,
-            "show_urgency_message": true,
-            "text_very_low": "<p>- Almost gone!</p>",
-            "text_low": "<p>- Hurry while stocks last!</p>",
-            "text_normal": "",
-            "text_no_stock": "",
-            "text_no_stock_backordered": "<p>Backordered</p>"
-          }
-        },
         "divider-0": {
           "type": "divider",
           "settings": {
@@ -75,6 +64,10 @@
             "show_line": true,
             "spacing": "mt-8 mb-8"
           }
+        },
+        "delivery-options": {
+          "type": "delivery-options",
+          "settings": {}
         },
         "buy-buttons": {
           "type": "buy-buttons",
@@ -108,10 +101,10 @@
         "product-labels",
         "title",
         "price",
-        "inventory_status_6db9T4",
         "divider-0",
         "variant-picker",
         "divider-1",
+        "delivery-options",
         "buy-buttons",
         "complementary_feenWr",
         "share"
@@ -208,6 +201,28 @@
         "content": "<p>Use this card with an image to highlight your product list or introduce a promotion.</p>",
         "link_url": "",
         "button_label": "Button",
+        "color_scheme": "2",
+        "button_style": "btn btn--primary"
+      }
+    },
+    "recently-searched": {
+      "type": "product-list",
+      "name": "Recently Searched",
+      "settings": {
+        "title": "Recently Searched",
+        "heading_align": "text-start",
+        "view_all_url": "",
+        "product_list": "{{ product.metafields[\"shopify--discovery--product_recommendation\"].related_products.value }}",
+        "layout": "carousel",
+        "card_size_mobile": "small",
+        "card_size": "small",
+        "show_highlight_products": true,
+        "show_promo_info": false,
+        "image_ratio": "fill",
+        "promo_title": "Recently Viewed Products",
+        "content": "<p>Products you've recently searched for or viewed.</p>",
+        "link_url": "",
+        "button_label": "View All",
         "color_scheme": "2",
         "button_style": "btn btn--primary"
       }
@@ -462,6 +477,7 @@
     "main",
     "details",
     "product_list_nqMrCc",
+    "recently-searched",
     "product-features",
     "product-comparison-grid",
     "collection-list",
