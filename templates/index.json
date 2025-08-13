@@ -15,15 +15,13 @@
         "b9291c89-a91c-4a67-a0d9-bfea1a1d18d0": {
           "type": "slide",
           "settings": {
-            "image_desktop": "",
-            "image_mobile": "",
             "overlay_text_align": "text-start",
             "mob_center_text": true,
             "subheading": "",
             "heading": "Smart tech. <br>Smart prices.",
             "heading_size": "h0",
             "heading_h1": false,
-            "text": "<p><strong>Save up to 50%<br\/><\/strong>on over 1,000 products!<\/p>",
+            "text": "<p><strong>Save up to 50%<br/></strong>on over 1,000 products!</p>",
             "enlarge_text": true,
             "button_1_label": "Shop Smart Tech",
             "button_1_link": "",
@@ -37,15 +35,13 @@
         "4944b957-0b7e-4a63-9ab6-f97eecba1b2f": {
           "type": "slide",
           "settings": {
-            "image_desktop": "",
-            "image_mobile": "",
             "overlay_text_align": "text-start",
             "mob_center_text": true,
             "subheading": "",
             "heading": "Top specs. <br>Low prices.",
             "heading_size": "h0",
             "heading_h1": false,
-            "text": "<p><strong>Save up to 50%<br\/><\/strong>on over 1,000 products!<\/p>",
+            "text": "<p><strong>Save up to 50%<br/></strong>on over 1,000 products!</p>",
             "enlarge_text": true,
             "button_1_label": "Shop Laptops",
             "button_1_link": "",
@@ -59,15 +55,13 @@
         "c4fcb261-beb3-4c16-80a3-8584fe04d0f9": {
           "type": "slide",
           "settings": {
-            "image_desktop": "",
-            "image_mobile": "",
             "overlay_text_align": "text-start",
             "mob_center_text": true,
             "subheading": "",
             "heading": "Amazing deals <br>on electricals.",
             "heading_size": "h0",
             "heading_h1": false,
-            "text": "<p><strong>Save up to 50%<br\/><\/strong>on over 1,000 products!<\/p>",
+            "text": "<p><strong>Save up to 50%<br/></strong>on over 1,000 products!</p>",
             "enlarge_text": true,
             "button_1_label": "Shop Home Tech",
             "button_1_link": "",
@@ -88,6 +82,7 @@
         "height_mode": "auto",
         "fixed_height_desktop": 620,
         "fixed_height_mobile": 360,
+        "quick_nav_menu": "main-menu",
         "quick_nav_title": "Shop our range",
         "quick_nav_image_ratio": "1",
         "quick_nav_image_fit": "cover",
@@ -120,37 +115,37 @@
         "template--17646024294688__b7c18b78-f517-4220-a6c6-ff4ab88b41ff-1675097479abc2632c-0": {
           "type": "collection",
           "settings": {
-            "image": ""
+            "collection": "frontpage"
           }
         },
         "template--17646024294688__b7c18b78-f517-4220-a6c6-ff4ab88b41ff-1675097479abc2632c-3": {
           "type": "collection",
           "settings": {
-            "image": ""
+            "collection": "test-relays"
           }
         },
         "47f4b468-b3b1-4c1f-b906-a46a206beb71": {
           "type": "collection",
           "settings": {
-            "image": ""
+            "collection": ""
           }
         },
         "template--17646024294688__b7c18b78-f517-4220-a6c6-ff4ab88b41ff-1675097479abc2632c-2": {
           "type": "collection",
           "settings": {
-            "image": ""
+            "collection": ""
           }
         },
         "80501b44-f33e-44b5-90cb-a4c5cea7553e": {
           "type": "collection",
           "settings": {
-            "image": ""
+            "collection": ""
           }
         },
         "92ac9a91-a3c3-477c-8a27-ccae7d6e59a1": {
           "type": "collection",
           "settings": {
-            "image": ""
+            "collection": ""
           }
         }
       },
@@ -182,7 +177,6 @@
         "template--17646024294688__2cfe881f-8ca3-4df7-95e4-f5b39015d791-16750976533d9e79c5-0": {
           "type": "media",
           "settings": {
-            "image": "",
             "link_url": "",
             "columns": 2,
             "rows": 2,
@@ -207,7 +201,6 @@
         "template--17646024294688__2cfe881f-8ca3-4df7-95e4-f5b39015d791-16750976533d9e79c5-1": {
           "type": "media",
           "settings": {
-            "image": "",
             "link_url": "",
             "columns": 1,
             "rows": 1,
@@ -232,13 +225,12 @@
         "template--17646024294688__2cfe881f-8ca3-4df7-95e4-f5b39015d791-16750976533d9e79c5-2": {
           "type": "media",
           "settings": {
-            "image": "",
             "link_url": "",
             "columns": 1,
             "rows": 1,
             "line1_text": "Save up to",
             "line1_text_type_scale": "--h6-font-size",
-            "line2_text": "1\/3",
+            "line2_text": "1/3",
             "line2_text_type_scale": "h2",
             "line3_text": "",
             "line3_text_type_scale": "--h5-font-size",
@@ -257,7 +249,6 @@
         "template--17646024294688__2cfe881f-8ca3-4df7-95e4-f5b39015d791-16750976533d9e79c5-3": {
           "type": "media",
           "settings": {
-            "image": "",
             "link_url": "",
             "columns": 2,
             "rows": 1,
@@ -314,7 +305,7 @@
         "template--17937594614048__8920e5de-3c38-4881-9157-068a30f16121-16768866707e61c625-1": {
           "type": "text",
           "settings": {
-            "text": "<p>Hurry! Offers end soon.<\/p>",
+            "text": "<p>Hurry! Offers end soon.</p>",
             "enlarge_text": true
           }
         },
@@ -347,7 +338,6 @@
         "fcfd3bc5-11d0-43b5-8d4b-ca59a170c6dd"
       ],
       "settings": {
-        "image": "",
         "height_mode": "fixed",
         "fixed_height_desktop": 600,
         "fixed_height_mobile": 440,
@@ -379,7 +369,7 @@
         "show_promo_info": false,
         "image_ratio": "1",
         "promo_title": "Promotion title",
-        "content": "<p>Promotion text<\/p>",
+        "content": "<p>Promotion text</p>",
         "link_url": "",
         "button_label": "Button",
         "color_scheme": "none",
@@ -400,7 +390,7 @@
         "6c4e69a1-9cf9-4045-8abb-e3d8ceb30b23": {
           "type": "text",
           "settings": {
-            "text": "<p>Smart watches just got smarter...<\/p>",
+            "text": "<p>Smart watches just got smarter...</p>",
             "enlarge_text": true
           }
         },
@@ -419,8 +409,8 @@
         "90617dd2-3fd4-4de9-b743-6301d904e700"
       ],
       "settings": {
+        "video_external": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "video_description": "",
-        "poster_image": "",
         "video_height": "md",
         "overlay_text_align": "text-center",
         "overlay_position": "justify-center items-center",
@@ -439,12 +429,11 @@
         "template--17646024294688__eb683620-4832-4859-a362-dfff515f867c-1675184658ddacfe8e-0": {
           "type": "media",
           "settings": {
-            "image": "",
             "link_url": "",
             "columns": 2,
             "rows": 1,
             "subheading": "",
-            "title": "<p>Brand 1<\/p>",
+            "title": "<p>Brand 1</p>",
             "heading_size": "h3",
             "button_label": "",
             "button_link": "",
@@ -458,12 +447,11 @@
         "template--17646024294688__eb683620-4832-4859-a362-dfff515f867c-1675184658ddacfe8e-1": {
           "type": "media",
           "settings": {
-            "image": "",
             "link_url": "",
             "columns": 2,
             "rows": 1,
             "subheading": "",
-            "title": "<p>Brand 2<\/p>",
+            "title": "<p>Brand 2</p>",
             "heading_size": "h3",
             "button_label": "",
             "button_link": "",
@@ -500,7 +488,6 @@
         "613bc276-4272-48cf-b283-20a4f6430519": {
           "type": "image",
           "settings": {
-            "image": "",
             "image_height": 48,
             "link": ""
           }
@@ -508,7 +495,6 @@
         "31c22117-99f6-4252-98b6-f3ee0fbf3323": {
           "type": "image",
           "settings": {
-            "image": "",
             "image_height": 48,
             "link": ""
           }
@@ -516,7 +502,6 @@
         "97db6fd4-79dc-40f2-9af7-5bf324979d8e": {
           "type": "image",
           "settings": {
-            "image": "",
             "image_height": 48,
             "link": ""
           }
@@ -524,7 +509,6 @@
         "80b36a51-0727-43b7-9f93-5bcc898ab912": {
           "type": "image",
           "settings": {
-            "image": "",
             "image_height": 48,
             "link": ""
           }
@@ -532,7 +516,6 @@
         "64452c59-f584-463f-8bc2-96e2f2510a6b": {
           "type": "image",
           "settings": {
-            "image": "",
             "image_height": 48,
             "link": ""
           }
@@ -540,7 +523,6 @@
         "585b584c-4345-4423-84bd-98f28b65bd17": {
           "type": "image",
           "settings": {
-            "image": "",
             "image_height": 48,
             "link": ""
           }
@@ -624,6 +606,7 @@
         "heading_align": "text-center",
         "view_more_label": "",
         "view_more_link": "#",
+        "product_list": [],
         "empty_field_text": "-",
         "image_ratio": "1",
         "image_crop": "center",
@@ -638,6 +621,7 @@
         "template--17646024294688__d1557094-e1ff-483a-a831-ec47e3ac8583-16751824192893615f-0": {
           "type": "hotspot",
           "settings": {
+            "product": "",
             "hotspot_x": 20,
             "hotspot_y": 56
           }
@@ -645,6 +629,7 @@
         "template--17646024294688__d1557094-e1ff-483a-a831-ec47e3ac8583-16751824192893615f-1": {
           "type": "hotspot",
           "settings": {
+            "product": "",
             "hotspot_x": 56,
             "hotspot_y": 60
           }
@@ -652,6 +637,7 @@
         "template--17646024294688__d1557094-e1ff-483a-a831-ec47e3ac8583-16751824192893615f-2": {
           "type": "hotspot",
           "settings": {
+            "product": "",
             "hotspot_x": 80,
             "hotspot_y": 64
           }
@@ -663,13 +649,12 @@
         "template--17646024294688__d1557094-e1ff-483a-a831-ec47e3ac8583-16751824192893615f-2"
       ],
       "settings": {
-        "image": "",
         "layout": "image_first",
         "show_vendor": true,
         "show_content": true,
         "mob_center_text": true,
         "heading": "Smart. Secure. Sustainable.",
-        "text": "<p>Upgrade your home and let the devices do the hard work for you with our selection of the latest smart tech. Imagine what home could be.<\/p>",
+        "text": "<p>Upgrade your home and let the devices do the hard work for you with our selection of the latest smart tech. Imagine what home could be.</p>",
         "button_label": "Shop Smart Tech",
         "button_link": "",
         "hotspot_color": "#ffffff",
@@ -691,7 +676,7 @@
         "template--17646024294688__53337ab6-3f88-45e9-8fe2-7d55ee55a74a-16752469146a26910e-1": {
           "type": "text",
           "settings": {
-            "text": "<p>Top deals on home entertainment<\/p>",
+            "text": "<p>Top deals on home entertainment</p>",
             "enlarge_text": true
           }
         },
@@ -713,8 +698,6 @@
         "template--17646024294688__53337ab6-3f88-45e9-8fe2-7d55ee55a74a-16752469146a26910e-2"
       ],
       "settings": {
-        "image_desktop": "",
-        "image_mobile": "",
         "url": "",
         "height_mode": "fixed",
         "fixed_height_desktop": 640,
@@ -737,9 +720,8 @@
         "template--17937594614048__c0877401-bf18-4a0d-a970-4846075a4d6f-1676478505ce30ce84-0": {
           "type": "feature",
           "settings": {
-            "image": "",
             "heading": "Pixel perfect",
-            "text": "<p>Immerse yourself in crystal-clear images and movies with the stunning 27\" 2560 x 1400 backlit LED screen.<\/p>",
+            "text": "<p>Immerse yourself in crystal-clear images and movies with the stunning 27\" 2560 x 1400 backlit LED screen.</p>",
             "content_align": "text-start",
             "hotspot_x": 24,
             "hotspot_y": 24
@@ -748,9 +730,8 @@
         "template--17937594614048__c0877401-bf18-4a0d-a970-4846075a4d6f-1676478505ce30ce84-1": {
           "type": "feature",
           "settings": {
-            "image": "",
             "heading": "Powerful processing",
-            "text": "<p>With a choice of Intel's 12th Gen i7-1260P or i5-1240P processors, it won't let you down.<\/p>",
+            "text": "<p>With a choice of Intel's 12th Gen i7-1260P or i5-1240P processors, it won't let you down.</p>",
             "content_align": "text-start",
             "hotspot_x": 84,
             "hotspot_y": 32
@@ -759,9 +740,8 @@
         "template--17937594614048__c0877401-bf18-4a0d-a970-4846075a4d6f-1676478505ce30ce84-2": {
           "type": "feature",
           "settings": {
-            "image": "",
-            "heading": "Rear I\/O connectors",
-            "text": "<p>You're always connected, featuring x2 HDMI ports, x2 USB 3.2 Type A ports and x1 LAN port.<\/p>",
+            "heading": "Rear I/O connectors",
+            "text": "<p>You're always connected, featuring x2 HDMI ports, x2 USB 3.2 Type A ports and x1 LAN port.</p>",
             "content_align": "text-start",
             "hotspot_x": 66,
             "hotspot_y": 66
@@ -774,15 +754,15 @@
         "template--17937594614048__c0877401-bf18-4a0d-a970-4846075a4d6f-1676478505ce30ce84-2"
       ],
       "settings": {
+        "product": "",
         "show_content": true,
         "layout": "text_first",
         "text_align": "text-center",
         "mob_center_text": false,
         "heading_size": "h0",
         "enlarge_text": true,
-        "image": "",
         "title": "The ultimate desktop",
-        "description": "<p>Working hard has never looked this good<\/p>",
+        "description": "<p>Working hard has never looked this good</p>",
         "button_label": "Shop now",
         "button_link": "",
         "hotspot_color": "#ffffff",
@@ -803,7 +783,7 @@
         "template--17646024294688__44b64c8e-4ea7-4c35-96f3-42d82b3c2069-167517588875579705-1": {
           "type": "text",
           "settings": {
-            "text": "<p>News, reviews & special offers<\/p>",
+            "text": "<p>News, reviews & special offers</p>",
             "enlarge_text": true
           }
         },
@@ -820,7 +800,6 @@
       "settings": {
         "overlay_position": "justify-center",
         "text_align": "text-center",
-        "image": "",
         "color_scheme": "2",
         "full_width": true,
         "transparent_content_color": "#ffffff",
@@ -834,16 +813,16 @@
         "title": "",
         "heading_align": "text-center",
         "show_view_all": false,
+        "collection": "",
         "layout": "carousel",
         "card_size_mobile": "small",
         "card_size": "small",
         "products_to_show": 8,
         "show_highlight_products": false,
         "show_promo_info": true,
-        "image": "",
         "image_ratio": "fill",
         "promo_title": "Rollbacks & more...",
-        "content": "<p>Save big with 1,000's of Rollbacks! We're committed to bringing you the best electrical products, at the best prices.<\/p>",
+        "content": "<p>Save big with 1,000's of Rollbacks! We're committed to bringing you the best electrical products, at the best prices.</p>",
         "link_url": "",
         "button_label": "Shop all Rollbacks",
         "color_scheme": "1",
@@ -856,10 +835,10 @@
         "template--17646024294688__badaf8ee-9f48-44d6-8bb1-2853448d1112-16751805018cd7f25c-0": {
           "type": "column",
           "settings": {
-            "image": "",
             "heading": "Home Audio",
             "heading_bg_color": "#ff580d",
             "heading_text_color": "#ffffff",
+            "menu": "",
             "button_label": "Shop all",
             "button_link": "#"
           }
@@ -867,10 +846,10 @@
         "template--17646024294688__badaf8ee-9f48-44d6-8bb1-2853448d1112-16751805018cd7f25c-1": {
           "type": "column",
           "settings": {
-            "image": "",
             "heading": "Smart Tech",
             "heading_bg_color": "#ff580d",
             "heading_text_color": "#ffffff",
+            "menu": "",
             "button_label": "Shop all",
             "button_link": "#"
           }
@@ -878,10 +857,10 @@
         "template--17646024294688__badaf8ee-9f48-44d6-8bb1-2853448d1112-16751805018cd7f25c-2": {
           "type": "column",
           "settings": {
-            "image": "",
             "heading": "Digital Cameras",
             "heading_bg_color": "#ff580d",
             "heading_text_color": "#ffffff",
+            "menu": "",
             "button_label": "Shop all",
             "button_link": "#"
           }
@@ -889,10 +868,10 @@
         "b1587b2c-7619-4d47-bc2f-4a1b495a8476": {
           "type": "column",
           "settings": {
-            "image": "",
             "heading": "Computing",
             "heading_bg_color": "#ff580d",
             "heading_text_color": "#ffffff",
+            "menu": "",
             "button_label": "Shop all",
             "button_link": "#"
           }
@@ -931,7 +910,7 @@
           "settings": {
             "icon": "map_pin",
             "heading": "What countries do you ship to?",
-            "text": "<p>We currently ship to the United States, Canada, Australia and the UK. To enquire about shipping to a different destination, please contact us.<\/p>"
+            "text": "<p>We currently ship to the United States, Canada, Australia and the UK. To enquire about shipping to a different destination, please contact us.</p>"
           }
         },
         "template--17646024294688__7ff2d165-a729-4f5c-a6dc-805d6957f606-16751794779331fd75-2": {
@@ -939,7 +918,7 @@
           "settings": {
             "icon": "calendar",
             "heading": "How long will it take to receive my order?",
-            "text": "<p>Standard shipping normally takes 3-5 days. Next day shipping is available on all domestic orders (for an additional charge). International shipping times depend on the products and destination (estimated at checkout).<\/p>"
+            "text": "<p>Standard shipping normally takes 3-5 days. Next day shipping is available on all domestic orders (for an additional charge). International shipping times depend on the products and destination (estimated at checkout).</p>"
           }
         },
         "template--17646024294688__7ff2d165-a729-4f5c-a6dc-805d6957f606-16751794779331fd75-3": {
@@ -953,7 +932,7 @@
           "settings": {
             "icon": "return",
             "heading": "How do I return a product?",
-            "text": "<p>Items must be returned within 30 days after receiving your order. Items must be returned in the same condition in which they were received, be unworn\/unused, have any tags still attached, and include all the original packaging.<\/p>"
+            "text": "<p>Items must be returned within 30 days after receiving your order. Items must be returned in the same condition in which they were received, be unworn/unused, have any tags still attached, and include all the original packaging.</p>"
           }
         },
         "template--17646024294688__7ff2d165-a729-4f5c-a6dc-805d6957f606-16751794779331fd75-5": {
@@ -961,7 +940,7 @@
           "settings": {
             "icon": "dollar_sign",
             "heading": "How long will it take to receive my refund?",
-            "text": "<p>Refunds are processed within 7 days from when we receive the item(s).<\/p>"
+            "text": "<p>Refunds are processed within 7 days from when we receive the item(s).</p>"
           }
         }
       },
@@ -986,6 +965,7 @@
         "title": "Featured products for you",
         "heading_align": "text-start",
         "show_view_all": true,
+        "collection": "",
         "layout": "carousel",
         "card_size_mobile": "small",
         "card_size": "small",
@@ -994,7 +974,7 @@
         "show_promo_info": false,
         "image_ratio": "1",
         "promo_title": "Promotion title",
-        "content": "<p>Promotion text<\/p>",
+        "content": "<p>Promotion text</p>",
         "link_url": "",
         "button_label": "Button",
         "color_scheme": "none",

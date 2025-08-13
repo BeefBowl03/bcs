@@ -5571,3 +5571,64 @@ body > .os-scrollbar {
     grid-template-columns: repeat(8, minmax(0, 1fr));
   }
 }
+
+/* Dynamic Pricing Styles */
+.price--member,
+.price--retail {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.price--member .price__default,
+.price--retail .price__default {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.price--member .price__current,
+.price--retail .price__current {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: rgb(var(--text-color));
+}
+
+.price--member .price__was,
+.price--retail .price__was {
+  font-size: 1rem;
+  color: rgba(var(--text-color)/0.6);
+  text-decoration: line-through;
+}
+
+.price--member .price__label,
+.price--retail .price__label {
+  font-size: 0.875rem;
+  color: rgba(var(--text-color)/0.6);
+}
+
+.price--retail .price__signin {
+  margin-left: auto;
+}
+
+.btn--member-signin {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 2px solid #3b82f6;
+  border-radius: 6px;
+  background-color: white;
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.btn--member-signin:hover {
+  background-color: #3b82f6;
+  color: white;
+  text-decoration: none;
+}

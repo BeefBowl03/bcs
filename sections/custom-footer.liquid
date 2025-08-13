@@ -1,0 +1,435 @@
+{%- style -%}
+  .custom-footer {
+    background: #1e3a8a;
+    color: white;
+  }
+  
+  .custom-footer__main {
+    padding: 3rem 0 2rem 0;
+  }
+  
+  .custom-footer__bottom {
+    background: #3b82f6;
+    padding: 1.5rem 0;
+    border-top: 1px solid #60a5fa;
+  }
+  
+  .custom-footer__grid {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  
+  .custom-footer__company {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+  
+  .custom-footer__profile-pic {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #60a5fa, #3b82f6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .custom-footer__profile-pic::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.9;
+  }
+  
+  .custom-footer__profile-pic::after {
+    content: '';
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background: #1e3a8a;
+    border-radius: 50%;
+  }
+  
+  .custom-footer__company-content h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    line-height: 1.2;
+    color: white;
+  }
+  
+  .custom-footer__company-content p {
+    line-height: 1.7;
+    color: #e5e7eb;
+    font-size: 1rem;
+  }
+  
+  .custom-footer__column h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    color: white;
+  }
+  
+  .custom-footer__column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .custom-footer__column li {
+    margin-bottom: 0.75rem;
+  }
+  
+  .custom-footer__column a {
+    color: #e5e7eb;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    font-size: 0.95rem;
+  }
+  
+  .custom-footer__column a:hover {
+    color: white;
+  }
+  
+  .custom-footer__bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+  }
+  
+  .custom-footer__bottom-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .custom-footer__bottom-center {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .custom-footer__bottom-center a {
+    color: white;
+    text-decoration: none;
+    margin: 0 0.25rem;
+    transition: opacity 0.2s ease;
+  }
+  
+  .custom-footer__bottom-center a:hover {
+    opacity: 0.8;
+  }
+  
+  .custom-footer__payment-methods {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .custom-footer__payment-icon {
+    width: 40px;
+    height: 25px;
+    background: white;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #1e3a8a;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+  }
+  
+  .custom-footer__payment-icon:hover {
+    transform: scale(1.05);
+  }
+  
+  .custom-footer__payment-icon.visa {
+    background: linear-gradient(135deg, #1a365d, #2d5aa0);
+    color: white;
+  }
+  
+  .custom-footer__payment-icon.mastercard {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    color: white;
+  }
+  
+  .custom-footer__payment-icon.amex {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: white;
+  }
+  
+  .custom-footer__payment-icon.discover {
+    background: linear-gradient(135deg, #ea580c, #f97316);
+    color: white;
+  }
+  
+  .custom-footer__payment-icon.apple-pay {
+    background: #000000;
+    color: white;
+  }
+  
+  .custom-footer__payment-icon.google-pay {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    color: white;
+  }
+  
+  @media (max-width: 768px) {
+    .custom-footer__grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    
+    .custom-footer__company {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .custom-footer__bottom-content {
+      flex-direction: column;
+      gap: 1rem;
+      text-align: center;
+    }
+  }
+{%- endstyle -%}
+
+<footer class="custom-footer" id="CustomFooter-{{ section.id }}">
+  <div class="custom-footer__main">
+    <div class="custom-footer__grid">
+      <!-- Company Description Column -->
+      <div class="custom-footer__company">
+        <div class="custom-footer__profile-pic">
+          <!-- Professional profile picture representation -->
+        </div>
+        <div class="custom-footer__company-content">
+          <h2>{{ section.settings.company_heading | default: 'The Smart Choice in Building Automation Products & Solutions' }}</h2>
+          <p>{{ section.settings.company_description | default: 'In the future, buildings will all be smarter - designed, engineered, and constructed to be exceptionally dependable, environmentally efficient, and ergonomically friendly work environments.' }}</p>
+        </div>
+      </div>
+      
+      <!-- Support Column -->
+      <div class="custom-footer__column">
+        <h3>{{ section.settings.support_heading | default: 'Support' }}</h3>
+        <ul>
+          <li><a href="#">{{ section.settings.support_link1 | default: 'Request Literature' }}</a></li>
+          <li><a href="#">{{ section.settings.support_link2 | default: 'Customer Application' }}</a></li>
+          <li><a href="#">{{ section.settings.support_link3 | default: 'Contact Us' }}</a></li>
+        </ul>
+      </div>
+      
+      <!-- Resources Column -->
+      <div class="custom-footer__column">
+        <h3>{{ section.settings.resources_heading | default: 'Resources' }}</h3>
+        <ul>
+          <li><a href="#">{{ section.settings.resources_link1 | default: 'News & Resources' }}</a></li>
+          <li><a href="#">{{ section.settings.resources_link2 | default: 'Line Card' }}</a></li>
+          <li><a href="#">{{ section.settings.resources_link3 | default: 'Training & Event Calendar' }}</a></li>
+        </ul>
+      </div>
+      
+      <!-- My Account Column -->
+      <div class="custom-footer__column">
+        <h3>{{ section.settings.account_heading | default: 'My Account' }}</h3>
+        <ul>
+          <li><a href="#">{{ section.settings.account_link1 | default: 'Track My Order' }}</a></li>
+          <li><a href="#">{{ section.settings.account_link2 | default: 'Existing Order' }}</a></li>
+          <li><a href="#">{{ section.settings.account_link3 | default: 'Online Payment Portal' }}</a></li>
+        </ul>
+      </div>
+      
+      <!-- Company Column -->
+      <div class="custom-footer__column">
+        <h3>{{ section.settings.company_links_heading | default: 'Company' }}</h3>
+        <ul>
+          <li><a href="#">{{ section.settings.company_link1 | default: 'About BCS' }}</a></li>
+          <li><a href="#">{{ section.settings.company_link2 | default: 'Meet the Team' }}</a></li>
+          <li><a href="#">{{ section.settings.company_link3 | default: 'Careers' }}</a></li>
+          <li><a href="#">{{ section.settings.company_link4 | default: 'Locations' }}</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Bottom Section with Separator Line -->
+  <div class="custom-footer__bottom">
+    <div class="custom-footer__bottom-content">
+      <div class="custom-footer__bottom-left">
+        <span>© 2025 Building Controls & Solutions. All Rights Reserved.</span>
+      </div>
+      
+      <div class="custom-footer__bottom-center">
+        <span>Find us on:</span>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <span>|</span>
+        <a href="#">Terms of Use</a>
+        <span>|</span>
+        <a href="#">Privacy Policy</a>
+        <span>|</span>
+        <a href="#">Shipping Policy</a>
+        <span>|</span>
+        <a href="#">Return Policy</a>
+      </div>
+      
+      <div class="custom-footer__payment-methods">
+        <div class="custom-footer__payment-icon visa">VISA</div>
+        <div class="custom-footer__payment-icon mastercard">MC</div>
+        <div class="custom-footer__payment-icon amex">AMEX</div>
+        <div class="custom-footer__payment-icon discover">DISC</div>
+        <div class="custom-footer__payment-icon apple-pay">AP</div>
+        <div class="custom-footer__payment-icon google-pay">GP</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Custom Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "company_heading",
+      "label": "Company Heading",
+      "default": "The Smart Choice in Building Automation Products & Solutions"
+    },
+    {
+      "type": "textarea",
+      "id": "company_description",
+      "label": "Company Description",
+      "default": "In the future, buildings will all be smarter - designed, engineered, and constructed to be exceptionally dependable, environmentally efficient, and ergonomically friendly work environments."
+    },
+    {
+      "type": "text",
+      "id": "support_heading",
+      "label": "Support Heading",
+      "default": "Support"
+    },
+    {
+      "type": "text",
+      "id": "support_link1",
+      "label": "Support Link 1",
+      "default": "Request Literature"
+    },
+    {
+      "type": "text",
+      "id": "support_link2",
+      "label": "Support Link 2",
+      "default": "Customer Application"
+    },
+    {
+      "type": "text",
+      "id": "support_link3",
+      "label": "Support Link 3",
+      "default": "Contact Us"
+    },
+    {
+      "type": "text",
+      "id": "resources_heading",
+      "label": "Resources Heading",
+      "default": "Resources"
+    },
+    {
+      "type": "text",
+      "id": "resources_link1",
+      "label": "Resources Link 1",
+      "default": "News & Resources"
+    },
+    {
+      "type": "text",
+      "id": "resources_link2",
+      "label": "Resources Link 2",
+      "default": "Line Card"
+    },
+    {
+      "type": "text",
+      "id": "resources_link3",
+      "label": "Resources Link 3",
+      "default": "Training & Event Calendar"
+    },
+    {
+      "type": "text",
+      "id": "account_heading",
+      "label": "My Account Heading",
+      "default": "My Account"
+    },
+    {
+      "type": "text",
+      "id": "account_link1",
+      "label": "Account Link 1",
+      "default": "Track My Order"
+    },
+    {
+      "type": "text",
+      "id": "account_link2",
+      "label": "Account Link 2",
+      "default": "Existing Order"
+    },
+    {
+      "type": "text",
+      "id": "account_link3",
+      "label": "Account Link 3",
+      "default": "Online Payment Portal"
+    },
+    {
+      "type": "text",
+      "id": "company_links_heading",
+      "label": "Company Links Heading",
+      "default": "Company"
+    },
+    {
+      "type": "text",
+      "id": "company_link1",
+      "label": "Company Link 1",
+      "default": "About BCS"
+    },
+    {
+      "type": "text",
+      "id": "company_link2",
+      "label": "Company Link 2",
+      "default": "Meet the Team"
+    },
+    {
+      "type": "text",
+      "id": "company_link3",
+      "label": "Company Link 3",
+      "default": "Careers"
+    },
+    {
+      "type": "text",
+      "id": "company_link4",
+      "label": "Company Link 4",
+      "default": "Locations"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Footer",
+      "category": "Footer"
+    }
+  ]
+}
+{% endschema %} 

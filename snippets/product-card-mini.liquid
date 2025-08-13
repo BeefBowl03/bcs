@@ -31,6 +31,9 @@
   if product_not_for_sale and product.has_only_default_variant
     assign always_open_quickbuy = true
   endif
+  assign variant = product.selected_or_first_available_variant
+  assign stock = variant.inventory_quantity
+  assign first_collection = product.collections | first
 -%}
 
 <div class="card card--row card--related {{ classes }} relative flex"{% if id %} id="{{ id }}"{% endif %}>
@@ -49,6 +52,11 @@
   </div>
 
   <div class="card__info">
+    {%- if first_collection -%}
+      <div class="card__category text-xs text-muted mb-1">
+        {{ first_collection.title | escape }}
+      </div>
+    {%- endif -%}
     <p class="h6 regular-text mt-2 mb-1">
       <a href="{{ product.url }}" class="card-link text-current">
         {{ product.title | escape }}
@@ -56,6 +64,24 @@
     </p>
 
     {%- render 'price', product: product -%}
+    
+    <div class="card__availability text-sm mb-2">
+      {%- if product.available -%}
+        {%- if product.variants.size > 1 -%}
+          <span class="text-success">In stock</span>
+        {%- else -%}
+          {%- if stock > 0 and stock <= 20 -%}
+            <span class="text-warning">Low stock ({{ stock }} units)</span>
+          {%- elsif stock > 20 -%}
+            <span class="text-success">In stock ({{ stock }} units)</span>
+          {%- else -%}
+            <span class="text-success">In stock</span>
+          {%- endif -%}
+        {%- endif -%}
+      {%- else -%}
+        <span class="text-error">Out of stock</span>
+      {%- endif -%}
+    </div>
 
     {%- unless disable_quickbuy or settings.enable_quick_add == false -%}
       {%- if product.has_only_default_variant and always_open_quickbuy != true -%}
