@@ -330,9 +330,6 @@
                         </span>
                       {%- endif -%}
                     </div>
-                    <div class="price__label">
-                      <span class="price__retail-label">// Retail Price</span>
-                    </div>
                     <div class="price__signin">
                       <a href="/account/login" class="btn btn--outline btn--member-signin">
                         Sign In for Member Pricing
@@ -607,13 +604,13 @@
                         {%- endif -%}
                       </button>
                     </div>
-                  </div>
 
-                  {%- if enable_dynamic_checkout -%}
-                    <div class="product-info__dynamic-checkout-button mt-4">
-                      {{ form | payment_button }}
-                    </div>
-                  {%- endif -%}
+                    {%- if enable_dynamic_checkout -%}
+                      <div class="product-info__dynamic-checkout-button">
+                        {{ form | payment_button }}
+                      </div>
+                    {%- endif -%}
+                  </div>
                 {%- endform -%}
               </product-form>
 
