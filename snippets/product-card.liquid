@@ -230,6 +230,55 @@
 
           {%- if settings.card_price_bottom == false -%}
             {%- render 'price', product: product, class: "price--top" -%}
+            
+            {%- comment -%} Always show inventory status below price {%- endcomment -%}
+            {%- liquid
+              assign total = 0
+              assign inventory_policy = ''
+              for variant in product.variants
+                if variant.inventory_quantity > 0
+                  assign total = total | plus: variant.inventory_quantity
+                endif
+                if variant.inventory_policy == 'continue'
+                  assign inventory_policy = 'continue'
+                endif
+              endfor
+
+              if total <= 0
+                if inventory_policy == 'continue'
+                  assign inventory_level = 'backordered'
+                elsif product.available
+                  assign inventory_level = 'in_stock'
+                else
+                  assign inventory_level = 'none'
+                endif
+              elsif total <= 5
+                assign inventory_level = 'very_low'
+              elsif total <= 20
+                assign inventory_level = 'low'
+              else
+                assign inventory_level = 'normal'
+              endif
+            -%}
+
+            <div class="inventory-status mt-2 text-sm" data-inventory-level="{{ inventory_level }}">
+              {%- if inventory_level == 'very_low' -%}
+                <span class="inventory-dot inventory-dot--very-low"></span>
+                Very low stock ({{ total }} units)
+              {%- elsif inventory_level == 'low' -%}
+                <span class="inventory-dot inventory-dot--low"></span>
+                Low stock ({{ total }} units)
+              {%- elsif inventory_level == 'backordered' -%}
+                <span class="inventory-dot inventory-dot--backordered"></span>
+                Backordered
+              {%- elsif inventory_level == 'none' -%}
+                <span class="inventory-dot inventory-dot--none"></span>
+                Out of stock
+              {%- else -%}
+                <span class="inventory-dot inventory-dot--normal"></span>
+                In stock ({{ total }} units)
+              {%- endif -%}
+            </div>
           {%- endif -%}
 
           {%- if settings.card_colors_style != 'none' -%}
@@ -315,7 +364,12 @@
             {%- endfor -%}
           {%- endif -%}
 
-          {%- if settings.card_show_inventory and current_variant.inventory_management != blank -%}
+          {%- if settings.card_price_bottom -%}
+            <div class="flex grow items-end">
+              {%- render 'price', product: product, class: "price--bottom" -%}
+            </div>
+            
+            {%- comment -%} Always show inventory status below price {%- endcomment -%}
             {%- liquid
               assign total = 0
               assign inventory_policy = ''
@@ -330,58 +384,38 @@
 
               if total <= 0
                 if inventory_policy == 'continue'
-                  if settings.hide_no_stock_backordered
-                    assign inventory_level = 'hide'
-                  else
-                    assign inventory_level = 'backordered'
-                  endif
+                  assign inventory_level = 'backordered'
                 elsif product.available
                   assign inventory_level = 'in_stock'
                 else
-                  assign inventory_level = 'hide'
+                  assign inventory_level = 'none'
                 endif
-              elsif total <= settings.inventory_threshold_very_low
+              elsif total <= 5
                 assign inventory_level = 'very_low'
-              elsif total <= settings.inventory_threshold_low
+              elsif total <= 20
                 assign inventory_level = 'low'
               else
                 assign inventory_level = 'normal'
               endif
-
-              if inventory_level == "normal" or inventory_level == "in_stock"
-                if settings.inventory_show_notice == "low"
-                  assign inventory_level = 'hide'
-                endif
-              endif
             -%}
 
-            {%- unless inventory_level == 'hide' -%}
-              <div class="{% if settings.show_dividers %}mt-3 border-top pt-3{% else %}pt-5{% endif %} text-xs product-inventory__status" data-inventory-level="{{ inventory_level }}">
-                {%- if inventory_level == 'very_low' -%}
-                  {{ 'products.inventory.very_low_stock' | t }}
-                  {%- if settings.inventory_show_count != "never" and total > 0 -%}
-                    ({{ 'products.inventory.available_count' | t: count: total }})
-                  {%- endif -%}
-                {%- elsif inventory_level == 'low' -%}
-                  {{ 'products.inventory.low_stock' | t }}
-                  {%- if settings.inventory_show_count != "never" and total > 0 -%}
-                    ({{ 'products.inventory.available_count' | t: count: total }})
-                  {%- endif -%}
-                {%- elsif inventory_level == 'backordered' -%}
-                  {{ 'products.inventory.backordered' | t }}
-                {%- else -%}
-                  {{ 'products.inventory.in_stock' | t }}
-                  {%- if settings.inventory_show_count == "always" and total > 0 -%}
-                    ({{ 'products.inventory.available_count' | t: count: total }})
-                  {%- endif -%}
-                {%- endif -%}
-              </div>
-            {%- endunless -%}
-          {%- endif -%}
-
-          {%- if settings.card_price_bottom -%}
-            <div class="flex grow items-end">
-              {%- render 'price', product: product, class: "price--bottom" -%}
+            <div class="inventory-status mt-2 text-sm" data-inventory-level="{{ inventory_level }}">
+              {%- if inventory_level == 'very_low' -%}
+                <span class="inventory-dot inventory-dot--very-low"></span>
+                Very low stock ({{ total }} units)
+              {%- elsif inventory_level == 'low' -%}
+                <span class="inventory-dot inventory-dot--low"></span>
+                Low stock ({{ total }} units)
+              {%- elsif inventory_level == 'backordered' -%}
+                <span class="inventory-dot inventory-dot--backordered"></span>
+                Backordered
+              {%- elsif inventory_level == 'none' -%}
+                <span class="inventory-dot inventory-dot--none"></span>
+                Out of stock
+              {%- else -%}
+                <span class="inventory-dot inventory-dot--normal"></span>
+                In stock ({{ total }} units)
+              {%- endif -%}
             </div>
           {%- endif -%}
         </div>

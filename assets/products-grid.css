@@ -95,6 +95,259 @@ body.tab-used .products-toolbar__sort .custom-select:focus-within .custom-select
   outline: auto -webkit-focus-ring-color;
 }
 
+/* Inventory status styling */
+.inventory-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  color: #374151;
+  padding: 0.25rem 0;
+}
+
+.inventory-status .inventory-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.inventory-dot--normal,
+.inventory-dot--in_stock {
+  background-color: #10b981;
+}
+
+.inventory-dot--low {
+  background-color: #f59e0b;
+}
+
+.inventory-dot--very-low {
+  background-color: #ef4444;
+}
+
+.inventory-dot--backordered {
+  background-color: #6b7280;
+}
+
+.inventory-dot--none {
+  background-color: #ef4444;
+}
+
+/* Apply colors to text based on inventory level */
+.inventory-status[data-inventory-level="normal"],
+.inventory-status[data-inventory-level="in_stock"] {
+  color: rgb(var(--in-stock-text-color));
+}
+
+.inventory-status[data-inventory-level="low"] {
+  color: rgb(var(--low-stock-text-color));
+}
+
+.inventory-status[data-inventory-level="very_low"] {
+  color: rgb(var(--very-low-stock-text-color));
+}
+
+.inventory-status[data-inventory-level="backordered"] {
+  color: rgb(var(--no-stock-backordered-text-color));
+}
+
+.inventory-status[data-inventory-level="none"] {
+  color: rgb(var(--no-stock-text-color));
+}
+
+/* Ensure price styling is applied to all price elements */
+.card .price,
+.card .price__current {
+  font-size: 2.5rem !important;
+  font-weight: 700 !important;
+}
+
+.card .price--on-sale .price__was {
+  font-size: 1.5rem !important;
+  color: #6b7280 !important;
+}
+
+/* Make Add to Cart button more rounded */
+.card__quick-add .btn--primary {
+  border-radius: 25px !important;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.card__quick-add .btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Also style the secondary button for consistency */
+.card__quick-add .btn--secondary {
+  border-radius: 25px !important;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.card__quick-add .btn--secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Product card layout improvements */
+.card--product {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.card--product:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card__title {
+  font-size: 1.75rem;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.card__vendor {
+  color: #6b7280;
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.price {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #1f2937;
+}
+
+.price--on-sale .price__was {
+  text-decoration: line-through;
+  color: #6b7280;
+  font-size: 1.5rem;
+  margin-left: 0.5rem;
+}
+
+/* Ensure proper spacing between elements */
+.card__info-inner {
+  padding: 1rem;
+}
+
+.card__media {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Quick add section styling */
+.card__quick-add {
+  padding: 1rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  background: #f9fafb;
+}
+
+.card__quick-add .btn {
+  margin-bottom: 0.5rem;
+}
+
+.card__quick-add .btn:last-child {
+  margin-bottom: 0;
+}
+
+/* Products grid layout - 4 products per row - Override Tailwind classes */
+.products-grid,
+.products-grid .grid,
+.collection .products-grid,
+.collection .products-grid .grid,
+.main-products-grid .grid,
+.grid[class*="grid-cols"],
+.grid[class*="sm:grid-cols"],
+.grid[class*="lg:grid-cols"],
+.grid[class*="xl:grid-cols"] {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 2rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Override specific Tailwind grid classes */
+.grid.grid-cols-1,
+.grid.grid-cols-2,
+.grid.grid-cols-3,
+.grid.grid-cols-4,
+.grid.grid-cols-5,
+.grid.sm\:grid-cols-1,
+.grid.sm\:grid-cols-2,
+.grid.sm\:grid-cols-3,
+.grid.lg\:grid-cols-1,
+.grid.lg\:grid-cols-2,
+.grid.lg\:grid-cols-3,
+.grid.lg\:grid-cols-4,
+.grid.xl\:grid-cols-1,
+.grid.xl\:grid-cols-2,
+.grid.xl\:grid-cols-3,
+.grid.xl\:grid-cols-4,
+.grid.xl\:grid-cols-5 {
+  grid-template-columns: repeat(4, 1fr) !important;
+}
+
+/* Responsive grid adjustments */
+@media (max-width: 1200px) {
+  .products-grid,
+  .products-grid .grid,
+  .collection .products-grid,
+  .collection .products-grid .grid,
+  .main-products-grid .grid,
+  .grid[class*="grid-cols"],
+  .grid[class*="sm:grid-cols"],
+  .grid[class*="lg:grid-cols"],
+  .grid[class*="xl:grid-cols"] {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 1.5rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .products-grid,
+  .products-grid .grid,
+  .collection .products-grid,
+  .collection .products-grid .grid,
+  .main-products-grid .grid,
+  .grid[class*="grid-cols"],
+  .grid[class*="sm:grid-cols"],
+  .grid[class*="lg:grid-cols"],
+  .grid[class*="xl:grid-cols"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .products-grid,
+  .products-grid .grid,
+  .collection .products-grid,
+  .collection .products-grid .grid,
+  .main-products-grid .grid,
+  .grid[class*="grid-cols"],
+  .grid[class*="sm:grid-cols"],
+  .grid[class*="lg:grid-cols"],
+  .grid[class*="xl:grid-cols"] {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+}
+
 @media (max-width: 768.98px) {
   .products-toolbar {
     justify-content: space-between;
