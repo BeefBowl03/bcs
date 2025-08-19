@@ -3519,7 +3519,7 @@ sup {
 }
 
 .qty-input {
-  --padding: var(--btn-padding-y, 12px);
+  --padding: var(--btn-padding-y, 8px);
   --size: calc((var(--btn-border-width) + var(--padding)) * 2 + 1.4rem);
 }
 

@@ -109,8 +109,9 @@
   border-top-color: rgba(var(--info-text-color)/0.3);
 }
 
-.quick-add__alert {
-  display: block !important;
+/* Use higher specificity instead of !important */
+.quick-add-drawer .drawer__footer .quick-add__alert {
+  display: block;
   z-index: -2;
   bottom: 100%;
   transition: transform 0.5s, opacity 0.5s, visibility 0.5s;
@@ -162,9 +163,11 @@
     padding-right: 10px;
     padding-left: 10px;
   }
-  .mob\:card__quick-add--icon {
+  /* Use higher specificity instead of !important */
+  .main-products-grid .mob\:card__quick-add--icon,
+  .products-grid .mob\:card__quick-add--icon {
     text-align: end;
-    pointer-events: none !important;
+    pointer-events: none;
   }
   .mob\:card__quick-add--icon .btn {
     width: auto;
@@ -198,8 +201,10 @@
   .quick-add-info__details {
     padding-inline-start: calc(8 * var(--space-unit));
   }
-  .card:hover .desktop\:card__quick-add--icon {
-    pointer-events: none !important;
+  /* Use higher specificity instead of !important */
+  .main-products-grid .card:hover .desktop\:card__quick-add--icon,
+  .products-grid .card:hover .desktop\:card__quick-add--icon {
+    pointer-events: none;
   }
   .card:hover .desktop\:card__quick-add--icon .btn {
     pointer-events: initial;
