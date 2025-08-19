@@ -23,8 +23,8 @@
 
   {%- if label_count < limit and settings.show_custom_label and product.metafields.theme.label != blank -%}
     {%- assign label_count = label_count | plus: 1 -%}
-    <div class="product-label-wrapper flex{% if settings.product_label_card_position contains "end" %} justify-end{% endif %}">
-      <span class="product-label product-label--custom">
+    <div class="flex{% if settings.product_label_card_position contains "end" %} justify-end{% endif %}">
+      <span class="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-md">
         {% if settings.custom_label_icon != "none" %}
           {% render 'icon', icon: settings.custom_label_icon, width: 14, height: 14 %}
         {% endif %}
@@ -35,8 +35,8 @@
 
   {%- if label_count < limit and product.template_suffix contains 'preorder' -%}
     {%- assign label_count = label_count | plus: 1 -%}
-    <div class="product-label-wrapper flex{% if settings.product_label_card_position contains "end" %} justify-end{% endif %}">
-      <span class="product-label product-label--preorder">
+    <div class="flex{% if settings.product_label_card_position contains "end" %} justify-end{% endif %}">
+      <span class="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-purple-100 text-purple-800 rounded-md">
         {% if settings.preorder_label_icon != "none" %}
           {% render 'icon', icon: settings.preorder_label_icon, width: 14, height: 14 %}
         {% endif %}
@@ -48,8 +48,8 @@
   {%- if label_count < limit and settings.show_sold_out_label -%}
     {%- if is_product_card and product.available == false -%}
       {%- assign label_count = label_count | plus: 1 -%}
-      <div class="product-label-wrapper flex{% if settings.product_label_card_position contains "end" %} justify-end{% endif %}">
-        <span class="product-label product-label--sold-out">
+      <div class="flex{% if settings.product_label_card_position contains "end" %} justify-end{% endif %}">
+        <span class="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-gray-100 text-gray-800 rounded-md">
           {% if settings.sold_out_label_icon != "none" %}
             {% render 'icon', icon: settings.sold_out_label_icon, width: 14, height: 14 %}
           {% endif %}
@@ -58,8 +58,8 @@
       </div>
     {%- elsif is_product_card == false and variant and variant.available == false -%}
       {%- assign label_count = label_count | plus: 1 -%}
-      <div class="product-label-wrapper flex{% if settings.product_label_card_position contains "end" %} justify-end{% endif %}">
-        <span class="product-label product-label--sold-out">
+      <div class="flex{% if settings.product_label_card_position contains "end" %} justify-end{% endif %}">
+        <span class="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-gray-100 text-gray-800 rounded-md">
           {% if settings.sold_out_label_icon != "none" %}
             {% render 'icon', icon: settings.sold_out_label_icon, width: 14, height: 14 %}
           {% endif %}
@@ -123,8 +123,8 @@
         assign label_count = label_count | plus: 1
       -%}
       {%- if sale_label_text -%}
-        <div class="product-label-wrapper flex{% if settings.product_label_card_position contains "end" %} justify-end{% endif %}">
-          <span class="product-label product-label--sale">
+        <div class="flex{% if settings.product_label_card_position contains "end" %} justify-end{% endif %}">
+          <span class="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-red-100 text-red-800 rounded-md">
             {% if settings.sale_label_icon != "none" %}
               {% render 'icon', icon: settings.sale_label_icon, width: 14, height: 14 %}
             {% endif %}
@@ -171,8 +171,8 @@
     -%}
     {%- if new_label_text -%}
       {%- assign label_count = label_count | plus: 1 -%}
-      <div class="product-label-wrapper flex{% if settings.product_label_card_position contains "end" %} justify-end{% endif %}">
-        <span class="product-label product-label--new">
+      <div class="flex{% if settings.product_label_card_position contains "end" %} justify-end{% endif %}">
+        <span class="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-md">
           {% if settings.new_label_icon != "none" %}
             {% render 'icon', icon: settings.new_label_icon, width: 14, height: 14 %}
           {% endif %}
@@ -183,9 +183,9 @@
   {%- endif -%}
 
   {%- if is_product_card != true and variant and variant.metafields.theme.label != blank -%}
-    <div class="product-label-wrapper flex">
-        <span class="product-label product-label--custom product-label--custom-variant"
-              style="{% if variant.metafields.theme.label_background_color != blank %}--custom-label-bg-color: {{ variant.metafields.theme.label_background_color.value.rgb }};{% endif %}{% if variant.metafields.theme.label_text_color != blank %}--custom-label-text-color: {{ variant.metafields.theme.label_text_color.value.rgb }};{% endif %}">
+    <div class="flex">
+        <span class="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-md"
+              style="{% if variant.metafields.theme.label_background_color != blank %}background-color: rgb({{ variant.metafields.theme.label_background_color.value.rgb }});{% endif %}{% if variant.metafields.theme.label_text_color != blank %}color: rgb({{ variant.metafields.theme.label_text_color.value.rgb }});{% endif %}">
           {% if show_variant_icon and settings.custom_label_icon != "none" %}
             {% render 'icon', icon: settings.custom_label_icon, width: 14, height: 14 %}
           {% endif %}
@@ -196,7 +196,7 @@
 {%- endcapture -%}
 
 {%- if product_label != blank -%}
-  <div class="product-label-container{% if position %} absolute {{ position }}{% endif %}">
+  <div class="{% if position %} absolute {{ position }}{% endif %} z-10">
     {{- product_label -}}
   </div>
 {%- endif -%}

@@ -1,6 +1,9 @@
 {{ 'products-grid.css' | asset_url | stylesheet_tag }}
 {{ 'product.css' | asset_url | stylesheet_tag }}
+{{ 'product-compare.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'products-toolbar.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'compare-drawer.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'compare-modal.js' | asset_url }}" defer="defer"></script>
 
 {%- if settings.card_hover_action == 'slideshow' -%}
   <script src="{{ 'product-card-image-slider.js' | asset_url }}" defer="defer"></script>
@@ -39,14 +42,14 @@
 
   if collection.products.size > 0
     if section.settings.card_size == 'small'
-      assign grid_classes_filters_open = grid_mobile_cols | append: ' sm:grid-cols-3 xl:grid-cols-4 small-cards-desktop'
-      assign grid_classes_filters_closed = grid_mobile_cols | append: ' sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 small-cards-desktop'
+      assign grid_classes_filters_open = grid_mobile_cols | append: ' sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4'
+      assign grid_classes_filters_closed = grid_mobile_cols | append: ' sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4'
     elsif section.settings.card_size == 'medium'
-      assign grid_classes_filters_open = grid_mobile_cols | append: ' sm:grid-cols-3'
-      assign grid_classes_filters_closed = grid_mobile_cols | append: ' sm:grid-cols-3 xl:grid-cols-4'
+      assign grid_classes_filters_open = grid_mobile_cols | append: ' sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4'
+      assign grid_classes_filters_closed = grid_mobile_cols | append: ' sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4'
     else
-      assign grid_classes_filters_open = grid_mobile_cols | append: ' sm:grid-cols-2 xl:grid-cols-3'
-      assign grid_classes_filters_closed = grid_mobile_cols | append: ' sm:grid-cols-2 xl:grid-cols-3'
+      assign grid_classes_filters_open = grid_mobile_cols | append: ' sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4'
+      assign grid_classes_filters_closed = grid_mobile_cols | append: ' sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4'
     endif
 
     if settings.prod_card_image_ratio == 'shortest'
@@ -116,9 +119,9 @@
             endif
           -%}
 
-          <ul class="grid mb-8 md:mb-12 {% if section.settings.filters_open_lg %}{{ grid_classes_filters_open }}{% else %}{{ grid_classes_filters_closed }}{% endif %} gap-x-theme {% if settings.card_contain %}gap-y-5 md:gap-y-8{% else %}gap-y-16{% endif %}"
-              data-filters-open-classes="grid mb-8 md:mb-12 {{ grid_classes_filters_open }} gap-x-theme {% if settings.card_contain %}gap-y-5 md:gap-y-8{% else %}gap-y-16{% endif %}"
-              data-filters-closed-classes="grid mb-8 md:mb-12 {{ grid_classes_filters_closed }} gap-x-theme {% if settings.card_contain %}gap-y-5 md:gap-y-8{% else %}gap-y-16{% endif %}{% unless paginate.pages > 1 %} mb-8 md:mb-12{% endunless %}" role="list">
+          <ul class="grid mb-8 md:mb-12 {% if section.settings.filters_open_lg %}{{ grid_classes_filters_open }}{% else %}{{ grid_classes_filters_closed }}{% endif %} gap-4 md:gap-6 lg:gap-8 {% if settings.card_contain %}gap-y-5 md:gap-y-8{% else %}gap-y-16{% endif %}"
+              data-filters-open-classes="grid mb-8 md:mb-12 {{ grid_classes_filters_open }} gap-4 md:gap-6 lg:gap-8 {% if settings.card_contain %}gap-y-5 md:gap-y-8{% else %}gap-y-16{% endif %}"
+              data-filters-closed-classes="grid mb-8 md:mb-12 {{ grid_classes_filters_closed }} gap-4 md:gap-6 lg:gap-8 {% if settings.card_contain %}gap-y-5 md:gap-y-8{% else %}gap-y-16{% endif %}{% unless paginate.pages > 1 %} mb-8 md:mb-12{% endunless %}" role="list">
             {%- comment -%}Process wide promos aligned top{%- endcomment -%}
             {%- for block in section.blocks -%}
               {%- liquid
@@ -261,6 +264,10 @@
     </custom-pagination>
   {%- endpaginate -%}
 </div>
+
+{%- if settings.enable_compare -%}
+  {% render 'product-compare' %}
+{%- endif -%}
 
 {% schema %}
 {

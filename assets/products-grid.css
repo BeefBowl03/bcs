@@ -196,158 +196,24 @@ body.tab-used .products-toolbar__sort .custom-select:focus-within .custom-select
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* Product card layout improvements */
-.card--product {
-  border-radius: 12px;
-  overflow: hidden;
-  transition: all 0.2s ease;
-  background: white;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-.card--product:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-}
-
-.card__title {
-  font-size: 1.75rem;
-  line-height: 1.3;
-  margin-bottom: 0.5rem;
-  color: #1f2937;
-  font-weight: 600;
-}
-
-.card__vendor {
-  color: #6b7280;
-  font-size: 1.125rem;
-  margin-bottom: 0.5rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.price {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  color: #1f2937;
-}
-
-.price--on-sale .price__was {
-  text-decoration: line-through;
-  color: #6b7280;
-  font-size: 1.5rem;
-  margin-left: 0.5rem;
-}
-
-/* Ensure proper spacing between elements */
-.card__info-inner {
-  padding: 1rem;
-}
-
-.card__media {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-/* Quick add section styling */
-.card__quick-add {
-  padding: 1rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
-  background: #f9fafb;
-}
-
-.card__quick-add .btn {
-  margin-bottom: 0.5rem;
-}
-
-.card__quick-add .btn:last-child {
-  margin-bottom: 0;
-}
-
-/* Products grid layout - 4 products per row - Override Tailwind classes */
+/* Products grid layout - Let Tailwind handle responsive grid */
 .products-grid,
 .products-grid .grid,
 .collection .products-grid,
 .collection .products-grid .grid,
-.main-products-grid .grid,
+.main-products-grid .grid {
+  /* Remove forced grid overrides to let Tailwind work properly */
+}
+
+/* Remove specific grid overrides that conflict with Tailwind */
 .grid[class*="grid-cols"],
 .grid[class*="sm:grid-cols"],
 .grid[class*="lg:grid-cols"],
 .grid[class*="xl:grid-cols"] {
-  display: grid !important;
-  grid-template-columns: repeat(4, 1fr) !important;
-  gap: 2rem !important;
-  margin: 0 !important;
-  padding: 0 !important;
+  /* Let Tailwind handle grid layout */
 }
 
-/* Override specific Tailwind grid classes */
-.grid.grid-cols-1,
-.grid.grid-cols-2,
-.grid.grid-cols-3,
-.grid.grid-cols-4,
-.grid.grid-cols-5,
-.grid.sm\:grid-cols-1,
-.grid.sm\:grid-cols-2,
-.grid.sm\:grid-cols-3,
-.grid.lg\:grid-cols-1,
-.grid.lg\:grid-cols-2,
-.grid.lg\:grid-cols-3,
-.grid.lg\:grid-cols-4,
-.grid.xl\:grid-cols-1,
-.grid.xl\:grid-cols-2,
-.grid.xl\:grid-cols-3,
-.grid.xl\:grid-cols-4,
-.grid.xl\:grid-cols-5 {
-  grid-template-columns: repeat(4, 1fr) !important;
-}
-
-/* Responsive grid adjustments */
-@media (max-width: 1200px) {
-  .products-grid,
-  .products-grid .grid,
-  .collection .products-grid,
-  .collection .products-grid .grid,
-  .main-products-grid .grid,
-  .grid[class*="grid-cols"],
-  .grid[class*="sm:grid-cols"],
-  .grid[class*="lg:grid-cols"],
-  .grid[class*="xl:grid-cols"] {
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 1.5rem !important;
-  }
-}
-
-@media (max-width: 768px) {
-  .products-grid,
-  .products-grid .grid,
-  .collection .products-grid,
-  .collection .products-grid .grid,
-  .main-products-grid .grid,
-  .grid[class*="grid-cols"],
-  .grid[class*="sm:grid-cols"],
-  .grid[class*="lg:grid-cols"],
-  .grid[class*="xl:grid-cols"] {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 1rem !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .products-grid,
-  .products-grid .grid,
-  .collection .products-grid,
-  .collection .products-grid .grid,
-  .main-products-grid .grid,
-  .grid[class*="grid-cols"],
-  .grid[class*="sm:grid-cols"],
-  .grid[class*="lg:grid-cols"],
-  .grid[class*="xl:grid-cols"] {
-    grid-template-columns: 1fr !important;
-    gap: 1rem !important;
-  }
-}
-
+/* Responsive grid adjustments - Let Tailwind handle this */
 @media (max-width: 768.98px) {
   .products-toolbar {
     justify-content: space-between;

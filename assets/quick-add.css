@@ -315,3 +315,106 @@
     padding-inline-start: 150px;
   }
 }
+
+/* Quick Add Drawer Button Layout Fixes */
+.quick-add-drawer .drawer__footer {
+  padding: 1rem;
+}
+
+.quick-add-drawer .drawer__footer product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.quick-add-drawer .drawer__footer .qty-input--combined {
+  --padding: 8px;
+  --size: calc((var(--btn-border-width) + 8px) * 2 + 1.4rem);
+  max-width: 120px;
+  align-self: flex-start;
+}
+
+.quick-add-drawer .drawer__footer .qty-input__btn {
+  width: calc(8px * 2 + 1.4rem);
+  height: calc(8px * 2 + 1.4rem);
+}
+
+.quick-add-drawer .drawer__footer .qty-input__input {
+  width: 2.5rem;
+  padding: 8px 0;
+}
+
+.quick-add-drawer .drawer__footer .btn {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  min-height: 44px;
+}
+
+.quick-add-drawer .drawer__footer .btn[name="add"] {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.quick-add-drawer .drawer__footer .shopify-payment-button {
+  margin-top: 0;
+}
+
+.quick-add-drawer .drawer__footer .shopify-payment-button__button {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  min-height: 44px;
+}
+
+/* Ensure proper form layout */
+.quick-add-drawer .drawer__footer form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.quick-add-drawer .drawer__footer .product-form__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.quick-add-drawer .drawer__footer .product-form__buttons .qty-input--combined {
+  order: 1;
+  align-self: flex-start;
+}
+
+.quick-add-drawer .drawer__footer .product-form__buttons .btn[name="add"] {
+  order: 2;
+  width: 100%;
+}
+
+.quick-add-drawer .drawer__footer .product-form__buttons .shopify-payment-button {
+  order: 3;
+  width: 100%;
+}
+
+/* Ensure proper button layout on mobile */
+@media (max-width: 768px) {
+  .quick-add-drawer .drawer__footer .drawer__footer {
+    padding: 0.75rem;
+  }
+  
+  .quick-add-drawer .drawer__footer .btn {
+    padding: 0.625rem 0.875rem;
+    font-size: 0.8125rem;
+  }
+  
+  .quick-add-drawer .drawer__footer .qty-input--combined {
+    --padding: 6px;
+    max-width: 100px;
+  }
+  
+  .quick-add-drawer .drawer__footer .qty-input__btn {
+    width: calc(6px * 2 + 1.4rem);
+    height: calc(6px * 2 + 1.4rem);
+  }
+}
