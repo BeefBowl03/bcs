@@ -1,7 +1,0 @@
----
-alwaysApply: true
----
-1. Do not use !important unless necessary
-2. Make sure that the code we are doing is clean, easy to maintain and scalable for the future.
-3. Do not upload to Shopify or Github unless I tell you to.
-4. Use tailwind css as much as possible
