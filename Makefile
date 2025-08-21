@@ -56,7 +56,7 @@ push: check-env check-cli ## Push theme to Shopify store
 
 .PHONY: dev
 dev: check-env check-cli ## Start development server with live reload
-	shopify theme dev --store=$(SHOPIFY_STORE) $(SHOPIFY_FLAGS)
+	shopify theme dev --store=$(SHOPIFY_STORE) $(SHOPIFY_FLAGS) --host=$(SHOPIFY_DEV_HOST) --port=$(SHOPIFY_DEV_PORT) --live-reload=hot-reload
 
 .PHONY: serve
 serve: dev ## Alias for dev command
