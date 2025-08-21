@@ -99,3 +99,13 @@ status: ## Show git and environment status
 	@echo ""
 	@echo "=== Git Status ==="
 	@git status --porcelain 2>/dev/null || echo "Not a git repository"
+
+.PHONY: format-check
+format-check:
+	@echo "Checking code formatting..."
+	npx prettier --check .
+
+.PHONY: format
+format:
+	@echo "Formatting code..."
+	npx prettier --write .
