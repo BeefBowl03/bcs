@@ -104,6 +104,7 @@
     "write-file-atomic": "^5.0.1"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.1.12",
     "@tailwindcss/forms": "^0.5.10",
     "@tailwindcss/postcss": "^4.1.12",
     "@tailwindcss/typography": "^0.5.16",
@@ -111,7 +112,8 @@
     "tailwindcss": "^4.1.12"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "tailwind:dev": "npx @tailwindcss/cli -i ./src/index.css -o ./assets/bundle.css --watch"
   },
   "keywords": [],
   "author": "",

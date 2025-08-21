@@ -54,8 +54,13 @@ push: check-env check-cli ## Push theme to Shopify store
 		shopify theme push --store=$(SHOPIFY_STORE) $(SHOPIFY_FLAGS); \
 	fi
 
+.PHONY: tailwind-dev
+tailwind-dev: ## Start Tailwind CSS development server
+	@echo "Starting Tailwind CSS development server..."
+	@npm run tailwind:dev
+
 .PHONY: dev
-dev: check-env check-cli ## Start development server with live reload
+dev: check-env check-cli tailwind-dev ## Start development server with live reload and TailwindCSS support
 	shopify theme dev --store=$(SHOPIFY_STORE) $(SHOPIFY_FLAGS) --host=$(SHOPIFY_DEV_HOST) --port=$(SHOPIFY_DEV_PORT) --live-reload=hot-reload
 
 .PHONY: serve
