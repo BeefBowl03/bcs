@@ -304,6 +304,287 @@
     ]
   },
   {
+    "name": "Brand Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Primary Brand Colors"
+      },
+      {
+        "type": "color",
+        "id": "brand_white",
+        "label": "Brand White",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "brand_green",
+        "label": "Brand Green",
+        "default": "#168935"
+      },
+      {
+        "type": "color",
+        "id": "brand_yellow",
+        "label": "Brand Yellow",
+        "default": "#FFD700"
+      },
+      {
+        "type": "color",
+        "id": "brand_blue",
+        "label": "Brand Blue",
+        "default": "#2478CC"
+      },
+      {
+        "type": "color",
+        "id": "brand_blue_dark",
+        "label": "Brand Blue Dark",
+        "default": "#081B27"
+      },
+      {
+        "type": "header",
+        "content": "Gray Scale"
+      },
+      {
+        "type": "color",
+        "id": "brand_gray_100",
+        "label": "Gray 100",
+        "default": "#F6F6F6"
+      },
+      {
+        "type": "color",
+        "id": "brand_gray_200",
+        "label": "Gray 200",
+        "default": "#DADADA"
+      },
+      {
+        "type": "color",
+        "id": "brand_gray_300",
+        "label": "Gray 300",
+        "default": "#BBBBBB"
+      },
+      {
+        "type": "color",
+        "id": "brand_gray_400",
+        "label": "Gray 400",
+        "default": "#767676"
+      },
+      {
+        "type": "color",
+        "id": "brand_gray_500",
+        "label": "Gray 500",
+        "default": "#6D6D6D"
+      },
+      {
+        "type": "color",
+        "id": "brand_gray_600",
+        "label": "Gray 600",
+        "default": "#525252"
+      },
+      {
+        "type": "color",
+        "id": "brand_gray_700",
+        "label": "Gray 700",
+        "default": "#3D3D3D"
+      },
+      {
+        "type": "color",
+        "id": "brand_gray_800",
+        "label": "Gray 800",
+        "default": "#212121"
+      },
+      {
+        "type": "header",
+        "content": "Blue Scale"
+      },
+      {
+        "type": "color",
+        "id": "brand_blue_100",
+        "label": "Blue 100",
+        "default": "#D3E4F5"
+      },
+      {
+        "type": "color",
+        "id": "brand_blue_200",
+        "label": "Blue 200",
+        "default": "#BDD7F0"
+      },
+      {
+        "type": "color",
+        "id": "brand_blue_300",
+        "label": "Blue 300",
+        "default": "#A739EB"
+      },
+      {
+        "type": "color",
+        "id": "brand_blue_400",
+        "label": "Blue 400",
+        "default": "#92BCE6"
+      },
+      {
+        "type": "color",
+        "id": "brand_blue_500",
+        "label": "Blue 500",
+        "default": "#7CAEE0"
+      },
+      {
+        "type": "color",
+        "id": "brand_blue_600",
+        "label": "Blue 600",
+        "default": "#66A1DB"
+      },
+      {
+        "type": "color",
+        "id": "brand_blue_700",
+        "label": "Blue 700",
+        "default": "#5093D6"
+      },
+      {
+        "type": "color",
+        "id": "brand_blue_800",
+        "label": "Blue 800",
+        "default": "#3A86D1"
+      },
+      {
+        "type": "header",
+        "content": "Success Colors"
+      },
+      {
+        "type": "color",
+        "id": "brand_success_100",
+        "label": "Success 100",
+        "default": "#E6F9E6"
+      },
+      {
+        "type": "color",
+        "id": "brand_success_200",
+        "label": "Success 200",
+        "default": "#ABEDC6"
+      },
+      {
+        "type": "color",
+        "id": "brand_success_300",
+        "label": "Success 300",
+        "default": "#77E1A5"
+      },
+      {
+        "type": "color",
+        "id": "brand_success_400",
+        "label": "Success 400",
+        "default": "#45D883"
+      },
+      {
+        "type": "color",
+        "id": "brand_success_500",
+        "label": "Success 500",
+        "default": "#27B965"
+      },
+      {
+        "type": "color",
+        "id": "brand_success_600",
+        "label": "Success 600",
+        "default": "#168935"
+      },
+      {
+        "type": "color",
+        "id": "brand_success_700",
+        "label": "Success 700",
+        "default": "#0A6422"
+      },
+      {
+        "type": "header",
+        "content": "Warning Colors"
+      },
+      {
+        "type": "color",
+        "id": "brand_warning_100",
+        "label": "Warning 100",
+        "default": "#F9EDDC"
+      },
+      {
+        "type": "color",
+        "id": "brand_warning_200",
+        "label": "Warning 200",
+        "default": "#F2E1C0"
+      },
+      {
+        "type": "color",
+        "id": "brand_warning_300",
+        "label": "Warning 300",
+        "default": "#E9D5A4"
+      },
+      {
+        "type": "color",
+        "id": "brand_warning_400",
+        "label": "Warning 400",
+        "default": "#E1C988"
+      },
+      {
+        "type": "color",
+        "id": "brand_warning_500",
+        "label": "Warning 500",
+        "default": "#D9BD6C"
+      },
+      {
+        "type": "color",
+        "id": "brand_warning_600",
+        "label": "Warning 600",
+        "default": "#C29E4F"
+      },
+      {
+        "type": "color",
+        "id": "brand_warning_700",
+        "label": "Warning 700",
+        "default": "#A97F32"
+      },
+      {
+        "type": "header",
+        "content": "Error Colors"
+      },
+      {
+        "type": "color",
+        "id": "brand_error_100",
+        "label": "Error 100",
+        "default": "#F8E2DD"
+      },
+      {
+        "type": "color",
+        "id": "brand_error_200",
+        "label": "Error 200",
+        "default": "#EDB7AA"
+      },
+      {
+        "type": "color",
+        "id": "brand_error_300",
+        "label": "Error 300",
+        "default": "#E79A88"
+      },
+      {
+        "type": "color",
+        "id": "brand_error_400",
+        "label": "Error 400",
+        "default": "#DC6E57"
+      },
+      {
+        "type": "color",
+        "id": "brand_error_500",
+        "label": "Error 500",
+        "default": "#CA462A"
+      },
+      {
+        "type": "color",
+        "id": "brand_error_600",
+        "label": "Error 600",
+        "default": "#99351F"
+      },
+      {
+        "type": "color",
+        "id": "brand_error_700",
+        "label": "Error 700",
+        "default": "#662415"
+      }
+    ]
+  },
+  {
     "name": "Typography",
     "settings": [
       {
