@@ -21,17 +21,12 @@ if (!customElements.get('products-toolbar')) {
       if (this.layoutSwitcher) {
         this.layoutSwitcher.addEventListener('change', this.handleLayoutChange.bind(this));
 
-        // Set the layout to grid by default, or use saved preference if it's grid
+        // Set the layout to the layout in localstorage
         const layout = theme.storageUtil.get('products-layout');
-        if (layout && layout === 'grid') {
+        if (layout && layout === 'list') {
           const toggle = document.getElementById(`${layout}-layout-opt`);
           if (toggle) toggle.click();
           this.handleLayoutChange(null, layout);
-        } else {
-          // Default to grid view
-          const gridToggle = document.getElementById('grid-layout-opt');
-          if (gridToggle) gridToggle.click();
-          this.handleLayoutChange(null, 'grid');
         }
       }
 

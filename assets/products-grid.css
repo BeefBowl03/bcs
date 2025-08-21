@@ -384,7 +384,6 @@ body.tab-used .products-toolbar__sort .custom-select:focus-within .custom-select
 .main-products-grid[data-layout="list"] .grid > li product-card .flex.flex-col.flex-1 {
   flex: 1;
 }
-
 .main-products-grid[data-layout="list"] .grid > li product-card .card__quick-add {
   flex: 0 0 auto;
   min-width: 120px;
