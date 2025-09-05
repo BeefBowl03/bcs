@@ -156,18 +156,18 @@
           {%- when 'vendor-sku' -%}
             {%- if block.settings.show_vendor or block.settings.show_sku or block.settings.show_barcode -%}
               <div
-                class="product-info__block product-info__block--sm product-vendor-sku text-sm"
+                class="my-6 first:mt-0 last:mb-0 text-sm"
                 {{ block.shopify_attributes }}
               >
                 {%- if block.settings.show_vendor -%}
                   {%- if collection -%}
                     <span class="product-collection">
-                      <a href="{{ collection.url }}">{{ collection.title }}</a>
+                      <a href="{{ collection.url }}" class="text-current hover:underline">{{ collection.title }}</a>
                     </span>
                   {%- elsif product.collections.size > 0 -%}
                     {%- assign first_collection = product.collections | first -%}
                     <span class="product-collection">
-                      <a href="{{ first_collection.url }}">{{ first_collection.title }}</a>
+                      <a href="{{ first_collection.url }}" class="text-current hover:underline">{{ first_collection.title }}</a>
                     </span>
                   {%- endif -%}
                 {%- endif -%}
@@ -190,29 +190,25 @@
                 {%- endif -%}
 
                 {%- if block.settings.show_barcode -%}
-                  <span
-                    class="product-info__barcode"
+                  <div
+                    class="my-6 first:mt-0 last:mb-0 text-sm"
+                    {{ block.shopify_attributes -}}
                     {% if current_variant.barcode == blank %}
                       hidden
                     {% endif %}
                   >
-                    {%- if block.settings.show_vendor or block.settings.show_sku -%}
-                      &nbsp;|&nbsp;
-                    {%- endif -%}
-                    <span>{{ 'products.product.barcode' | t }}</span>
+                    <span class="product-info-label">{{ 'products.product.barcode' | t }}</span>
                     <span class="product-info__barcode-value">
-                      {%- if current_variant.barcode -%}
-                        {{ current_variant.barcode }}
-                      {%- endif -%}
+                      {%- if current_variant.barcode %}{{ current_variant.barcode }}{% endif -%}
                     </span>
-                  </span>
+                  </div>
                 {%- endif -%}
               </div>
             {%- endif -%}
 
           {%- when 'type' -%}
             {%- if product.type != blank -%}
-              <div class="product-info__block product-info__block--sm text-sm" {{ block.shopify_attributes }}>
+              <div class="my-6 first:mt-0 last:mb-0 text-sm" {{ block.shopify_attributes }}>
                 {%- liquid
                   assign product_type_handle = product.type | handle
                   if collections[product_type_handle].handle == product_type_handle
@@ -226,7 +222,7 @@
             {%- endif -%}
 
           {%- when 'title' -%}
-            <div class="product-info__block product-info__block--sm product-info__title" {{ block.shopify_attributes }}>
+            <div class="my-6 first:mt-0 last:mb-0 -mt-1" {{ block.shopify_attributes }}>
               <h1 class="product-title h5">
                 {{ product.title | escape }}
 
@@ -253,7 +249,7 @@
 
           {%- when 'weight' -%}
             <div
-              class="product-info__block product-info__block--sm product-info__weight"
+              class="my-6 first:mt-0 last:mb-0"
               {{ block.shopify_attributes -}}
               {% unless current_variant.weight > 0 %}
                 hidden
@@ -266,7 +262,7 @@
 
           {%- when 'barcode' -%}
             <div
-              class="product-info__block product-info__block--sm product-info__barcode text-sm"
+              class="my-6 first:mt-0 last:mb-0 text-sm"
               {{ block.shopify_attributes -}}
               {% if current_variant.barcode == blank %}
                 hidden
@@ -279,7 +275,7 @@
             </div>
 
           {%- when 'price' -%}
-            <div class="product-info__block product-info__block--sm product-price" {{ block.shopify_attributes }}>
+            <div class="my-6 first:mt-0 last:mb-0" {{ block.shopify_attributes }}>
               <div class="product-info__price" role="status">
                 {%- comment -%} Dynamic pricing based on customer login status {%- endcomment -%}
                 {%- if customer -%}
@@ -330,9 +326,6 @@
                         </span>
                       {%- endif -%}
                     </div>
-                    <div class="price__label">
-                      <span class="price__retail-label">// Retail Price</span>
-                    </div>
                     <div class="price__signin">
                       <a href="/account/login" class="btn btn--outline btn--member-signin">
                         Sign In for Member Pricing
@@ -365,7 +358,7 @@
           {%- when 'rating' -%}
             {%- if product.metafields.reviews.rating.value != blank -%}
               <div
-                class="product-info__block product-info__block--sm product-info__rating"
+                class="my-6 first:mt-0 last:mb-0 -mt-2"
                 {{ block.shopify_attributes }}
               >
                 {% render 'rating',
@@ -381,7 +374,7 @@
               {%- if section.settings.sticky_atc_panel and product.available -%}
                 <a class="product-options--anchor" id="variants" rel="nofollow"></a>
               {%- endif -%}
-              <div class="product-info__block product-options" {{ block.shopify_attributes }}>
+              <div class="my-6 first:mt-0 last:mb-0" {{ block.shopify_attributes }}>
                 {% render 'variant-picker',
                   product: product,
                   product_form_id: product_form_id,
@@ -394,7 +387,7 @@
             {%- endunless -%}
 
             {%- if block.settings.show_backorder_text -%}
-              <div class="product-info__block product-backorder">
+              <div class="my-6 first:mt-0 last:mb-0">
                 {% render 'backorder', product: product, variant: current_variant %}
               </div>
             {%- endif -%}
@@ -474,12 +467,11 @@
             </div>
 
           {%- when 'delivery-options' -%}
-            <div class="delivery-options" style="margin-bottom: 2rem; width: 100%; overflow: hidden; position: relative;">
-              <div class="delivery-options__grid" style="display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 1rem; margin-bottom: 1.5rem; width: 100%; min-width: 0; position: relative; z-index: 1;">
-                <!-- Instore Pick Up Option -->
-                <div class="delivery-option delivery-option--pickup" style="border: 1px solid rgba(var(--text-color)/0.15); border-radius: 8px; padding: 1rem; background-color: rgba(var(--bg-color)); min-width: 0; flex-shrink: 0; width: 100%; box-sizing: border-box; position: relative; z-index: 2;">
-                  <div class="delivery-option__header" style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem;">
-                    <div class="delivery-option__icon" style="flex-shrink: 0; width: 24px; height: 24px; color: currentColor;">
+            <div class="mb-8 w-full overflow-hidden relative">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 w-full min-w-0 relative z-10">
+                <div class="border border-gray-300 rounded-lg p-4 bg-white min-w-0 flex-shrink-0 w-full box-border relative z-20 flex flex-col min-h-[140px] hover:border-gray-400 hover:shadow-md transition-all duration-200">
+                  <div class="flex items-start gap-3 mb-3">
+                    <div class="flex-shrink-0 w-6 h-6 text-current">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -488,19 +480,18 @@
                     </div>
                     <div class="delivery-option__title">
                       <h4 class="h6 mb-1">Instore Pick Up</h4>
-                      <p class="text-sm">Available today at Dallas Location. <a href="#" style="color: #3b82f6; text-decoration: none; font-size: 0.875rem;">Change Store</a></p>
+                      <p class="text-sm">Available today at Dallas Location. <a href="#" class="text-blue-500 no-underline text-sm hover:underline">Change Store</a></p>
                     </div>
                   </div>
-                  <div class="delivery-option__details">
-                    <p class="text-sm" style="margin: 0; font-size: 0.875rem; color: #10b981;">No Cost</p>
-                    <p class="text-sm" style="margin: 0; font-size: 0.875rem; color: #ef4444;">Very low stock (2 units)</p>
+                  <div class="mt-auto">
+                    <p class="text-sm m-0 text-sm text-green-600">No Cost</p>
+                    <p class="text-sm m-0 text-sm text-red-500">Very low stock (2 units)</p>
                   </div>
                 </div>
 
-                <!-- Ship to Store Option -->
-                <div class="delivery-option delivery-option--ship" style="border: 1px solid rgba(var(--text-color)/0.15); border-radius: 8px; padding: 1rem; background-color: rgba(var(--bg-color)); min-width: 0; flex-shrink: 0; width: 100%; box-sizing: border-box; position: relative; z-index: 2;">
-                  <div class="delivery-option__header" style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem;">
-                    <div class="delivery-option__icon" style="flex-shrink: 0; width: 24px; height: 24px; color: currentColor;">
+                <div class="border border-gray-300 rounded-lg p-4 bg-white min-w-0 flex-shrink-0 w-full box-border relative z-20 flex flex-col min-h-[140px] hover:border-gray-400 hover:shadow-md transition-all duration-200">
+                  <div class="flex items-start gap-3 mb-3">
+                    <div class="flex-shrink-0 w-6 h-6 text-current">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M3 3H21L19 12H7.31" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M7 21C8.10457 21 9 20.1046 9 19C9 17.8954 8.10457 17 7 21C5.89543 17 5 17.8954 5 19C5 20.1046 5.89543 21 7 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -512,16 +503,15 @@
                       <p class="text-sm">Get it as soon as Wednesday 10/15</p>
                     </div>
                   </div>
-                  <div class="delivery-option__details">
-                    <p class="text-sm" style="margin: 0; font-size: 0.875rem; color: #10b981;">No Cost on orders over $50</p>
-                    <p class="text-sm" style="margin: 0; font-size: 0.875rem; color: #10b981;">In stock (274 units)</p>
+                  <div class="mt-auto">
+                    <p class="text-sm m-0 text-sm text-green-600">No Cost on orders over $50</p>
+                    <p class="text-sm m-0 text-sm text-green-600">In stock (274 units)</p>
                   </div>
                 </div>
 
-                <!-- Delivery Option -->
-                <div class="delivery-option delivery-option--delivery" style="border: 1px solid rgba(var(--text-color)/0.15); border-radius: 8px; padding: 1rem; background-color: rgba(var(--bg-color)); min-width: 0; flex-shrink: 0; width: 100%; box-sizing: border-box; position: relative; z-index: 2;">
-                  <div class="delivery-option__header" style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem;">
-                    <div class="delivery-option__icon" style="flex-shrink: 0; width: 24px; height: 24px; color: currentColor;">
+                <div class="border border-gray-300 rounded-lg p-4 bg-white min-w-0 flex-shrink-0 w-full box-border relative z-20 flex flex-col min-h-[140px] hover:border-gray-400 hover:shadow-md transition-all duration-200">
+                  <div class="flex items-start gap-3 mb-3">
+                    <div class="flex-shrink-0 w-6 h-6 text-current">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -533,9 +523,9 @@
                       <p class="text-sm">Usually ships next day</p>
                     </div>
                   </div>
-                  <div class="delivery-option__details">
-                    <p class="text-sm" style="margin: 0; font-size: 0.875rem;">Calculated at checkout</p>
-                    <p class="text-sm" style="margin: 0; font-size: 0.875rem; color: #10b981;">In stock (274 units)</p>
+                  <div class="mt-auto">
+                    <p class="text-sm m-0 text-sm">Calculated at checkout</p>
+                    <p class="text-sm m-0 text-sm text-green-600">In stock (274 units)</p>
                   </div>
                 </div>
               </div>
@@ -607,13 +597,13 @@
                         {%- endif -%}
                       </button>
                     </div>
-                  </div>
 
-                  {%- if enable_dynamic_checkout -%}
-                    <div class="product-info__dynamic-checkout-button mt-4">
-                      {{ form | payment_button }}
-                    </div>
-                  {%- endif -%}
+                    {%- if enable_dynamic_checkout -%}
+                      <div class="product-info__dynamic-checkout-button">
+                        {{ form | payment_button }}
+                      </div>
+                    {%- endif -%}
+                  </div>
                 {%- endform -%}
               </product-form>
 

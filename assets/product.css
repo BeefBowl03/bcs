@@ -249,12 +249,36 @@
 
 .product-info__price {
   font-size: var(--h4-font-size);
+  font-weight: 700;
+}
+
+/* Make price elements bigger on product page */
+.product-info__price .price__current {
+  font-size: var(--h4-font-size);
+  font-weight: 700;
+}
+
+.product-info__price .price__was {
+  font-size: var(--h5-font-size);
+  font-weight: 500;
+}
+
+.product-info__price .price__from {
+  font-size: var(--h6-font-size);
+  font-weight: 500;
 }
 
 .product-info__add-to-cart quantity-input {
-  flex: 1 1 35%;
+  flex: 0 0 auto;
   margin-inline-end: calc(2 * var(--space-unit));
   transition: opacity 0.6s ease;
+  min-width: 90px;
+}
+
+.product-info__add-to-cart quantity-input .qty-input--combined {
+  height: 44px;
+  display: flex;
+  align-items: center;
 }
 
 .product-info__add-to-cart:has(button[disabled]) quantity-input {
@@ -265,11 +289,14 @@
 
 .product-info__add-button {
   display: flex;
-  flex: 0 0 100%;
+  flex: 1 1 auto;
+  margin-inline-end: calc(2 * var(--space-unit));
+  max-width: 250px;
 }
-quantity-input + .product-info__add-button {
-  flex: 1 1 65%;
-  margin-inline-start: calc(2 * var(--space-unit));
+
+.product-info__dynamic-checkout-button {
+  flex: 0 0 auto;
+  min-width: 200px;
 }
 
 .product-info__dynamic-checkout-button shopify-accelerated-checkout {
@@ -282,12 +309,51 @@ quantity-input + .product-info__add-button {
   --shopify-accelerated-checkout-skeleton-animation-duration: 0s;
 }
 
+/* Ensure consistent button heights and alignment */
+.product-info__add-to-cart .btn,
+.product-info__add-to-cart .shopify-payment-button__button--unbranded {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Make the Buy Now button wider */
+.product-info__add-to-cart .shopify-payment-button__button--unbranded {
+  min-width: 200px;
+  width: 100%;
+}
+
+/* Adjust spacing for better visual hierarchy */
+.product-info__add-to-cart {
+  gap: calc(2 * var(--space-unit));
+  align-items: stretch;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+  .product-info__add-to-cart {
+    flex-direction: column;
+    gap: calc(2 * var(--space-unit));
+  }
+  
+  .product-info__add-to-cart quantity-input,
+  .product-info__add-button,
+  .product-info__dynamic-checkout-button {
+    margin-inline-end: 0;
+    width: 100%;
+  }
+  
+  .product-info__add-button .btn {
+    width: 100%;
+  }
+}
+
 .product-info__disclosure {
   font-size: calc(var(--body-font-size) * 0.1rem);
 }
 
 .shopify-payment-button__button {
-  margin-top: calc(4 * var(--space-unit));
   overflow: hidden;
   border-radius: var(--btn-border-radius, 0);
 }
@@ -426,8 +492,23 @@ quantity-input + .product-info__add-button {
 }
 @media (min-width: 1024px) {
   .product-info__add-to-cart quantity-input {
-    flex-basis: 150px;
+    flex-basis: 90px;
+    min-width: 90px;
   }
+  
+  .product-info__add-to-cart {
+    gap: calc(2 * var(--space-unit));
+    align-items: stretch;
+  }
+  
+  .product-info__add-button {
+    max-width: 250px;
+  }
+  
+  .product-info__dynamic-checkout-button {
+    min-width: 250px;
+  }
+  
   .product-details .disclosure > summary {
     padding-top: calc(8 * var(--space-unit));
     padding-bottom: calc(8 * var(--space-unit));
@@ -637,3 +718,4 @@ quantity-input + .product-info__add-button {
   background-color: #000;
   color: #fff;
 }
+

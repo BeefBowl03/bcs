@@ -25,6 +25,35 @@
   {%- render 'doc-head-social' -%}
 
   <link rel="preload" href="{{ 'main.css' | asset_url }}" as="style">
+  <link rel="preload" href="{{ 'bundle.css' |  asset_url }}" as="style">
+
+
+  <!-- Tailwind CSS -->
+    <!--
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'line-clamp': {
+              '2': '2',
+              '3': '3',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  -->
+  <style>
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
 
   {%- style %}
     {{- settings.body_font | font_face: font_display: 'swap' -}}

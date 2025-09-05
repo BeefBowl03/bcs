@@ -3519,7 +3519,7 @@ sup {
 }
 
 .qty-input {
-  --padding: var(--btn-padding-y, 12px);
+  --padding: var(--btn-padding-y, 8px);
   --size: calc((var(--btn-border-width) + var(--padding)) * 2 + 1.4rem);
 }
 
@@ -5611,7 +5611,8 @@ body > .os-scrollbar {
 }
 
 .price--retail .price__signin {
-  margin-left: auto;
+  margin-left: 0;
+  margin-top: 0.5rem;
 }
 
 .btn--member-signin {

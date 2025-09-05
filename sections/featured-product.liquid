@@ -376,13 +376,13 @@
                             {%- endif -%}
                           </button>
                         </div>
-                      </div>
 
-                      {%- if enable_dynamic_checkout -%}
-                        <div class="product-info__dynamic-checkout-button mt-4">
-                          {{ form | payment_button }}
-                        </div>
-                      {%- endif -%}
+                        {%- if enable_dynamic_checkout -%}
+                          <div class="product-info__dynamic-checkout-button">
+                            {{ form | payment_button }}
+                          </div>
+                        {%- endif -%}
+                      </div>
 
                     {%- endform -%}
                   {%- else -%}

@@ -21,11 +21,10 @@
   assign price = variant.price | default: 1999
 -%}
 
-<div class="price{%- if compare_at_price > price %} price--on-sale{% endif -%}
-                 {%- if available == false %} price--sold-out{% endif -%}{% if class %} {{ class }}{% endif %}">
-  <div class="price__default">
-    <span class="price__current">
-      <span class="visually-hidden js-label">
+<div class="{% if compare_at_price > price %} text-red-600{% else %} text-gray-900{% endif %}{% if available == false %} text-gray-500{% endif %}{% if class %} {{ class }}{% endif %}">
+  <div class="flex items-center gap-2">
+    <span class="text-4xl font-bold">
+      <span class="sr-only js-label">
         {%- if compare_at_price and compare_at_price > price -%}
           {{- 'products.product.price.sale_price' | t -}}
         {%- else -%}
@@ -33,14 +32,14 @@
         {%- endif -%}
       </span>
       {%- if product.price_varies and use_variant == false %}
-        <span class="price__from">{{ 'products.product.from' | t }}</span>
+        <span class="text-sm text-gray-600 mr-1">{{ 'products.product.from' | t }}</span>
       {%- endif %}
       <span class="js-value">
         {%- render 'price-as-money', price: price -%}
       </span>
     </span>
-    <span class="price__was{% if settings.superscript_decimals %} price__was--supercents{% endif %}">
-      <span class="visually-hidden js-label">
+    <span class="text-xl text-gray-500 line-through{% if settings.superscript_decimals %} price__was--supercents{% endif %}">
+      <span class="sr-only js-label">
         {%- if compare_at_price and compare_at_price > price -%}
           {{- 'products.product.price.regular_price' | t -}}
         {%- endif -%}
@@ -53,9 +52,9 @@
     </span>
   </div>
 
-  <div class="unit-price relative"{% if variant.unit_price_measurement == nil %} hidden{% endif %}><span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span><span class="unit-price__price">{%- render 'price-as-money', price: variant.unit_price, show_money_with_currency: false -%}</span><span class="unit-price__separator">{{ 'products.product.price.unit_price_separator' | t }}</span><span class="unit-price__unit">{%- if variant.unit_price_measurement.reference_value != 1 -%}{{- variant.unit_price_measurement.reference_value -}}{%- endif -%}{{ variant.unit_price_measurement.reference_unit }}</span></div>
+  <div class="text-sm text-gray-600 mt-1"{% if variant.unit_price_measurement == nil %} hidden{% endif %}><span class="sr-only">{{ 'products.product.price.unit_price' | t }}</span><span class="unit-price__price">{%- render 'price-as-money', price: variant.unit_price, show_money_with_currency: false -%}</span><span class="unit-price__separator">{{ 'products.product.price.unit_price_separator' | t }}</span><span class="unit-price__unit">{%- if variant.unit_price_measurement.reference_value != 1 -%}{{- variant.unit_price_measurement.reference_value -}}{%- endif -%}{{ variant.unit_price_measurement.reference_unit }}</span></div>
 
-  <div class="price__no-variant" hidden>
-    <strong class="price__current">{{ 'products.variant.non_existent' | t }}</strong>
+  <div class="text-lg font-bold" hidden>
+    <strong class="js-value">{{ 'products.variant.non_existent' | t }}</strong>
   </div>
 </div>

@@ -95,6 +95,139 @@ body.tab-used .products-toolbar__sort .custom-select:focus-within .custom-select
   outline: auto -webkit-focus-ring-color;
 }
 
+/* Inventory status styling */
+.inventory-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  color: #374151;
+  padding: 0.25rem 0;
+}
+
+.inventory-status .inventory-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.inventory-dot--normal,
+.inventory-dot--in_stock {
+  background-color: #10b981;
+}
+
+.inventory-dot--low {
+  background-color: #f59e0b;
+}
+
+.inventory-dot--very-low {
+  background-color: #ef4444;
+}
+
+.inventory-dot--backordered {
+  background-color: #6b7280;
+}
+
+.inventory-dot--none {
+  background-color: #ef4444;
+}
+
+/* Apply colors to text based on inventory level */
+.inventory-status[data-inventory-level="normal"],
+.inventory-status[data-inventory-level="in_stock"] {
+  color: rgb(var(--in-stock-text-color));
+}
+
+.inventory-status[data-inventory-level="low"] {
+  color: rgb(var(--low-stock-text-color));
+}
+
+.inventory-status[data-inventory-level="very_low"] {
+  color: rgb(var(--very-low-stock-text-color));
+}
+
+.inventory-status[data-inventory-level="backordered"] {
+  color: rgb(var(--no-stock-backordered-text-color));
+}
+
+.inventory-status[data-inventory-level="none"] {
+  color: rgb(var(--no-stock-text-color));
+}
+
+/* Ensure price styling is applied to all price elements with higher specificity */
+.products-grid .card .price,
+.products-grid .card .price__current,
+.main-products-grid .card .price,
+.main-products-grid .card .price__current,
+.collection .products-grid .card .price,
+.collection .products-grid .card .price__current {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.products-grid .card .price--on-sale .price__was,
+.main-products-grid .card .price--on-sale .price__was,
+.collection .products-grid .card .price--on-sale .price__was {
+  font-size: 1.5rem;
+  color: #6b7280;
+}
+
+/* Make Add to Cart button more rounded with higher specificity */
+.products-grid .card__quick-add .btn--primary,
+.main-products-grid .card__quick-add .btn--primary,
+.collection .products-grid .card__quick-add .btn--primary {
+  border-radius: 25px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.products-grid .card__quick-add .btn--primary:hover,
+.main-products-grid .card__quick-add .btn--primary:hover,
+.collection .products-grid .card__quick-add .btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Also style the secondary button for consistency with higher specificity */
+.products-grid .card__quick-add .btn--secondary,
+.main-products-grid .card__quick-add .btn--secondary,
+.collection .products-grid .card__quick-add .btn--secondary {
+  border-radius: 25px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.products-grid .card__quick-add .btn--secondary:hover,
+.main-products-grid .card__quick-add .btn--secondary:hover,
+.collection .products-grid .card__quick-add .btn--secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Products grid layout - Let Tailwind handle responsive grid */
+.products-grid,
+.products-grid .grid,
+.collection .products-grid,
+.collection .products-grid .grid,
+.main-products-grid .grid {
+  /* Remove forced grid overrides to let Tailwind work properly */
+}
+
+/* Remove specific grid overrides that conflict with Tailwind */
+.grid[class*="grid-cols"],
+.grid[class*="sm:grid-cols"],
+.grid[class*="lg:grid-cols"],
+.grid[class*="xl:grid-cols"] {
+  /* Let Tailwind handle grid layout */
+}
+
+/* Responsive grid adjustments - Let Tailwind handle this */
 @media (max-width: 768.98px) {
   .products-toolbar {
     justify-content: space-between;
@@ -232,4 +365,27 @@ body.tab-used .products-toolbar__sort .custom-select:focus-within .custom-select
   .products-toolbar__layout .label {
     display: none;
   }
+}
+
+/* List View - Make product cards horizontal */
+.main-products-grid[data-layout="list"] .grid > li product-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.main-products-grid[data-layout="list"] .grid > li product-card .relative.overflow-hidden {
+  flex: 0 0 120px;
+  width: 120px;
+  height: 120px;
+}
+
+.main-products-grid[data-layout="list"] .grid > li product-card .flex.flex-col.flex-1 {
+  flex: 1;
+}
+.main-products-grid[data-layout="list"] .grid > li product-card .card__quick-add {
+  flex: 0 0 auto;
+  min-width: 120px;
+  margin-left: auto;
 }

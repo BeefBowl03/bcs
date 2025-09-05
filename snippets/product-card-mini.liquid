@@ -34,6 +34,38 @@
   assign variant = product.selected_or_first_available_variant
   assign stock = variant.inventory_quantity
   assign first_collection = product.collections | first
+
+  assign total = 0
+  assign inventory_policy = ''
+  for variant in product.variants
+    if variant.inventory_quantity > 0
+      assign total = total | plus: variant.inventory_quantity
+    endif
+    if variant.inventory_policy == 'continue'
+      assign inventory_policy = 'continue'
+    endif
+  endfor
+
+  if total <= 0
+    if inventory_policy == 'continue'
+      assign inventory_level = 'backordered'
+    elsif product.available
+      assign inventory_level = 'in_stock'
+    else
+      assign inventory_level = 'none'
+    endif
+  elsif total <= 5
+    assign inventory_level = 'very_low'
+  elsif total <= 20
+    assign inventory_level = 'low'
+  else
+    assign inventory_level = 'normal'
+  endif
+
+  assign is_out_of_stock = false
+  if inventory_level == 'none' and inventory_policy != 'continue'
+    assign is_out_of_stock = true
+  endif
 -%}
 
 <div class="card card--row card--related {{ classes }} relative flex"{% if id %} id="{{ id }}"{% endif %}>
@@ -66,20 +98,16 @@
     {%- render 'price', product: product -%}
     
     <div class="card__availability text-sm mb-2">
-      {%- if product.available -%}
-        {%- if product.variants.size > 1 -%}
-          <span class="text-success">In stock</span>
-        {%- else -%}
-          {%- if stock > 0 and stock <= 20 -%}
-            <span class="text-warning">Low stock ({{ stock }} units)</span>
-          {%- elsif stock > 20 -%}
-            <span class="text-success">In stock ({{ stock }} units)</span>
-          {%- else -%}
-            <span class="text-success">In stock</span>
-          {%- endif -%}
-        {%- endif -%}
-      {%- else -%}
+      {%- if inventory_level == 'very_low' -%}
+        <span class="text-warning">Very low stock ({{ total }} units)</span>
+      {%- elsif inventory_level == 'low' -%}
+        <span class="text-warning">Low stock ({{ total }} units)</span>
+      {%- elsif inventory_level == 'backordered' -%}
+        <span class="text-warning">Backordered</span>
+      {%- elsif inventory_level == 'none' -%}
         <span class="text-error">Out of stock</span>
+      {%- else -%}
+        <span class="text-success">In stock ({{ total }} units)</span>
       {%- endif -%}
     </div>
 
@@ -92,7 +120,9 @@
             <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
 
             {%- capture add_to_cart_text -%}
-              {%- if product.template_suffix contains 'preorder' -%}
+              {%- if is_out_of_stock -%}
+                {{- 'Out Of Stock' -}}
+              {%- elsif product.template_suffix contains 'preorder' -%}
                 {{- 'products.product.preorder' | t -}}
               {%- else -%}
                 {{- 'products.product.add_to_cart' | t -}}
@@ -100,7 +130,7 @@
             {%- endcapture -%}
 
             <button class="btn btn--secondary btn--sm" name="add" aria-haspopup="dialog" data-add-to-cart-text="{{ add_to_cart_text }}"
-                    {%- if product.selected_or_first_available_variant.available == false %}disabled{%- endif %}>
+                    {%- if is_out_of_stock or product.selected_or_first_available_variant.available == false %}disabled{%- endif %}>
               {{- add_to_cart_text -}}
             </button>
           {%- endform -%}
@@ -110,8 +140,11 @@
           <button type="button"
                   class="btn btn--secondary btn--sm js-quick-add no-js-hidden"
                   aria-haspopup="dialog"
-                  data-product-url="{{ product.url }}">
-            {% if product.has_only_default_variant and product_not_for_sale == false %}
+                  data-product-url="{{ product.url }}"
+                  {% if is_out_of_stock %}disabled{% endif %}>
+            {% if is_out_of_stock %}
+              {{- 'Out Of Stock' -}}
+            {% elsif product.has_only_default_variant and product_not_for_sale == false %}
               {{- 'products.product.add_to_cart' | t -}}
             {% else %}
               {{- 'products.product.choose_options' | t -}}
@@ -119,7 +152,9 @@
           </button>
         {% else %}
           <a class="btn btn--secondary btn--sm" href="{{ product.url }}">
-            {% if product.has_only_default_variant and product_not_for_sale == false %}
+            {% if is_out_of_stock %}
+              {{- 'Out Of Stock' -}}
+            {% elsif product.has_only_default_variant and product_not_for_sale == false %}
               {{- 'products.product.add_to_cart' | t -}}
             {% else %}
               {{- 'products.product.choose_options' | t -}}

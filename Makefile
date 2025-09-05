@@ -54,9 +54,21 @@ push: check-env check-cli ## Push theme to Shopify store
 		shopify theme push --store=$(SHOPIFY_STORE) $(SHOPIFY_FLAGS); \
 	fi
 
+.PHONY: tailwind-dev
+tailwind-dev: ## Start Tailwind CSS development server
+	@echo "Starting Tailwind CSS development server..."
+	@npm run tailwind:dev
+
+.PHONY: shopify-dev
+shopify-dev: check-env check-cli tailwind-dev ## Start development server with live reload and TailwindCSS support
+	shopify theme dev --store=$(SHOPIFY_STORE) $(SHOPIFY_FLAGS) --host=$(SHOPIFY_DEV_HOST) --port=$(SHOPIFY_DEV_PORT) --live-reload=hot-reload
+
 .PHONY: dev
-dev: check-env check-cli ## Start development server with live reload
-	shopify theme dev --store=$(SHOPIFY_STORE) $(SHOPIFY_FLAGS)
+dev: check-env check-cli ## Start both Tailwind CSS and Shopify dev servers simultaneously
+	@echo "Starting Tailwind CSS development server in background..."
+	@npm run tailwind:dev & \
+	echo "Starting Shopify theme development server..." && \
+	shopify theme dev --store=$(SHOPIFY_STORE) $(SHOPIFY_FLAGS) --host=$(SHOPIFY_DEV_HOST) --port=$(SHOPIFY_DEV_PORT) --live-reload=hot-reload
 
 .PHONY: serve
 serve: dev ## Alias for dev command
@@ -87,3 +99,13 @@ status: ## Show git and environment status
 	@echo ""
 	@echo "=== Git Status ==="
 	@git status --porcelain 2>/dev/null || echo "Not a git repository"
+
+.PHONY: format-check
+format-check:
+	@echo "Checking code formatting..."
+	npx prettier --check .
+
+.PHONY: format
+format:
+	@echo "Formatting code..."
+	npx prettier --write .

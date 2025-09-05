@@ -13,7 +13,7 @@
   {%- style -%}
     .announcement {
       --announcement-text-color: {{ section.settings.text_color.rgb }};
-      background-color: {{ section.settings.bg_color }};
+      background-color: {{ settings.brand_blue }};
     }
   {%- endstyle -%}
 
@@ -21,7 +21,7 @@
     <script src="{{ 'custom-select.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
 
-  <announcement-bar class="announcement block text-body-{{ section.settings.text_type_scale }}" data-slide-delay="{{- section.settings.read_time | times: 1000 -}}">
+  <announcement-bar class="announcement bg-brand-blue:dark block text-body-{{ section.settings.text_type_scale }}" data-slide-delay="{{- section.settings.read_time | times: 1000 -}}">
     <div class="container">
       <div class="flex">
         <div class="announcement__col--left {% if section.settings.link1 or section.settings.link2 or show_localization %}announcement__col--align-left{% else %}announcement__col--align-center{% endif %}{% if section.blocks.size > 1 %} announcement__slider{% endif %}"{% if section.blocks.size > 1 %} aria-roledescription="carousel" aria-live="off"{% endif %}>
