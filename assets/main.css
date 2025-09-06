@@ -3253,17 +3253,11 @@ details-disclosure + details-disclosure .disclosure--row {
   .main-nav__item--primary,
   .secondary-nav__item {
     display: block;
-    margin: 0 1.2rem;
+    margin: 0 2rem;
+    font-size: 0.9em;
     padding-top: 1rem;
     padding-bottom: 1rem;
-    transition: box-shadow 0.1s;
     line-height: 1.2em;
-  }
-  .main-nav__item--primary:hover, .main-nav__item--primary.is-active, .is-open > summary > .main-nav__item--primary,
-  .secondary-nav__item:hover,
-  .secondary-nav__item.is-active,
-  .is-open > summary > .secondary-nav__item {
-    box-shadow: inset 0 -2px 0 0 currentColor;
   }
   .secondary-nav__cta {
     display: flex;
