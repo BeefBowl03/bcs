@@ -3701,13 +3701,13 @@ a.scrolling-banner__item:hover {
 }
 
 .search__input {
-  --input-text-color: var(--text-color);
+  --input-text-color: var(--bg-color);
   padding-inline-start: 54px;
   padding-inline-end: 54px;
   border: 0;
-  border-radius: var(--input-lg-border-radius, var(--input-border-radius));
+  border-radius: 8px;
   background-color: var(--search-bg-color, rgba(var(--text-color)/0.08));
-  color: rgb(var(--text-color));
+  color: rgb(var(--bg-color));
   font-size: var(--body-font-size);
   line-height: 1em;
   text-transform: initial;
@@ -3716,7 +3716,7 @@ body:not(.tab-used) .search__input {
   outline: none;
 }
 .search__input::placeholder {
-  color: rgba(var(--text-color)/0.5);
+  color: rgba(var(--bg-color));
 }
 
 .search__submit {

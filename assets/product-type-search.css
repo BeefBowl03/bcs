@@ -72,7 +72,6 @@ predictive-search[open] .search__product-types .custom-select__btn {
 }
 @media (min-width: 1024px) {
   .search--product-types {
-    --product-types-width: 170px;
     --product-types-padding: 20px;
   }
   .header__grid--centered-logo .search--product-types {
@@ -80,9 +79,6 @@ predictive-search[open] .search__product-types .custom-select__btn {
   }
 }
 @media (min-width: 1280px) {
-  .search--product-types {
-    --product-types-width: 210px;
-  }
   .header__grid--centered-logo .search--product-types {
     --product-types-width: 140px;
   }
