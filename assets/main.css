@@ -3371,6 +3371,16 @@ details-disclosure + details-disclosure .disclosure--row {
 @media (min-width: 835px) {
   .main-menu__content {
     display: flex;
+    padding-right: 150px;
+  }
+  .main-menu__content .secondary-nav-container {
+    position: absolute;
+    right: 10px;
+    bottom: 5px;
+  }
+  .main-menu__content .secondary-nav-container .secondary-nav__cta {
+    font-size: 14px;
+    padding: 7px 15px;
   }
   .secondary-nav {
     margin-top: 1px;
@@ -5115,6 +5125,10 @@ body > .os-scrollbar {
   border-bottom: 1px solid rgba(var(--text-color)/0.15);
   background-color: rgba(var(--bg-color));
   color: rgb(var(--text-color));
+}
+
+.header header {
+  position: relative;
 }
 
 .header__logo {
