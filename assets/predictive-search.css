@@ -5,11 +5,9 @@ predictive-search[open] .search__form {
   z-index: 32;
 }
 predictive-search[open] .search__input {
-  background-color: rgba(var(--bg-color));
   box-shadow: inset 0 0 0 1px rgb(var(--text-color));
 }
 .header predictive-search[open] .search__input {
-  background-color: rgba(var(--bg-color));
   box-shadow: inset 0 0 0 1px rgb(var(--text-color));
 }
 
@@ -129,6 +127,18 @@ predictive-search[open] .predictive-search {
 
 predictive-search .search__input {
   padding-inline-end: 95px;
+}
+
+predictive-search .search__input,
+predictive-search .search__product-types .custom-select__btn {
+  background-color: rgba(var(--text-color));
+  color: rgba(var(--bg-color));
+  font-weight: 600;
+}
+
+predictive-search .search__product-types .custom-select__btn {
+  border: none;
+  opacity: .5;
 }
 
 .header__grid--centered-logo .search__input:not(.search__input--dirty) {

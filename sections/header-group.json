@@ -7,7 +7,7 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
-      {
+{
   "type": "header",
   "name": "Header Group",
   "sections": {
@@ -17,13 +17,13 @@
         "8501117e-b017-47b9-8a6e-c0c9b40cb858": {
           "type": "announcement",
           "settings": {
-            "text": "<p><strong>Free help & advice<\/strong> <a href=\"#\">Learn more<\/a><\/p>"
+            "text": "<p><strong>15% Off Your First Order  </strong>|  <a href=\"#\">Sign In</a><strong> </strong>for Your Best Price</p>"
           }
         },
         "3288704d-ae55-4097-ad1d-de5a6201a999": {
           "type": "announcement",
           "settings": {
-            "text": "<p><strong>Gift cards now available<\/strong> <a href=\"#\">Learn more<\/a><\/p>"
+            "text": "<p><strong>Free Shipping On Orders Over $495   </strong>|  <a href=\"#\">Learn More</a></p>"
           }
         }
       },
@@ -32,10 +32,10 @@
         "3288704d-ae55-4097-ad1d-de5a6201a999"
       ],
       "settings": {
-        "link1": "#",
-        "link1_label": "Brands",
-        "link2": "#",
-        "link2_label": "FAQ",
+        "link1": "",
+        "link1_label": "",
+        "link2": "",
+        "link2_label": "",
         "enable_country_selector": true,
         "enable_language_selector": true,
         "bg_color": "#141414",
@@ -60,8 +60,14 @@
             "show_product_images": true,
             "aspect_ratio": "1",
             "badge1_color": "#ff580d",
+            "badge1_link": "",
+            "badge1_text": "",
             "badge2_color": "#00a6ed",
-            "badge3_color": "#b0ff00"
+            "badge2_link": "",
+            "badge2_text": "",
+            "badge3_color": "#b0ff00",
+            "badge3_link": "",
+            "badge3_text": ""
           }
         }
       },
@@ -71,24 +77,28 @@
       "settings": {
         "enable_sticky": true,
         "mobile_menu_position": "burger-left",
+        "logo_text": "",
         "logo_type_scale": "2",
-        "logo": "{{ shop.brand.logo }}",
+        "logo": "shopify://shop_images/logo-final.png",
         "logo_width": 160,
         "logo_h1": true,
         "logo_center": false,
         "enable_search": true,
         "minimise_search_mobile": false,
         "minimise_search_desktop": false,
+        "menu": "main-menu",
         "menu_center": false,
         "repeat_links": true,
         "menu_featured_link": "Sale",
+        "quicklinks_menu": "",
         "cta_show": true,
         "cta_icon": "phone",
-        "cta_label": "Expert help",
+        "cta_label": "(214) 390-2201",
+        "cta_link": "tel:+12143902201",
         "cta_border_color": "rgba(0,0,0,0)",
-        "cta_bg_color": "#6f7376",
-        "cta_text_color": "#ffffff",
-        "bg_color": "#292f36",
+        "cta_bg_color": "#ffd700",
+        "cta_text_color": "#081b27",
+        "bg_color": "#081b27",
         "text_color": "#ffffff",
         "accent_color": "#ff580d"
       }
@@ -139,6 +149,7 @@
         "sections--17646025539872__433b6b0d-810b-4d34-902a-c5760d80945a-1675092667476dc2c2-2",
         "sections--17646025539872__433b6b0d-810b-4d34-902a-c5760d80945a-1675092667476dc2c2-3"
       ],
+      "disabled": true,
       "settings": {
         "heading": "",
         "heading_align": "text-start",
@@ -169,7 +180,7 @@
         "sections--17646025539872__883c3065-1506-4c0c-af62-4e0f6bc49c84-167509257206b82108-1": {
           "type": "text",
           "settings": {
-            "text": "<p>Huge savings across all ranges sitewide<\/p>",
+            "text": "<p>Huge savings across all ranges sitewide</p>",
             "enlarge_text": false,
             "show_on_mobile": false,
             "show_on_desktop": true
@@ -187,6 +198,7 @@
         "sections--17646025539872__883c3065-1506-4c0c-af62-4e0f6bc49c84-167509257206b82108-1",
         "58b7ef29-75b8-489c-8f40-d7eb6859d517"
       ],
+      "disabled": true,
       "settings": {
         "section_height": "xsmall",
         "color_scheme": "3",
