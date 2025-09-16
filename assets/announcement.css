@@ -110,7 +110,6 @@ body:not(.tab-used) .announcement__localization .custom-select__btn:focus {
     padding-left: calc(4 * var(--space-unit));
   }
   .announcement__col--align-left .announcement__text {
-    justify-content: flex-start;
     padding-inline-end: calc(4 * var(--space-unit));
     text-align: start;
   }

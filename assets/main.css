@@ -3257,17 +3257,11 @@ details-disclosure + details-disclosure .disclosure--row {
   .main-nav__item--primary,
   .secondary-nav__item {
     display: block;
-    margin: 0 1.2rem;
+    margin: 0 2rem;
+    font-size: 0.9em;
     padding-top: 1rem;
     padding-bottom: 1rem;
-    transition: box-shadow 0.1s;
     line-height: 1.2em;
-  }
-  .main-nav__item--primary:hover, .main-nav__item--primary.is-active, .is-open > summary > .main-nav__item--primary,
-  .secondary-nav__item:hover,
-  .secondary-nav__item.is-active,
-  .is-open > summary > .secondary-nav__item {
-    box-shadow: inset 0 -2px 0 0 currentColor;
   }
   .secondary-nav__cta {
     display: flex;
@@ -3375,6 +3369,16 @@ details-disclosure + details-disclosure .disclosure--row {
 @media (min-width: 835px) {
   .main-menu__content {
     display: flex;
+    padding-right: 150px;
+  }
+  .main-menu__content .secondary-nav-container {
+    position: absolute;
+    right: 10px;
+    bottom: 5px;
+  }
+  .main-menu__content .secondary-nav-container .secondary-nav__cta {
+    font-size: 14px;
+    padding: 7px 15px;
   }
   .secondary-nav {
     margin-top: 1px;
@@ -3705,13 +3709,13 @@ a.scrolling-banner__item:hover {
 }
 
 .search__input {
-  --input-text-color: var(--text-color);
+  --input-text-color: var(--bg-color);
   padding-inline-start: 54px;
   padding-inline-end: 54px;
   border: 0;
-  border-radius: var(--input-lg-border-radius, var(--input-border-radius));
+  border-radius: 8px;
   background-color: var(--search-bg-color, rgba(var(--text-color)/0.08));
-  color: rgb(var(--text-color));
+  color: rgb(var(--bg-color));
   font-size: var(--body-font-size);
   line-height: 1em;
   text-transform: initial;
@@ -3720,7 +3724,7 @@ body:not(.tab-used) .search__input {
   outline: none;
 }
 .search__input::placeholder {
-  color: rgba(var(--text-color)/0.5);
+  color: rgba(var(--bg-color));
 }
 
 .search__submit {
@@ -5119,6 +5123,10 @@ body > .os-scrollbar {
   border-bottom: 1px solid rgba(var(--text-color)/0.15);
   background-color: rgba(var(--bg-color));
   color: rgb(var(--text-color));
+}
+
+.header header {
+  position: relative;
 }
 
 .header__logo {

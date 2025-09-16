@@ -163,7 +163,7 @@
             <span class="main-menu__toggle-icon" aria-hidden="true"></span>
             <span class="visually-hidden">{{ 'general.icon_labels.menu' | t }}</span>
           </summary>
-          <div class="main-menu__content has-motion {% if section.settings.quicklinks_menu == blank and section.settings.cta_show == false and section.settings.menu_center %}justify-center{% else %}justify-between{% endif %}">
+          <div class="main-menu__content has-motion {% if section.settings.quicklinks_menu == blank and section.settings.cta_show == false and section.settings.menu_center %}justify-center{% else %}justify-center{% endif %}">
             <nav aria-label="{{ 'accessibility.main_navigation' | t }}">
               <ul class="main-nav{% if section.settings.quicklinks_menu == blank and section.settings.cta_show == false and section.settings.menu_center %} justify-center{% endif %}">
                 {%- for link in section.settings.menu.links -%}
