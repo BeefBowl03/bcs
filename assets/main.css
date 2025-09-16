@@ -2947,9 +2947,13 @@ details-disclosure + details-disclosure .disclosure--row {
 }
 
 .main-nav__item,
-.secondary-nav__item {
+.secondary-nav__item:not(.secondary-nav__cta) {
   color: currentColor;
 }
+
+/* Allow CTA buttons to use their own color classes - no default color set */
+
+
 
 .secondary-nav__cta .icon {
   flex-shrink: 0;

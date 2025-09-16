@@ -60,7 +60,7 @@ tailwind-dev: ## Start Tailwind CSS development server
 	@npm run tailwind:dev
 
 .PHONY: shopify-dev
-shopify-dev: check-env check-cli tailwind-dev ## Start development server with live reload and TailwindCSS support
+shopify-dev: check-env check-cli ## Start development server with live reload and TailwindCSS support
 	shopify theme dev --store=$(SHOPIFY_STORE) $(SHOPIFY_FLAGS) --host=$(SHOPIFY_DEV_HOST) --port=$(SHOPIFY_DEV_PORT) --live-reload=hot-reload
 
 .PHONY: dev

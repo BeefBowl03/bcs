@@ -1,0 +1,526 @@
+{% comment %}
+  ZIP Code Collection Modal - Liquid Template with HTML Dialog
+
+  Usage:
+  {% render 'zipcode-modal' %}
+
+  Optional parameters:
+  {% render 'zipcode-modal', context: 'checkout', auto_show: true %}
+
+  To trigger the modal via JavaScript:
+  window.ZipCodeModal.show('entry')
+  window.ZipCodeModal.show('checkout')
+{% endcomment %}
+
+{% liquid
+    assign modal_context = context | default: 'entry'
+    assign auto_show_modal = auto_show | default: false
+    assign modal_id = 'zipcode-modal-' | append: modal_context
+%}
+
+<!-- ZIP Code Modal Dialog -->
+<dialog
+        id="{{ modal_id }}-dialog"
+        class="relative p-0 rounded-xl shadow-2xl max-w-md w-11/12 max-h-screen overflow-hidden backdrop:bg-black backdrop:bg-opacity-60 backdrop:backdrop-blur-sm open:animate-slide-in"
+        data-modal-dialog
+>
+    <!-- Modal Container -->
+    <div class="relative bg-brand-white color-red rounded-xl " >
+        <!-- Close Button -->
+        <button
+                type="button"
+                class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full p-2 transition-colors z-10"
+                data-modal-close
+        >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+
+        <!-- Modal Header -->
+        <div class="px-8 pt-8 pb-4 text-center">
+            <!-- Icon -->
+            <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+            </div>
+
+            <!-- Title and Subtitle -->
+            <h2 class="text-2xl font-semibold text-gray-900 mb-2" data-modal-title>
+                {% if modal_context == 'checkout' %}
+                    Complete Your Order
+                {% else %}
+                    Find Your Local Store
+                {% endif %}
+            </h2>
+
+            <p class="text-gray-600 leading-relaxed" data-modal-subtitle>
+                {% if modal_context == 'checkout' %}
+                    Enter your ZIP code to ensure proper shipping and connect with your local branch.
+                {% else %}
+                    Enter your ZIP code to connect with your nearest branch location for personalized service.
+                {% endif %}
+            </p>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="px-8 pb-4">
+            <form data-zipcode-form class="space-y-4">
+                <div>
+                    <label for="{{ modal_id }}-input" class="block text-sm font-medium text-gray-700 mb-2">
+                        ZIP Code
+                    </label>
+                    <input
+                            type="text"
+                            id="{{ modal_id }}-input"
+                            name="zipCode"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg text-lg transition-colors focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                            placeholder="Enter your ZIP code"
+                            maxlength="5"
+                            pattern="[0-9]{5}"
+                            autocomplete="postal-code"
+                            data-zipcode-input
+                            required
+                    />
+                    <div class="hidden mt-2 text-sm text-red-600" data-error-message>
+                        Please enter a valid 5-digit ZIP code.
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="px-8 pb-8 flex gap-3 justify-end sm:flex-row flex-col">
+            <button
+                    type="button"
+                    class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors order-2 sm:order-1"
+                    data-modal-close
+            >
+                Skip for Now
+            </button>
+            <button
+                    type="submit"
+                    class="px-6 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none order-1 sm:order-2"
+                    data-submit-zipcode
+            >
+                Continue
+            </button>
+        </div>
+    </div>
+</dialog>
+
+<!-- Required Styles -->
+<style>
+    /* Dialog animations and styling */
+    dialog {
+        margin: auto;
+        border: none;
+        background: transparent;
+    }
+
+    dialog::backdrop {
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(2px);
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-20px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @keyframes slideOut {
+        from {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        to {
+            opacity: 0;
+            transform: translateY(-20px) scale(0.95);
+        }
+    }
+
+    .animate-slide-in {
+        animation: slideIn 0.3s ease-out;
+    }
+
+    .animate-slide-out {
+        animation: slideOut 0.2s ease-in;
+    }
+
+    /* Ensure dialog stays centered on mobile */
+    @media (max-width: 640px) {
+        dialog {
+            margin: 1rem;
+            max-width: calc(100vw - 2rem);
+            max-height: calc(100vh - 2rem);
+        }
+    }
+</style>
+
+<script>
+    (function() {
+        'use strict';
+
+        // ZIP Code Modal Manager Class
+        class ZipCodeModalManager {
+            constructor(modalId) {
+                this.modalId = modalId;
+                this.dialog = document.getElementById(`${modalId}-dialog`);
+                this.input = document.getElementById(`${modalId}-input`);
+                this.form = this.dialog.querySelector('[data-zipcode-form]');
+                this.errorMessage = this.dialog.querySelector('[data-error-message]');
+                this.submitButton = this.dialog.querySelector('[data-submit-zipcode]');
+                this.closeButtons = this.dialog.querySelectorAll('[data-modal-close]');
+                this.currentContext = modalId.includes('checkout') ? 'checkout' : 'entry';
+
+                this.init();
+            }
+
+            init() {
+                // Form submission
+                this.form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleSubmit();
+                });
+
+                // Input formatting and validation
+                this.input.addEventListener('input', () => {
+                    this.formatInput();
+                    this.clearError();
+                });
+
+                // Enter key handling
+                this.input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        this.handleSubmit();
+                    }
+                });
+
+                // Close button handlers
+                this.closeButtons.forEach(button => {
+                    button.addEventListener('click', () => this.close());
+                });
+
+                // Submit button click
+                this.submitButton.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.handleSubmit();
+                });
+
+                // Dialog close event (handles ESC key and click outside)
+                this.dialog.addEventListener('close', () => {
+                    this.onDialogClose();
+                });
+
+                // Handle backdrop click (click outside dialog)
+                this.dialog.addEventListener('click', (e) => {
+                    if (e.target === this.dialog) {
+                        this.close();
+                    }
+                });
+
+                // Prevent form submission from closing dialog unexpectedly
+                this.dialog.addEventListener('cancel', (e) => {
+                    // Allow ESC to close, but prevent other cancellation
+                    if (e.type === 'cancel') {
+                        this.close();
+                    }
+                });
+            }
+
+            show() {
+                this.reset();
+
+                // Show the dialog as modal (blocks interaction with rest of page)
+                this.dialog.showModal();
+
+                // Focus input after dialog opens
+                requestAnimationFrame(() => {
+                    this.input.focus();
+                });
+
+                this.trackEvent('modal_displayed', { context: this.currentContext });
+            }
+
+            close() {
+                // Add exit animation
+                this.dialog.classList.add('animate-slide-out');
+
+                // Close dialog after animation
+                setTimeout(() => {
+                    this.dialog.close();
+                    this.dialog.classList.remove('animate-slide-out');
+                }, 200);
+            }
+
+            onDialogClose() {
+                // This runs when dialog is actually closed
+                this.trackEvent('modal_closed', { context: this.currentContext });
+            }
+
+            reset() {
+                this.input.value = '';
+                this.clearError();
+                this.submitButton.disabled = false;
+                this.submitButton.textContent = 'Continue';
+            }
+
+            formatInput() {
+                let value = this.input.value.replace(/\D/g, '');
+                if (value.length > 5) {
+                    value = value.substring(0, 5);
+                }
+                this.input.value = value;
+            }
+
+            validateZipCode(zipCode) {
+                return /^\d{5}$/.test(zipCode);
+            }
+
+            showError(message = 'Please enter a valid 5-digit ZIP code.') {
+                this.input.classList.add('border-red-500', 'focus:border-red-500', 'focus:ring-red-200');
+                this.input.classList.remove('border-gray-200', 'focus:border-blue-500', 'focus:ring-blue-200');
+                this.errorMessage.textContent = message;
+                this.errorMessage.classList.remove('hidden');
+
+                // Set aria-invalid for accessibility
+                this.input.setAttribute('aria-invalid', 'true');
+                this.input.setAttribute('aria-describedby', this.errorMessage.id);
+            }
+
+            clearError() {
+                this.input.classList.remove('border-red-500', 'focus:border-red-500', 'focus:ring-red-200');
+                this.input.classList.add('border-gray-200', 'focus:border-blue-500', 'focus:ring-blue-200');
+                this.errorMessage.classList.add('hidden');
+
+                // Clear aria-invalid
+                this.input.removeAttribute('aria-invalid');
+                this.input.removeAttribute('aria-describedby');
+            }
+
+            async handleSubmit() {
+                const zipCode = this.input.value.trim();
+
+                if (!this.validateZipCode(zipCode)) {
+                    this.showError();
+                    this.input.focus();
+                    return;
+                }
+
+                this.submitButton.disabled = true;
+                this.submitButton.textContent = 'Processing...';
+
+                try {
+                    // Store the ZIP code
+                    this.storeZipCode(zipCode);
+
+                    // Track successful submission
+                    this.trackEvent('zipcode_submitted', {
+                        zipCode,
+                        context: this.currentContext
+                    });
+
+                    // Simulate API delay (remove in production)
+                    await new Promise(resolve => setTimeout(resolve, 800));
+
+                    // Handle success
+                    this.handleSuccess(zipCode);
+
+                } catch (error) {
+                    console.error('Error submitting ZIP code:', error);
+                    this.showError('Something went wrong. Please try again.');
+                    this.submitButton.disabled = false;
+                    this.submitButton.textContent = 'Continue';
+                }
+            }
+
+            storeZipCode(zipCode) {
+                // Store in both session and local storage
+                sessionStorage.setItem('customerZipCode', zipCode);
+                sessionStorage.setItem('zipCodeTimestamp', Date.now().toString());
+                sessionStorage.setItem('zipCodeContext', this.currentContext);
+                localStorage.setItem('customerZipCode', zipCode);
+
+                // Shopify-specific storage
+                if (typeof Shopify !== 'undefined' && Shopify.checkout) {
+                    // Add to checkout attributes
+                    Shopify.checkout.attributes = Shopify.checkout.attributes || {};
+                    Shopify.checkout.attributes.customer_zip_code = zipCode;
+                }
+
+                console.log(`ZIP code ${zipCode} stored for branch mapping (context: ${this.currentContext})`);
+            }
+
+            handleSuccess(zipCode) {
+                // Close modal
+                this.close();
+
+                // Dispatch custom event for other scripts to listen to
+                window.dispatchEvent(new CustomEvent('zipCodeCollected', {
+                    detail: {
+                        zipCode,
+                        context: this.currentContext,
+                        timestamp: Date.now()
+                    }
+                }));
+
+                // Show success notification
+                this.showSuccessNotification(zipCode);
+            }
+
+            showSuccessNotification(zipCode) {
+                // Try to show demo success message
+                const demoSuccess = document.getElementById('demoSuccess');
+                if (demoSuccess) {
+                    demoSuccess.classList.remove('hidden');
+                    setTimeout(() => demoSuccess.classList.add('hidden'), 3000);
+                    return;
+                }
+
+                // Create temporary success notification
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform';
+                notification.textContent = `ZIP code ${zipCode} saved successfully!`;
+                notification.setAttribute('role', 'alert');
+                notification.setAttribute('aria-live', 'polite');
+                document.body.appendChild(notification);
+
+                // Animate in
+                requestAnimationFrame(() => {
+                    notification.classList.remove('translate-x-full');
+                });
+
+                // Remove after delay
+                setTimeout(() => {
+                    notification.classList.add('translate-x-full');
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 300);
+                }, 3000);
+            }
+
+            isVisible() {
+                return this.dialog.open;
+            }
+
+            trackEvent(eventName, data = {}) {
+                console.log('ZIP Modal Event:', eventName, data);
+
+                // Google Analytics 4
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', eventName, {
+                        event_category: 'ZIP_Modal',
+                        event_label: data.context,
+                        custom_parameter_1: data.context,
+                        custom_parameter_2: data.zipCode
+                    });
+                }
+
+                // Shopify Analytics
+                if (typeof ShopifyAnalytics !== 'undefined' && ShopifyAnalytics.track) {
+                    ShopifyAnalytics.track(eventName, data);
+                }
+
+                // Custom analytics hook
+                if (typeof window.customAnalytics !== 'undefined') {
+                    window.customAnalytics.track(eventName, data);
+                }
+            }
+
+            // Static utility methods
+            static getStoredZipCode() {
+                return sessionStorage.getItem('customerZipCode') ||
+                    localStorage.getItem('customerZipCode');
+            }
+
+            static getZipCodeTimestamp() {
+                const timestamp = sessionStorage.getItem('zipCodeTimestamp');
+                return timestamp ? parseInt(timestamp) : null;
+            }
+
+            static getZipCodeContext() {
+                return sessionStorage.getItem('zipCodeContext') || 'unknown';
+            }
+
+            static clearStoredZipCode() {
+                sessionStorage.removeItem('customerZipCode');
+                sessionStorage.removeItem('zipCodeTimestamp');
+                sessionStorage.removeItem('zipCodeContext');
+                localStorage.removeItem('customerZipCode');
+            }
+
+            static shouldShowModal() {
+                const existingZip = ZipCodeModalManager.getStoredZipCode();
+                const timestamp = ZipCodeModalManager.getZipCodeTimestamp();
+
+                if (!existingZip) return true;
+                if (!timestamp) return true;
+
+                const hoursSinceCollection = (Date.now() - timestamp) / (1000 * 60 * 60);
+                return hoursSinceCollection > 4; // Show again after 4 hours
+            }
+        }
+
+        // Initialize when DOM is ready
+        function initializeModal() {
+            const modalInstance = new ZipCodeModalManager('{{ modal_id }}');
+
+            // Make globally accessible
+            window.ZipCodeModal = window.ZipCodeModal || {};
+            window.ZipCodeModal['{{ modal_context }}'] = modalInstance;
+
+            // Global methods
+            if (!window.ZipCodeModal.show) {
+                window.ZipCodeModal.show = function(context = 'entry') {
+                    const instance = window.ZipCodeModal[context];
+                    if (instance) {
+                        instance.show();
+                    } else {
+                        console.warn(`ZIP Code Modal instance for context '${context}' not found`);
+                    }
+                };
+
+                window.ZipCodeModal.close = function(context = 'entry') {
+                    const instance = window.ZipCodeModal[context];
+                    if (instance) {
+                        instance.close();
+                    }
+                };
+
+                window.ZipCodeModal.getZipCode = ZipCodeModalManager.getStoredZipCode;
+                window.ZipCodeModal.clearZipCode = ZipCodeModalManager.clearStoredZipCode;
+                window.ZipCodeModal.shouldShow = ZipCodeModalManager.shouldShowModal;
+            }
+
+            {% if auto_show_modal %}
+            // Auto-show modal if configured and conditions are met
+            if (ZipCodeModalManager.shouldShowModal()) {
+                setTimeout(() => {
+                    modalInstance.show();
+                }, 2000); // 2 second delay
+            }
+            {% endif %}
+
+            return modalInstance;
+        }
+
+        // Initialize immediately if DOM is ready, otherwise wait
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeModal);
+        } else {
+            initializeModal();
+        }
+
+    })();
+</script>
