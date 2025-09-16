@@ -48,36 +48,22 @@
   }
 {%- endstyle -%}
 
-<store-header class="header bg-theme-bg text-theme-text{% if section.settings.enable_sticky or search_is_minimised %} has-motion{% endif %}{% if search_is_minimised %} search-is-collapsed{% endif %}"
+<store-header class="header
+                        bg-theme-bg
+                        text-theme-text{% if section.settings.enable_sticky or search_is_minimised %} has-motion{% endif %}
+                        {% if search_is_minimised %} search-is-collapsed{% endif %}"
   {%- if section.settings.enable_sticky -%} data-is-sticky="true"{%- endif -%}
   {%- if search_is_minimised -%} data-is-search-minimised="true"{%- endif -%}
   style="--header-transition-speed: 300ms">
-  <header class="header__grid{% if section.settings.logo_center %} header__grid--centered-logo{% else %} header__grid--left-logo{% endif %} container flex flex-wrap items-center">
+  <header class="header__grid{% if section.settings.logo_center %} header__grid--centered-logo{% else %} header__grid--left-logo{% endif %} container flex flex-wrap items-center pb-4">
     <div class="header__logo logo{% if section.settings.logo_center %} text-center{% endif %} flex js-closes-menu">
       {%- if request.page_type == 'index' and section.settings.logo_h1 -%}
         <h1 class="logo__h1 m-0">
       {%- endif -%}
         <a class="logo__link inline-block" href="{{ routes.root_url }}">
-          {%- if section.settings.logo != blank -%}
-            {%- liquid
-              assign logo_width = section.settings.logo_width
-              if section.settings.logo.width < logo_width
-                assign logo_width = section.settings.logo.width
-              endif
-              assign alt_text = section.settings.logo.alt | default: shop.name
-            -%}
-            <span class="flex" style="max-width: {{ section.settings.logo_width | plus: 0 }}px;">
-              {% render 'image',
-                image: section.settings.logo,
-                src_width: logo_width,
-                srcset_2x: true,
-                lazy_load: false,
-                alt_text: alt_text
-              %}
-            </span>
-          {%- else -%}
-            <span class="logo__text h2 text-theme-text m-0">{%- if section.settings.logo_text != blank -%}{{- section.settings.logo_text -}}{%- else -%}{{ shop.name }}{%- endif -%}</span>
-          {%- endif -%}
+            <img src="{{ 'bcs-site-logo@2x.png' | asset_url }}"
+                 alt="{{ shop.name }}"
+                 class="logo-image max-w-[191px] max-h-[81px]">
         </a>
       {%- if request.page_type == 'index' and section.settings.logo_h1 -%}
         </h1>
