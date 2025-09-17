@@ -1,0 +1,13 @@
+/* Custom Brand Colors for Tailwind v4 */
+@theme {
+    --color-brand-white: #FFFFFF;
+    --color-brand-green: #168935;
+    --color-brand-yellow: #FFD700;
+    --color-brand-blue: #2478CC;
+    --color-brand-blue-dark: #081B27;
+    --color-brand-gray-800: #212121;
+}
+
+@utility color-white {
+    color: var(--color-brand-white);
+}

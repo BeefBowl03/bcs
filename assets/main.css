@@ -419,7 +419,7 @@ mark {
 body {
   color: rgb(var(--text-color));
   font-family: var(--body-font-family);
-  font-size: calc(var(--body-font-size) * 0.1rem);
+  font-size: calc(var(--body-font-size) * 1px);
   font-style: var(--body-font-style);
   font-weight: var(--body-font-weight);
   line-height: 1.5;

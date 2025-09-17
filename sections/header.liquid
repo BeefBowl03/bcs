@@ -68,6 +68,9 @@
       {%- if request.page_type == 'index' and section.settings.logo_h1 -%}
         </h1>
       {%- endif -%}
+
+      {%- render 'header-zip-code' -%}
+
     </div>
 
     {%- if section.settings.enable_search -%}

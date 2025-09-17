@@ -1,0 +1,147 @@
+{% comment %}
+  ZIP Code Header Component
+  
+  Displays either:
+  - A trigger button to open the ZIP code modal (when no ZIP is stored)
+  - The stored ZIP code with option to change it (when ZIP is stored)
+  
+  Usage:
+  {% render 'header-zip-code' %}
+{% endcomment %}
+
+<!-- ZIP Code Display/Trigger -->
+<div class="zip-code-swivel">
+    <div class="flex flex-row gap-4 items-center">
+        <svg class="h-33 w-auto" fill="none" stroke="white" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <img src="{{ 'delivery-truck-icon.svg' | asset_url }}" class="h-33 w-auto max-h-33 max-w-33"/>
+        </svg>
+        <div>
+            <div class="hidden zip-code-display should-collect-zip-code text-brand-white underline">
+                <span>[]</span>
+            </div>
+            <div class="hidden zip-code-collector">
+                <span class="!text-white underline brand-display-sm">
+                    Select
+                </span>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<script>
+    (function () {
+        'use strict';
+
+        // ZIP Code Header Management
+        class HeaderZipCodeManager {
+            /**
+             * @type {HTMLElement|null}
+             */
+            zipDisplay;
+
+            /**
+             * @type {HTMLElement|null}
+             */
+            zipCollector;
+
+            /**
+             * @type {HTMLElement|null}
+             */
+            swivel;
+
+            constructor() {
+                this.swivel = document.querySelector('.zip-code-swivel');
+                if (!!this.swivel) {
+                    this.zipDisplay = this.swivel.querySelector('.zip-code-display');
+                    this.zipCollector = this.swivel.querySelector('.zip-code-collector');
+                    this.init();
+                }
+
+            }
+
+            init() {
+                if (!this.swivel) {
+                    console.error("There is no working area to add/update a ZIP code");
+                    return;
+                }
+
+                // Check localStorage on page load
+                this.updateZipCodeDisplay();
+
+                // Handle trigger click (show modal)
+                this.zipCollector && this.zipCollector.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    this.showZipCodeModal();
+                });
+
+                // Handle display click (allow changing zip code)
+                if (this.zipDisplay) {
+                    this.zipDisplay.addEventListener('click', () => {
+                        this.showZipCodeModal();
+                    });
+                }
+
+                // Listen for zip code updates from the modal
+                window.addEventListener('zipCodeCollected', (event) => {
+                    this.updateZipCodeDisplay();
+                });
+            }
+
+            updateZipCodeDisplay() {
+                const storedZip = this.getStoredZipCode();
+
+                if (this.isValidZipCode(storedZip)) {
+                    // Show the zip code display, hide the trigger
+                    // hide
+                    let thing = this.zipCollector;
+                    thing && thing.classList.add('hidden');
+
+                    // show
+                    thing = this.zipDisplay;
+                    thing && (thing.innerHTML = storedZip);
+                    thing && thing.classList.remove('hidden');
+
+                } else {
+                    // I don't have a zip code and need to show a CTA
+                    let thing = null;
+                    thing = this.zipDisplay;
+                    thing && thing.classList.add('hidden');
+
+                    thing = this.zipCollector;
+                    thing && thing.classList.remove('hidden');
+
+                }
+            }
+
+            getStoredZipCode() {
+                return sessionStorage.getItem('customerZipCode') ||
+                    localStorage.getItem('customerZipCode');
+            }
+
+            isValidZipCode(zipCode) {
+                return zipCode && /^\d{5}$/.test(zipCode);
+            }
+
+            showZipCodeModal() {
+                // Use the existing ZIP code modal system
+                if (window.ZipCodeModal && window.ZipCodeModal.show) {
+                    window.ZipCodeModal.show('entry');
+                } else {
+                    console.warn('ZIP Code Modal not available');
+                }
+            }
+        }
+
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                new HeaderZipCodeManager();
+            });
+        } else {
+            new HeaderZipCodeManager();
+        }
+    })();
+</script>

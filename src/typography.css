@@ -1,0 +1,158 @@
+/* Typography */
+/* Base font size is 16px */
+
+@theme {
+    --font-face-lato: 'Lato', system, sans-serif;
+    --font-face-roboto: 'Roboto', system, sans-serif;
+
+    /* "display" sizes */
+    --font-size-display-3xl: 5.625rem;
+    --font-size-display-2xl: 3.75rem;
+    --font-size-display-xl: 2.125rem;
+    --font-size-display-1xl: 2.125rem; /* same as --font-size-display-xl */
+    --font-size-display-lg: 2rem;
+    --font-size-display-md: 1.5rem;
+    --font-size-display-sm: 1.125rem;
+    --font-size-display-xs: 0.8125rem;
+
+    /* "text" sizes */
+    --font-size-text-2xl: 2.125rem;
+    --font-size-text-xl: 1.375rem;
+    --font-size-text-lg: 1.125rem;
+    --font-size-text-md: 1rem;
+    --font-size-text-sm: 0.875rem;
+    --font-size-text-xs: 0.75rem;
+
+    /* tracking */
+    --letter-spacing-display-4: 0.04em;  /* 4% */
+    --letter-spacing-display-2: 0.02em;  /* 2% */
+    --letter-spacing-display-0: 0;       /* 0% */
+
+    /* leading */
+    --leading-display-100: 1;
+    --leading-display-150: 1.5;
+}
+
+@utility brand-display-3xl {
+    font-weight: 300;
+    color: black;
+    font-family: var(--font-face-lato), sans-serif;
+    font-size: var(--font-size-display-3xl);
+    letter-spacing: var(--letter-spacing-display-0);
+    line-height: var(--leading-display-100);
+}
+
+@utility brand-display-2xl {
+    font-weight: 900;
+    color: black;
+    font-family: var(--font-face-lato), sans-serif;
+    font-size: var(--font-size-display-2xl);
+    letter-spacing: var(--letter-spacing-display-0);
+    line-height: var(--leading-display-100);
+}
+
+@utility brand-display-1xl {
+    font-weight: 700;
+    color: black;
+    font-family: var(--font-face-lato), sans-serif;
+    font-size: var(--font-size-display-xl);
+    letter-spacing: var(--letter-spacing-display-0);
+    line-height: var(--leading-display-100);
+}
+@utility brand-display-xl {
+    @apply brand-display-1xl;
+}
+
+@utility brand-display-lg {
+    font-weight: 500;
+    color: black;
+    font-family: var(--font-face-lato), sans-serif;
+    font-size: var(--font-size-display-lg);
+    letter-spacing: var(--letter-spacing-display-2);
+    line-height: var(--leading-display-100);
+}
+
+@utility brand-display-md {
+    font-weight: 700;
+    color: black;
+    font-family: var(--font-face-lato), sans-serif;
+    font-size: var(--font-size-display-md);
+    letter-spacing: var(--letter-spacing-display-2);
+    line-height: var(--leading-display-100);
+}
+
+@utility brand-display {
+    @apply brand-display-md;
+}
+
+@utility brand-display-sm {
+    font-weight: 700;
+    color: black;
+    font-family: var(--font-face-lato), sans-serif;
+    font-size: var(--font-size-display-sm);
+    letter-spacing: var(--letter-spacing-display-4);
+    line-height: var(--leading-display-100);
+}
+
+@utility brand-display-xs {
+    font-weight: 700;
+    color: black;
+    font-family: var(--font-face-lato), sans-serif;
+    font-size: var(--font-size-display-xs);
+    letter-spacing: var(--letter-spacing-display-4);
+    line-height: var(--leading-display-100);
+}
+
+@utility brand-text-2xl {
+    font-weight: 400;
+    color: black;
+    font-size: var(--font-size-text-2xl);
+}
+
+@utility brand-text-1xl {
+    font-weight: 400;
+    color: black;
+    letter-spacing: 0;
+    font-size: var(--font-size-text-xl);
+    line-height: var(--leading-display-150);
+}
+
+@utility brand-text-xl {
+    @apply brand-text-1xl;
+}
+
+@utility brand-text-lg {
+    font-weight: 400;
+    color: black;
+    letter-spacing: 0;
+    font-family: var(--font-face-lato), sans-serif;
+    font-size: var(--font-size-text-lg);
+    line-height: var(--leading-display-150);
+}
+
+@utility brand-text-md {
+    font-weight: 400;
+    color: black;
+    letter-spacing: 0;
+    font-family: var(--font-face-lato), sans-serif;
+    font-size: var(--font-size-text-md);
+    line-height: var(--leading-display-150);
+}
+
+@utility brand-text-sm {
+    font-weight: 400;
+    color: black;
+    letter-spacing: 0;
+    font-family: var(--font-face-lato), sans-serif;
+    font-size: var(--font-size-text-sm);
+    line-height: var(--leading-display-100);
+}
+
+@utility brand-text-xs {
+    font-weight: 400;
+    color: black;
+    letter-spacing: 0;
+    font-family: var(--font-face-roboto), sans-serif;
+    font-size: var(--font-size-text-xs);
+    line-height: var(--leading-display-100);
+}
