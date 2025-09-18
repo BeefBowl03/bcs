@@ -30,12 +30,18 @@
 
 </div>
 
-<script>
+<script type="module">
+    import { Storage } from  "{{ 'bcs.storage.module.js' | asset_url }}";
+    import { BranchLocation } from  "{{ 'bcs.models.module.js' | asset_url }}";
+
     (function () {
         'use strict';
 
         // ZIP Code Header Management
         class HeaderZipCodeManager {
+
+            storage = Storage.sessionForKey("locationInformation");
+
             /**
              * @type {HTMLElement|null}
              */
@@ -91,17 +97,15 @@
             }
 
             updateZipCodeDisplay() {
-                const storedZip = this.getStoredZipCode();
-
-                if (this.isValidZipCode(storedZip)) {
+                const locationInfo = this.storage.bindTo(new BranchLocation());
+                if (locationInfo?.isValid) {
                     // Show the zip code display, hide the trigger
-                    // hide
                     let thing = this.zipCollector;
                     thing && thing.classList.add('hidden');
 
                     // show
                     thing = this.zipDisplay;
-                    thing && (thing.innerHTML = storedZip);
+                    thing && (thing.innerHTML = locationInfo.postalCode);
                     thing && thing.classList.remove('hidden');
 
                 } else {

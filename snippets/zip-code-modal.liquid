@@ -161,11 +161,26 @@
     }
 </style>
 
-<script>
+<script type="module">
+    import {Storage} from "{{ 'bcs.storage.module.js' |  asset_url  }}";
+    import {BranchLocation} from "{{ 'bcs.models.module.js' |  asset_url  }}";
+
     (function() {
         'use strict';
 
         class ZipCodeModalManager {
+
+            /**
+             *
+             * @type {Storage}
+             */
+            storage = Storage.sessionForKey("locationInformation");
+
+            /**
+             * @type {BranchLocation|null}
+             */
+            currentLocation = new BranchLocation();
+
             /**
              * @type {string}
              */
@@ -207,6 +222,8 @@
             currentContext;
 
             constructor(modalId) {
+                this.currentLocation = this.getStoredLocationInformation();
+
                 this.modalId = modalId;
                 this.dialog = document.getElementById(`${modalId}-dialog`);
                 this.input = document.getElementById(`${modalId}-input`);
@@ -379,11 +396,10 @@
             }
 
             storeZipCode(zipCode) {
-                // Store in both session and local storage
-                sessionStorage.setItem('customerZipCode', zipCode);
-                sessionStorage.setItem('zipCodeTimestamp', Date.now().toString());
-                sessionStorage.setItem('zipCodeContext', this.currentContext);
-                localStorage.setItem('customerZipCode', zipCode);
+                const instance = this.getStoredLocationInformation();
+                instance.postalCode = zipCode;
+                instance.stamp();
+                this.storage.write(instance);
 
                 // Shopify-specific storage
                 if (typeof Shopify !== 'undefined' && Shopify.checkout) {
@@ -438,37 +454,27 @@
                 }
             }
 
-            // Static utility methods
-            static getStoredZipCode() {
-                return sessionStorage.getItem('customerZipCode') ||
-                    localStorage.getItem('customerZipCode');
+            getStoredLocationInformation() {
+                const thing = this.storage.read();
+                if (!thing) {
+                    return BranchLocation.sample();
+                }
+                try {
+                    const parsed = JSON.parse(thing);
+                    return BranchLocation.fromJSON(parsed);
+                } catch (e) {
+                    const fallback = BranchLocation.unknown();
+                    return fallback;
+                }
             }
 
-            static getZipCodeTimestamp() {
-                const timestamp = sessionStorage.getItem('zipCodeTimestamp');
-                return timestamp ? parseInt(timestamp) : null;
-            }
 
-            static getZipCodeContext() {
-                return sessionStorage.getItem('zipCodeContext') || 'unknown';
-            }
-
-            static clearStoredZipCode() {
-                sessionStorage.removeItem('customerZipCode');
-                sessionStorage.removeItem('zipCodeTimestamp');
-                sessionStorage.removeItem('zipCodeContext');
-                localStorage.removeItem('customerZipCode');
-            }
-
-            static shouldShowModal() {
-                const existingZip = ZipCodeModalManager.getStoredZipCode();
-                const timestamp = ZipCodeModalManager.getZipCodeTimestamp();
-
-                if (!existingZip) return true;
-                if (!timestamp) return true;
-
-                const hoursSinceCollection = (Date.now() - timestamp) / (1000 * 60 * 60);
-                return hoursSinceCollection > 4; // Show again after 4 hours
+            shouldShowModal() {
+                const stored = this.getStoredLocationInformation();
+                const valid = stored.isValid ?? false;
+                // If the stored location is invalid, then show the modal
+                const should = !valid;
+                return should;
             }
         }
 
@@ -505,10 +511,10 @@
 
             {% if auto_show_modal %}
             // Auto-show modal if configured and conditions are met
-            if (ZipCodeModalManager.shouldShowModal()) {
+            if (modalInstance.shouldShowModal()) {
                 setTimeout(() => {
                     modalInstance.show();
-                }, 2000); // 2 second delay
+                }, 2000);
             }
             {% endif %}
 
