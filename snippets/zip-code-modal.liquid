@@ -164,11 +164,19 @@
 <script type="module">
     import {Storage} from "{{ 'bcs.storage.module.js' |  asset_url  }}";
     import {BranchLocation} from "{{ 'bcs.models.module.js' |  asset_url  }}";
+    import pubsub from "{{ 'bcs.pubsub.module.js' |  asset_url  }}";
+
 
     (function() {
         'use strict';
 
         class ZipCodeModalManager {
+
+            /**
+             *
+             * @type {boolean}
+             */
+            raised  = false;
 
             /**
              *
@@ -237,6 +245,11 @@
             }
 
             init() {
+
+                pubsub.subscribe('zip-code-modal:show', () => {
+                    this.show();
+                });
+
                 // Form submission
                 this.form.addEventListener('submit', (e) => {
                     e.preventDefault();
@@ -290,7 +303,12 @@
             }
 
             show() {
+                if (this.raised) {
+                    return;
+                }
                 this.reset();
+
+                this.raised = true;
 
                 // Show the dialog as modal (blocks interaction with rest of page)
                 this.dialog.showModal();
@@ -309,6 +327,7 @@
 
                 // Close dialog after animation
                 setTimeout(() => {
+                    this.raised = false;
                     this.dialog.close();
                     this.dialog.classList.remove('animate-slide-out');
                 }, 200);
@@ -316,6 +335,7 @@
 
             onDialogClose() {
                 // This runs when dialog is actually closed
+                this.raised = false;
                 this.trackEvent('modal_closed', { context: this.currentContext });
             }
 
@@ -324,6 +344,7 @@
                 this.clearError();
                 this.submitButton.disabled = false;
                 this.submitButton.textContent = 'Continue';
+                this.raised = false;
             }
 
             formatInput() {
@@ -482,32 +503,6 @@
         function initializeModal() {
             const modalInstance = new ZipCodeModalManager('{{ modal_id }}');
 
-            // Make globally accessible
-            window.ZipCodeModal = window.ZipCodeModal || {};
-            window.ZipCodeModal['{{ modal_context }}'] = modalInstance;
-
-            // Global methods
-            if (!window.ZipCodeModal.show) {
-                window.ZipCodeModal.show = function(context = 'entry') {
-                    const instance = window.ZipCodeModal[context];
-                    if (instance) {
-                        instance.show();
-                    } else {
-                        console.warn(`ZIP Code Modal instance for context '${context}' not found`);
-                    }
-                };
-
-                window.ZipCodeModal.close = function(context = 'entry') {
-                    const instance = window.ZipCodeModal[context];
-                    if (instance) {
-                        instance.close();
-                    }
-                };
-
-                window.ZipCodeModal.getZipCode = ZipCodeModalManager.getStoredZipCode;
-                window.ZipCodeModal.clearZipCode = ZipCodeModalManager.clearStoredZipCode;
-                window.ZipCodeModal.shouldShow = ZipCodeModalManager.shouldShowModal;
-            }
 
             {% if auto_show_modal %}
             // Auto-show modal if configured and conditions are met

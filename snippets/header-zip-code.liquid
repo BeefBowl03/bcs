@@ -33,6 +33,7 @@
 <script type="module">
     import { Storage } from  "{{ 'bcs.storage.module.js' | asset_url }}";
     import { BranchLocation } from  "{{ 'bcs.models.module.js' | asset_url }}";
+    import pubsub from  "{{ 'bcs.pubsub.module.js' | asset_url }}";
 
     (function () {
         'use strict';
@@ -80,13 +81,13 @@
                 this.zipCollector && this.zipCollector.addEventListener('click', (e) => {
                     e.preventDefault();
                     e.stopImmediatePropagation();
-                    this.showZipCodeModal();
+                    pubsub.publish('zip-code-modal:show');
                 });
 
                 // Handle display click (allow changing zip code)
                 if (this.zipDisplay) {
                     this.zipDisplay.addEventListener('click', () => {
-                        this.showZipCodeModal();
+                        pubsub.publish('zip-code-modal:show');
                     });
                 }
 
@@ -117,6 +118,10 @@
                     thing = this.zipCollector;
                     thing && thing.classList.remove('hidden');
 
+                    setTimeout(() => {
+                        pubsub.publish('zip-code-modal:show');
+                    }, 2000);
+
                 }
             }
 
@@ -129,14 +134,6 @@
                 return zipCode && /^\d{5}$/.test(zipCode);
             }
 
-            showZipCodeModal() {
-                // Use the existing ZIP code modal system
-                if (window.ZipCodeModal && window.ZipCodeModal.show) {
-                    window.ZipCodeModal.show('entry');
-                } else {
-                    console.warn('ZIP Code Modal not available');
-                }
-            }
         }
 
         // Initialize when DOM is ready
