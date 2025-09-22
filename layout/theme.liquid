@@ -268,12 +268,8 @@
     <link rel="stylesheet" href="{{ 'main.css' | asset_url }}">
     <link rel="stylesheet" href="{{ 'bundle.css' | asset_url }}">
 
-    <script type="module" src="{{ 'bcs.registry.module.js' |  asset_url }}"></script>
-    <script type="module" src="{{ 'bcs.storage.module.js' |  asset_url }}"></script>
-    <script type="module" src="{{ 'bcs.models.module.js' |  asset_url }}"></script>
-    <script type="module" src="{{ 'bcs.pubsub.module.js' |  asset_url }}"></script>
-
     <script src="{{ 'main.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'bcs-bundle.js' |  asset_url }}" defer="defer"></script>
 
     {%- unless settings.body_font.system? -%}
         <link rel="preload" href="{{ settings.body_font | font_url }}" as="font" type="font/woff2" crossorigin

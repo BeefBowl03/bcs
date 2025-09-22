@@ -50,13 +50,23 @@ export class Storable {
    * Whether to store the data in localStorage.
    * @type {boolean}
    */
-  isLocal = false;
+  _isLocal = false;
 
-  /**
-   * Whether to store the data in sessionStorage.
-   * @type {boolean}
-   */
-  isSession = false;
+  set isLocal(value) {
+    this._isLocal = value;
+  }
+
+  set isSession(maybe) {
+    this._isLocal = maybe;
+  }
+
+  get isLocal() {
+    return this._isLocal;
+  }
+
+  get isSession() {
+    return !this._isLocal;
+  }
 
   /**
    * The storage object to use (localStorage or sessionStorage).
@@ -86,6 +96,20 @@ export class Storage extends Storable {
 
   static sessionForKey(key) {
     const storage = Storage.forKey(key);
+    storage.isLocal = false;
+    storage.isSession = true;
+    return storage;
+  }
+
+  static local() {
+    const storage = new Storage();
+    storage.isLocal = true;
+    storage.isSession = false;
+    return storage;
+  }
+
+  static session() {
+    const storage = new Storage();
     storage.isLocal = false;
     storage.isSession = true;
     return storage;

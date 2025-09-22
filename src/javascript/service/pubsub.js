@@ -1,4 +1,7 @@
-import registry from './bcs.registry.module.js';
+export class Events {
+  static raiseZipCodeModal = 'modal.zipcode.show';
+  static lowerZipCodeModal = 'modal.zipcode.hide';
+}
 
 /**
  * Modern ES6 Pub/Sub (Publish-Subscribe) Pattern
@@ -104,8 +107,4 @@ class PubSub {
 }
 
 // This class will be registered as a singleton
-const pubsub = new PubSub();
-registry.addService('pubsub', pubsub);
-
-// Just make it available to import as well
-export default pubsub;
+export const pubsub = new PubSub();

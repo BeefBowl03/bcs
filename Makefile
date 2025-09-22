@@ -59,6 +59,11 @@ tailwind-dev: ## Start Tailwind CSS development server
 	@echo "Starting Tailwind CSS development server..."
 	@npm run tailwind:dev
 
+.PHONY: vite-dev
+vite-dev: ## Start Vite development bundler
+	@echo "Starting Vite development server..."
+	@npm run vite:dev
+
 .PHONY: shopify-dev
 shopify-dev: check-env check-cli ## Start development server with live reload and TailwindCSS support
 	shopify theme dev --store=$(SHOPIFY_STORE) $(SHOPIFY_FLAGS) --host=$(SHOPIFY_DEV_HOST) --port=$(SHOPIFY_DEV_PORT) --live-reload=hot-reload
@@ -66,9 +71,11 @@ shopify-dev: check-env check-cli ## Start development server with live reload an
 .PHONY: dev
 dev: check-env check-cli ## Start both Tailwind CSS and Shopify dev servers simultaneously
 	@echo "Starting Tailwind CSS development server in background..."
-	@npm run tailwind:dev & \
-	echo "Starting Shopify theme development server..." && \
-	shopify theme dev --store=$(SHOPIFY_STORE) $(SHOPIFY_FLAGS) --host=$(SHOPIFY_DEV_HOST) --port=$(SHOPIFY_DEV_PORT) --live-reload=hot-reload
+	@npm run tailwind:dev &
+	@echo "Starting Vite bundler in background..."
+	@npm run vite:dev &
+	@echo "Starting Shopify theme development server..."
+	@shopify theme dev --store=$(SHOPIFY_STORE) $(SHOPIFY_FLAGS) --host=$(SHOPIFY_DEV_HOST) --port=$(SHOPIFY_DEV_PORT) --live-reload=hot-reload
 
 .PHONY: serve
 serve: dev ## Alias for dev command
