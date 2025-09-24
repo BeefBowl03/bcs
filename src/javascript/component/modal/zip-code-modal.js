@@ -1,6 +1,8 @@
-import { BranchLocation } from '@models/branch-location';
-import { Storage } from '@services/storage';
-import { Events, pubsub } from '@services/pubsub';
+import { BranchLocation } from '@model/branch-location';
+import { Storage } from '@service/storage';
+import { Events, pubsub } from '@service/pubsub';
+import zipcodes from '@repository/zipcodes';
+import logger from '@service/logger';
 
 export class ZipCodeModal extends HTMLElement {
   constructor() {
@@ -30,7 +32,7 @@ export class ZipCodeModal extends HTMLElement {
     this.closeButtons = this.querySelectorAll('[data-modal-close]');
 
     if (!this.dialog) {
-      console.error('ZIP Code Modal: Dialog element not found within custom element');
+      logger.error('ZIP Code Modal: Dialog element not found within custom element');
       return;
     }
 
@@ -54,7 +56,7 @@ export class ZipCodeModal extends HTMLElement {
     // Form submission
     this.form?.addEventListener('submit', e => {
       e.preventDefault();
-      this.handleSubmit();
+      this.handleSubmit().then(() => {});
     });
 
     // Input formatting and validation
@@ -67,7 +69,7 @@ export class ZipCodeModal extends HTMLElement {
     this.input?.addEventListener('keypress', e => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        this.handleSubmit();
+        this.handleSubmit().then(() => {});
       }
     });
 
@@ -79,7 +81,7 @@ export class ZipCodeModal extends HTMLElement {
     // Submit button click
     this.submitButton?.addEventListener('click', e => {
       e.preventDefault();
-      this.handleSubmit();
+      this.handleSubmit().then(() => {});
     });
 
     // Dialog close event (handles ESC key and click outside)
@@ -179,7 +181,7 @@ export class ZipCodeModal extends HTMLElement {
     this.input.removeAttribute('aria-describedby');
   }
 
-  async handleSubmit() {
+  async handleSubmit(event) {
     if (!this.input || !this.submitButton) return;
 
     const zipCode = this.input.value.trim();
@@ -190,45 +192,26 @@ export class ZipCodeModal extends HTMLElement {
       return;
     }
 
+    pubsub.publish(Events.zipCodeCollected, zipCode);
+
     this.submitButton.disabled = true;
     this.submitButton.textContent = 'Processing...';
 
     try {
-      // Store the ZIP code
-      this.storeZipCode(zipCode);
-
       // Track successful submission
       this.trackEvent('zipcode_submitted', {
         zipCode,
         context: this.modalContext,
       });
 
-      // Simulate API delay (remove in production)
-      await new Promise(resolve => setTimeout(resolve, 800));
-
       // Handle success
       this.handleSuccess(zipCode);
     } catch (error) {
-      console.error('Error submitting ZIP code:', error);
+      logger.error('Error submitting ZIP code:', error);
       this.showError('Something went wrong. Please try again.');
       this.submitButton.disabled = false;
       this.submitButton.textContent = 'Continue';
     }
-  }
-
-  storeZipCode(zipCode) {
-    const instance = this.getStoredLocationInformation();
-    instance.postalCode = zipCode;
-    instance.stamp();
-    this.storage.write(instance);
-
-    // Shopify-specific storage
-    if (typeof Shopify !== 'undefined' && Shopify.checkout) {
-      Shopify.checkout.attributes = Shopify.checkout.attributes || {};
-      Shopify.checkout.attributes.customer_zip_code = zipCode;
-    }
-
-    console.log(`ZIP code ${zipCode} stored for branch mapping (context: ${this.modalContext})`);
   }
 
   handleSuccess(zipCode) {
@@ -248,7 +231,7 @@ export class ZipCodeModal extends HTMLElement {
   }
 
   trackEvent(eventName, data = {}) {
-    console.log('ZIP Modal Event:', eventName, data);
+    logger.log('ZIP Modal Event:', eventName, data);
 
     // Google Analytics 4
     if (typeof gtag !== 'undefined') {
@@ -271,17 +254,16 @@ export class ZipCodeModal extends HTMLElement {
     }
   }
 
+  /**
+   * @returns {BranchLocation|null}
+   */
   getStoredLocationInformation() {
     const thing = this.storage.read();
-    if (!thing) {
-      return BranchLocation.sample();
-    }
     try {
       const parsed = JSON.parse(thing);
       return BranchLocation.fromJSON(parsed);
     } catch (e) {
-      const fallback = BranchLocation.unknown();
-      return fallback;
+      logger.error(e);
     }
   }
 

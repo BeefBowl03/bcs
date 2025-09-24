@@ -21,7 +21,7 @@ export class Storable {
       const parsed = JSON.parse(data);
       return parsed;
     } catch (error) {
-      console.error('Error parsing JSON:', error);
+      logger.error('Error parsing JSON:', error);
       return null;
     }
   }
@@ -81,12 +81,22 @@ export class Storable {
 }
 
 export class Storage extends Storable {
+  /**
+   *
+   * @param key
+   * @returns {Storage}
+   */
   static forKey(key) {
     const storage = new Storage();
     storage.setStorageKey(key);
     return storage;
   }
 
+  /**
+   *
+   * @param key
+   * @returns {Storage}
+   */
   static localForKey(key) {
     const storage = Storage.forKey(key);
     storage.isLocal = true;
@@ -94,6 +104,11 @@ export class Storage extends Storable {
     return storage;
   }
 
+  /**
+   *
+   * @param key
+   * @returns {Storage}
+   */
   static sessionForKey(key) {
     const storage = Storage.forKey(key);
     storage.isLocal = false;

@@ -6,15 +6,17 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
-      '@components': path.resolve(__dirname, './src/javascript/component'),
-      '@services': path.resolve(__dirname, './src/javascript/service'),
-      '@models': path.resolve(__dirname, './src/javascript/model'),
+      '@component': path.resolve(__dirname, './src/javascript/component'),
+      '@service': path.resolve(__dirname, './src/javascript/service'),
+      '@repository': path.resolve(__dirname, './src/javascript/repository'),
+      '@model': path.resolve(__dirname, './src/javascript/model'),
       '@css': path.resolve(__dirname, './src/css'),
     },
   },
   build: {
     outDir: 'assets',
     emptyOutDir: false, // Prevent Vite from clearing the assets directory
+    sourcemap: true, // Enable source maps for debugging
     rollupOptions: {
       input: './src/javascript/main.js', // Single entry point
       output: {

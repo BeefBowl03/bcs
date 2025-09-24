@@ -1,6 +1,6 @@
-import { Storage } from '@services/storage';
-import { Events, pubsub } from '@services/pubsub';
-import { BranchLocation } from '@models/branch-location';
+import { Storage } from '@service/storage';
+import { Events, pubsub } from '@service/pubsub';
+import { BranchLocation } from '@model/branch-location';
 
 // ZIP Code Header Management
 export class HeaderZipCodeManager {
@@ -32,7 +32,7 @@ export class HeaderZipCodeManager {
 
   init() {
     if (!this.swivel) {
-      console.error('There is no working area to add/update a ZIP code');
+      logger.error('There is no working area to add/update a ZIP code');
       return;
     }
 

@@ -1,6 +1,14 @@
+import logger from '@service/logger';
+
 export class Events {
   static raiseZipCodeModal = 'modal.zipcode.show';
   static lowerZipCodeModal = 'modal.zipcode.hide';
+  static zipCodeCollected = 'zipcode.collected';
+  static zipCodeResolved = 'zipcode.resolved';
+  static branchDatabaseReady = 'database.branch.ready';
+  static branchZipCodeCollected = 'branch.zipcode.collected';
+  static zipcodeDatabaseReady = 'database.zipcode.ready';
+  static branchLocationResolved = 'branch.location.resolved';
 }
 
 /**
@@ -8,9 +16,10 @@ export class Events {
  * Provides decoupled communication between theme components
  */
 class PubSub {
-  constructor() {
-    this.topics = new Map();
-  }
+  /** @type {Map<string, Function[]>} */
+  topics = new Map();
+
+  constructor() {}
 
   sub(topic, listener) {
     return this.subscribe(topic, listener);
@@ -30,6 +39,8 @@ class PubSub {
     if (typeof topic !== 'string' || typeof listener !== 'function') {
       throw new Error('Invalid arguments: topic must be string, listener must be function');
     }
+
+    this.topics = this.topics || new Map();
 
     // Create the topic's array if not yet created
     if (!this.topics.has(topic)) {
@@ -61,8 +72,15 @@ class PubSub {
    * @param {*} info - The data to send to subscribers
    */
   publish(topic, info = {}) {
-    // If the topic doesn't exist, or there's no listeners, just return
-    if (!this.topics.has(topic)) return;
+    // If the topic doesn't exist, or there are no listeners, register the topic
+    // so others can pick up on it later.
+
+    if (!this.topics.has(topic)) {
+      logger.warn(`No topic registered: "${topic}".`);
+      logger.info(`Registering topic: "${topic}".`);
+      this.topics.set(topic, []);
+      this.publish(topic, info);
+    }
 
     const listeners = this.topics.get(topic);
 
@@ -70,8 +88,9 @@ class PubSub {
     [...listeners].forEach(listener => {
       try {
         listener(info);
+        logger.debug(`PubSub listener registered for topic "${topic}".`);
       } catch (error) {
-        console.error(`Error in PubSub listener for topic "${topic}":`, error);
+        logger.error(`Error in PubSub listener for topic "${topic}":`, error);
       }
     });
   }
