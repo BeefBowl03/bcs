@@ -182,6 +182,7 @@
 {%- endcapture -%}
 
 {%- capture crumbs_html -%}
+<div class="container">
   <nav class="breadcrumbs flex justify-between w-full" aria-label="{{ breadcrumbs_title }}">
     <ol class="breadcrumbs-list flex has-ltr-icon">
       <li class="flex items-center">
@@ -262,6 +263,7 @@
       </div>
     {%- endif -%}
   </nav>
+</div>
 {%- endcapture -%}
 
 {%- if show_crumbs -%}

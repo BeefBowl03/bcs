@@ -20,7 +20,7 @@ cart-drawer .free-shipping-container {
 }
 
 .free-shipping-notice__bar {
-  height: 8px;
+  height: 25px;
   border-radius: var(--btn-border-radius);
   background-color: rgba(var(--text-color)/0.2);
 }

@@ -12,6 +12,22 @@
   margin-bottom: 1.1em;
 }
 
+.product-details h2 {
+  font-size: 1.35em;
+}
+
+.product-details h2 svg {
+  margin-right: 10px;
+}
+
+.product-details details-disclosure details .flex.justify-center {
+  justify-content: left;
+}
+
+.product-details details-disclosure details .flex.justify-center ul {
+  padding-left: 25px;
+}
+
 /* Delivery Options Styles */
 .delivery-options {
   margin-bottom: 2rem;
@@ -188,21 +204,10 @@
   }
   .product-breadcrumbs + .product-main .product-info::before,
   .product-breadcrumbs + .product-main .product-info::after {
-    top: calc(-10 * var(--space-unit) - 1em - 2px);
+    top: var(--space-unit);
   }
   .shopify-section + .product-main {
     margin-top: -1px;
-  }
-  .shopify-section + .product-main::before,
-  .product-details + .shopify-section::before,
-  .product-main + .shopify-section:not(.product-details)::before {
-    content: "";
-    display: block;
-    position: relative;
-    z-index: -1;
-    width: 100%;
-    height: 1px;
-    background-color: rgba(var(--text-color)/0.15);
   }
   .product-main .product-media,
   .product-main + .product-details > .container {
