@@ -1,0 +1,17 @@
+.brand-button-primary {
+
+    @apply py-4 px-8 bg-brand-blue text-white rounded-full brand-display-sm;
+
+    &.block-effect {
+        @apply rounded-none;
+    }
+
+    &.outline-effect {
+        @apply bg-transparent border border-brand-blue text-brand-blue;
+
+        &.dark {
+            @apply text-brand-gray-800 border-brand-gray-800;
+        }
+    }
+
+}

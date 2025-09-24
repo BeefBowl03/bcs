@@ -3341,5 +3341,34 @@
         "content": "For a full list of JavaScript events included with Enterprise, please refer to the /assets/custom.js file within the theme code, or read our [JavaScript Technical Guide](https://cleancanvas.co.uk/support/enterprise/technical-guides/js)."
       }
     ]
+  },
+  {
+    "name": "Contact Information",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Business Contact Details"
+      },
+      {
+        "type": "text",
+        "id": "business_phone_number",
+        "label": "BCS Phone Number",
+        "placeholder": "2143902201",
+        "info": "BCS phone number (digits only)"
+      },
+      {
+        "type": "text",
+        "id": "business_phone_number_formatted",
+        "label": "Formatted BCS Phone Number",
+        "placeholder": "(214) 390-2201",
+        "info": "BCS phone number with (formatted) phone-digits"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_phone_in_header",
+        "label": "Show phone number in header",
+        "default": true
+      }
+    ]
   }
 ]

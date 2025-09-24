@@ -1,0 +1,164 @@
+{% comment %}
+  ZIP Code Collection Modal - Liquid Template with HTML Dialog
+
+  Usage:
+  {% render 'zipcode-modal' %}
+
+  Optional parameters:
+  {% render 'zipcode-modal', context: 'checkout', auto_show: true %}
+
+  To trigger the modal via JavaScript:
+  window.ZipCodeModal.show('entry')
+  window.ZipCodeModal.show('checkout')
+{% endcomment %}
+
+{% liquid
+    assign modal_context = context | default: 'entry'
+    assign auto_show_modal = auto_show | default: false
+    assign modal_id = 'zipcode-modal-' | append: modal_context
+%}
+
+<zip-code-modal>
+    <!-- ZIP Code Modal Dialog -->
+    <dialog
+            id="{{ modal_id }}-dialog"
+            class="relative p-0 rounded-xl shadow-2xl max-w-md w-11/12 min-w-[50vw] max-h-screen overflow-hidden backdrop:bg-black backdrop:bg-opacity-60 backdrop:backdrop-blur-sm open:animate-slide-in"
+            data-modal-dialog
+    >
+        <!-- Modal Container -->
+        <div class="relative bg-brand-white color-red rounded-xl " >
+            <!-- Close Button -->
+            <button
+                    type="button"
+                    class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full p-2 transition-colors z-10"
+                    data-modal-close
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <!-- Modal Header -->
+            <div class="px-8 pt-8 pb-4 text-center">
+                <!-- Icon -->
+                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+
+                <!-- Title and Subtitle -->
+                <h2 class="text-2xl font-semibold text-gray-900 mb-2" data-modal-title>
+                    Enter your ZIP Code
+                </h2>
+
+                <p class="text-gray-600 leading-relaxed" data-modal-subtitle>
+                    {% if modal_context == 'checkout' %}
+                        Enter your ZIP code to ensure proper shipping and connect with your local branch.
+                    {% else %}
+                        Enter your ZIP code to connect with your nearest branch location for personalized service.
+                    {% endif %}
+                </p>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="px-8 pb-4">
+                <form data-zipcode-form class="space-y-4">
+                    <div>
+                        <label for="{{ modal_id }}-input" class="block text-sm font-medium text-gray-700 mb-2">
+                            ZIP Code
+                        </label>
+                        <input
+                                type="text"
+                                id="{{ modal_id }}-input"
+                                name="zipCode"
+                                class="brand-input"
+                                placeholder="Enter your ZIP code"
+                                maxlength="5"
+                                pattern="[0-9]{5}"
+                                autocomplete="postal-code"
+                                data-zipcode-input
+                                required
+                        />
+                        <div class="hidden mt-2 text-sm text-red-600" data-error-message>
+                            Please enter a valid 5-digit ZIP code.
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-8 pb-8 flex gap-3 justify-end flex-row align-end">
+                <button
+                        type="button"
+                        class="brand-button-primary outline-effect"
+                        data-modal-close
+                >
+                    Skip for Now
+                </button>
+                <button
+                        type="submit"
+                        class="brand-button-primary"
+                        data-submit-zipcode
+                >
+                    Continue
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Required Styles -->
+    <style>
+        /* Dialog animations and styling */
+        dialog {
+            margin: auto;
+            border: none;
+            background: transparent;
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(2px);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.95);
+            }
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .animate-slide-out {
+            animation: slideOut 0.2s ease-in;
+        }
+
+        /* Ensure dialog stays centered on mobile */
+        @media (max-width: 640px) {
+            dialog {
+                margin: 1rem;
+                max-width: calc(100vw - 2rem);
+                max-height: calc(100vh - 2rem);
+            }
+        }
+    </style>
+</zip-code-modal>

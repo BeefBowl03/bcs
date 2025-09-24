@@ -1,0 +1,29 @@
+{% comment %}
+  ZIP Code Header Component
+  
+  Displays either:
+  - A trigger button to open the ZIP code modal (when no ZIP is stored)
+  - The stored ZIP code with option to change it (when ZIP is stored)
+  
+  Usage:
+  {% render 'header-zip-code' %}
+{% endcomment %}
+
+<!-- ZIP Code Display/Trigger -->
+<div class="zip-code-swivel ml-16">
+    <div class="flex flex-row gap-4 items-center">
+        <img src="{{ 'delivery-truck-icon.svg' | asset_url }}" class="h-33 w-auto max-h-33 max-w-33"/>
+        <div>
+            <div class="hidden zip-code-display should-collect-zip-code text-brand-white brand-display-sm underline">
+                <span>[]</span>
+            </div>
+            <div class="hidden zip-code-collector brand-display-sm underline text-white">
+                <span class="!text-white">
+                    Select
+                </span>
+            </div>
+        </div>
+    </div>
+
+
+</div>

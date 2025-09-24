@@ -12,9 +12,31 @@
     "main": {
       "type": "main-account",
       "settings": {}
+    },
+    "17581326011a1aab18": {
+      "type": "apps",
+      "blocks": {
+        "easy_reorder_recent_order_widget_4cU6NP": {
+          "type": "shopify://apps/easy-reorder/blocks/recent-order-widget/095cb4c2-cd42-4f2d-88e5-e4da0db8035b",
+          "settings": {
+            "title": "Your Recent Order",
+            "show_add_to_cart": true,
+            "show_variant_selector": true,
+            "layout": "grid",
+            "limit": 3
+          }
+        }
+      },
+      "block_order": [
+        "easy_reorder_recent_order_widget_4cU6NP"
+      ],
+      "settings": {
+        "full_width": false
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "17581326011a1aab18"
   ]
 }

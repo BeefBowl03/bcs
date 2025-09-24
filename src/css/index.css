@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+@import './components.css';
+
+/* Define custom brand colors for Tailwind v4 */
+@theme {
+  /* Brand colors */
+  --color-brand-white: #FFFFFF;
+  --color-brand-green: #168935;
+  --color-brand-yellow: #FFD700;
+  --color-brand-blue: #2478CC;
+  --color-brand-blue-dark: #081B27;
+
+  /* Gray scales */
+  --color-brand-gray-100: #F6F6F6;
+  --color-brand-gray-200: #DADADA;
+  --color-brand-gray-300: #BBBBBB;
+  --color-brand-gray-400: #767676;
+  --color-brand-gray-500: #6D6D6D;
+  --color-brand-gray-600: #525252;
+  --color-brand-gray-700: #3D3D3D;
+  --color-brand-gray-800: #212121;
+
+  /* Grey scales (alternative spelling) */
+  --color-brand-grey-100: #F6F6F6;
+  --color-brand-grey-200: #DADADA;
+  --color-brand-grey-300: #BBBBBB;
+  --color-brand-grey-400: #767676;
+  --color-brand-grey-500: #6D6D6D;
+  --color-brand-grey-600: #525252;
+  --color-brand-grey-700: #3D3D3D;
+  --color-brand-grey-800: #212121;
+
+  /* Blue scales */
+  --color-brand-blue-100: #D3E4F5;
+  --color-brand-blue-200: #BDD7F0;
+  --color-brand-blue-300: #A739EB;
+  --color-brand-blue-400: #92BCE6;
+  --color-brand-blue-500: #7CAEE0;
+  --color-brand-blue-600: #66A1DB;
+  --color-brand-blue-700: #5093D6;
+  --color-brand-blue-800: #3A86D1;
+
+  /* Success colors */
+  --color-brand-success-100: #E6F9E6;
+  --color-brand-success-200: #ABEDC6;
+  --color-brand-success-300: #77E1A5;
+  --color-brand-success-400: #45D883;
+  --color-brand-success-500: #27B965;
+  --color-brand-success-600: #168935;
+  --color-brand-success-700: #0A6422;
+
+  /* Warning colors */
+  --color-brand-warning-100: #F9EDDC;
+  --color-brand-warning-200: #F2E1C0;
+  --color-brand-warning-300: #E9D5A4;
+  --color-brand-warning-400: #E1C988;
+  --color-brand-warning-500: #D9BD6C;
+  --color-brand-warning-600: #C29E4F;
+  --color-brand-warning-700: #A97F32;
+
+  /* Error colors */
+  --color-brand-error-100: #F8E2DD;
+  --color-brand-error-200: #EDB7AA;
+  --color-brand-error-300: #E79A88;
+  --color-brand-error-400: #DC6E57;
+  --color-brand-error-500: #CA462A;
+  --color-brand-error-600: #99351F;
+  --color-brand-error-700: #662415;
+}
+
+/* Force Lato font family */
+@layer base {
+  :root {
+    --body-font-family: 'Lato', system-ui, sans-serif;
+    --heading-font-family: 'Lato', system-ui, sans-serif;
+    --navigation-font-family: 'Lato', system-ui, sans-serif;
+  }
+}
+
+
+
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
