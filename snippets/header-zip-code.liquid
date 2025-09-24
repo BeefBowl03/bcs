@@ -10,17 +10,15 @@
 {% endcomment %}
 
 <!-- ZIP Code Display/Trigger -->
-<div class="zip-code-swivel">
+<div class="zip-code-swivel ml-16">
     <div class="flex flex-row gap-4 items-center">
-        <svg class="h-33 w-auto" fill="none" stroke="white" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <img src="{{ 'delivery-truck-icon.svg' | asset_url }}" class="h-33 w-auto max-h-33 max-w-33"/>
-        </svg>
+        <img src="{{ 'delivery-truck-icon.svg' | asset_url }}" class="h-33 w-auto max-h-33 max-w-33"/>
         <div>
-            <div class="hidden zip-code-display should-collect-zip-code text-brand-white underline">
+            <div class="hidden zip-code-display should-collect-zip-code text-brand-white brand-display-sm underline">
                 <span>[]</span>
             </div>
-            <div class="hidden zip-code-collector">
-                <span class="!text-white underline brand-display-sm">
+            <div class="hidden zip-code-collector brand-display-sm underline text-white">
+                <span class="!text-white">
                     Select
                 </span>
             </div>
@@ -29,5 +27,3 @@
 
 
 </div>
-
-<!-- ZIP code functionality is now included in the main bcs-bundle.js -->

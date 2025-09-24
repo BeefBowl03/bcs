@@ -1,6 +1,7 @@
 import { Storage } from '@service/storage';
 import { Events, pubsub } from '@service/pubsub';
 import { BranchLocation } from '@model/branch-location';
+import logger from '@service/logger';
 
 // ZIP Code Header Management
 export class HeaderZipCodeManager {
@@ -10,6 +11,9 @@ export class HeaderZipCodeManager {
    * @type {HTMLElement|null}
    */
   zipDisplay;
+
+  /** @type {boolean} */
+  hasLocationInformation = false;
 
   /**
    * @type {HTMLElement|null}
@@ -36,9 +40,6 @@ export class HeaderZipCodeManager {
       return;
     }
 
-    // Check localStorage on page load
-    this.updateZipCodeDisplay();
-
     // Handle trigger click (show modal)
     this.zipCollector &&
       this.zipCollector.addEventListener('click', e => {
@@ -54,25 +55,33 @@ export class HeaderZipCodeManager {
       });
     }
 
-    // Listen for zip code updates from the modal
-    window.addEventListener('zipCodeCollected', event => {
-      this.updateZipCodeDisplay();
+    // Is there anything in storage already?
+    const storedZip = this.getStoredLocationInformation();
+    if (!!storedZip) {
+      const data = Object.assign(new BranchLocation(), JSON.parse(storedZip));
+      if (5 === data?.zip?.length) {
+        this.hasLocationInformation = true;
+        this.updateZipCodeDisplay(data);
+      } else {
+        this.hasLocationInformation = false;
+        this.updateZipCodeDisplay(null);
+      }
+    } else {
+      this.updateZipCodeDisplay(null);
+    }
+
+    pubsub.sub(Events.zipCodeResolved, zipCodeData => {
+      sessionStorage.setItem('customerZipCode', zipCodeData.zip);
+      this.updateZipCodeDisplay(zipCodeData);
     });
   }
 
-  updateZipCodeDisplay() {
-    const locationInfo = this.storage.bindTo(new BranchLocation());
-    if (locationInfo?.isValid) {
-      // Show the zip code display, hide the trigger
-      let thing = this.zipCollector;
-      thing && thing.classList.add('hidden');
-
-      // show
-      thing = this.zipDisplay;
-      thing && (thing.innerHTML = locationInfo.postalCode);
-      thing && thing.classList.remove('hidden');
-    } else {
-      // I don't have a zip code and need to show a CTA
+  /**
+   * Update the ZIP code display in the header
+   * @param {ZipCode} zipCodeData
+   */
+  updateZipCodeDisplay(zipCodeData) {
+    if (!zipCodeData) {
       let thing = null;
       thing = this.zipDisplay;
       thing && thing.classList.add('hidden');
@@ -83,11 +92,24 @@ export class HeaderZipCodeManager {
       setTimeout(() => {
         pubsub.publish(Events.raiseZipCodeModal);
       }, 2000);
+
+      return;
+    }
+    if (5 === zipCodeData?.zip?.length) {
+      // Show the zip code display, hide the trigger
+      let thing = this.zipCollector;
+      thing && thing.classList.add('hidden');
+
+      // show
+      thing && (thing.innerHTML = zipCodeData.zip);
+      thing && thing.classList.remove('hidden');
     }
   }
 
-  getStoredZipCode() {
-    return sessionStorage.getItem('customerZipCode') || localStorage.getItem('customerZipCode');
+  getStoredLocationInformation() {
+    return (
+      sessionStorage.getItem('locationInformation') || localStorage.getItem('locationInformation')
+    );
   }
 
   isValidZipCode(zipCode) {

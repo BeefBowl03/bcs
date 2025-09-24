@@ -1,6 +1,6 @@
 import { ZipCode } from '@model';
 import database, { SimpleDb } from '@service/database';
-import { Events, pubsub } from '@service';
+import { Events, pubsub, Storage } from '@service';
 import logger from '@service/logger';
 import { ZipCodeQueryResponse } from '@model/http';
 
@@ -14,20 +14,22 @@ export class ZipcodeStore {
    */
   db;
 
+  /** @type {Storage} */
+  session = sessionStorage;
+
   async fetchRecords() {
     fetch(ZipcodeStore.endpoint)
       .then(response => response.json())
       .then(async data => {
-        logger.log('Got data');
         await this.processResponse(data);
       });
   }
 
   async init() {
-    const topic = 'database:zipcodes:ready';
-    logger.log(`Awaiting topic ${topic}...`);
+    this.session = Storage.sessionForKey('locationInformation');
+
+    const topic = Events.zipcodeDatabaseReady;
     pubsub.sub(topic, async () => {
-      logger.log(`Received topic ${topic}...`);
       this.db = database.namedStore('zipcodes');
       const isEmpty = await this.db.isEmpty();
 
@@ -45,6 +47,9 @@ export class ZipcodeStore {
       // Announce that a zip code object was collected
       pubsub.pub(Events.zipCodeResolved, zipCodeData);
 
+      // Store the data for quick access later
+      sessionStorage.setItem('locationInformation', JSON.stringify(zipCodeData));
+
       // If there is a branch zip code in this object then we need to query the branch location store for it
       if (zipCodeData.branchZipCode) {
         logger.log(`Branch zip code found: ${zipCodeData.branchZipCode}`);
@@ -54,10 +59,7 @@ export class ZipcodeStore {
   }
 
   constructor() {
-    logger.debug('Initializing zipcode store...');
-    this.init().then(() => {
-      logger.debug('Zipcode store initialized.');
-    });
+    this.init().then(() => {});
   }
 
   buildFirebaseQuery = zipCode => {

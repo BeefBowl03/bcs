@@ -1,9 +1,31 @@
-<script type="module" src="{{ 'header-branch-location.js' | asset_url }}"></script>
-
 <header-branch-location>
-    <div class="hidden branch-location-info flex flex-row align-center items-center justify-center">
-        <div class="location-name">
-            Dallas
+    <div class="hidden ml-16 branch-location-info flex flex-row items-center gap-4 justify-center">
+        <div class="icon">
+            <img src="{{ 'location-icon.svg' | asset_url }}" class="h-33 w-auto max-h-33 max-w-33"/>
+        </div>
+        <div class="location-name text-display-sm">
+            <section>
+                <span class="city brand-display-sm text-brand-white">
+               City
+            </span>,
+                <span class="state brand-display-sm text-brand-white">
+                ST
+            </span>
+            </section>
+            <section class="is-open hidden brand-display-sm text-brand-white">
+                <span class="open text-brand-yellow">Open</span>
+                until
+                <span class="until">5 PM</span>
+            </section>
+            <section class="is-closed hidden brand-display-sm text-brand-white">
+                <span class="closed text-brand-yellow">Closed</span>
+                until
+                <span class="until">8 AM</span>
+            </section>
         </div>
     </div>
 </header-branch-location>
+
+<style type="text/css">
+
+</style>

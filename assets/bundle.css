@@ -100,7 +100,6 @@
     --leading-display-100: 1;
     --leading-display-150: 1.5;
     --color-brand-white: #FFFFFF;
-    --color-brand-green: #168935;
     --color-brand-yellow: #FFD700;
     --color-brand-blue: #2478CC;
     --color-brand-blue-dark: #081B27;
@@ -458,6 +457,15 @@
   }
   .ml-2 {
     margin-left: calc(var(--spacing) * 2);
+  }
+  .ml-4 {
+    margin-left: calc(var(--spacing) * 4);
+  }
+  .ml-8 {
+    margin-left: calc(var(--spacing) * 8);
+  }
+  .ml-16 {
+    margin-left: calc(var(--spacing) * 16);
   }
   .ml-auto {
     margin-left: auto;
@@ -991,6 +999,14 @@
   .align-middle {
     vertical-align: middle;
   }
+  .brand-display-lg {
+    font-weight: 500;
+    color: black;
+    font-family: var(--font-face-lato), sans-serif;
+    font-size: var(--font-size-display-lg);
+    letter-spacing: var(--letter-spacing-display-2);
+    line-height: var(--leading-display-100);
+  }
   .brand-display-sm {
     font-weight: 700;
     color: black;
@@ -1083,6 +1099,9 @@
   }
   .text-brand-white {
     color: var(--color-brand-white);
+  }
+  .text-brand-yellow {
+    color: var(--color-brand-yellow);
   }
   .text-current {
     color: currentcolor;
@@ -1307,12 +1326,6 @@
       border-color: var(--color-red-500);
     }
   }
-  .focus\:ring-2 {
-    &:focus {
-      --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
-      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-    }
-  }
   .focus\:ring-blue-200 {
     &:focus {
       --tw-ring-color: var(--color-blue-200);
@@ -1321,12 +1334,6 @@
   .focus\:ring-red-200 {
     &:focus {
       --tw-ring-color: var(--color-red-200);
-    }
-  }
-  .focus\:outline-none {
-    &:focus {
-      --tw-outline-style: none;
-      outline-style: none;
     }
   }
   .sm\:col-span-2 {

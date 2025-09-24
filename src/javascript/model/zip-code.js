@@ -11,6 +11,14 @@ export class ZipCode {
   zip = '';
 
   /**
+   * Whether the zip code is valid.
+   * @returns {boolean}
+   */
+  get valid() {
+    return this.zip.length === 5;
+  }
+
+  /**
    * @param json
    * @returns {ZipCode}
    */

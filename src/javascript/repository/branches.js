@@ -13,12 +13,31 @@ export class BranchLocationStore {
    */
   db;
 
-  fetchRecords() {
-    fetch(BranchLocationStore.endpoint)
-      .then(response => response.json())
-      .then(async data => {
-        await this.processResponse(data);
-      });
+  /**
+   *
+   * @returns {Promise<BranchLocation[]>}
+   */
+  async fetchRecords() {
+    return new Promise(async (resolve, reject) => {
+      fetch(BranchLocationStore.endpoint)
+        .then(response => response.json())
+        .then(async data => {
+          if (Array.isArray(data)) {
+            const records = data.map(it => {
+              const branchLocation = BranchLocation.fromJSON(it);
+              return branchLocation;
+            });
+            resolve(records);
+            return;
+          }
+          resolve([]);
+        })
+        .catch(error => {
+          console.error(error);
+          reject(error);
+          return;
+        });
+    });
   }
 
   /**
@@ -30,10 +49,8 @@ export class BranchLocationStore {
     return new Promise(async (resolve, reject) => {
       try {
         // Ensure database is initialized
-        if (!this.db.db) {
-          await this.db.init();
-        }
-
+        const records = await this.fetchRecords();
+        const match = records.find(it => it.zip === zipCode);
         logger.log(`Searching for branch with zip code: ${zipCode}`);
 
         // Create transaction directly to maintain control
@@ -109,10 +126,22 @@ export class BranchLocationStore {
     });
   }
 
+  /**
+   * Ensure the database is initialized.
+   * @returns {SimpleDb}
+   */
+  ensureDb() {
+    if (!this.db) {
+      const db = database.getSimpleDb('branches');
+      this.db = db;
+      return db;
+    }
+    return this.db;
+  }
+
   async init() {
     pubsub.sub(Events.branchDatabaseReady, async event => {
-      debugger;
-      this.db = database.getSimpleDb('branches');
+      this.ensureDb();
       if (await this.db.isEmpty()) {
         logger.log('Branches store is empty. Fetching data...');
         await this.fetchRecords();
@@ -120,13 +149,11 @@ export class BranchLocationStore {
     });
 
     pubsub.sub(Events.branchZipCodeCollected, async branchZipCode => {
-      debugger;
       logger.log(`Received branch zip code request: ${branchZipCode}`);
       const response = await this.queryBranchLocationByZipCode(branchZipCode);
       if (response) {
         pubsub.pub(Events.branchLocationResolved, response);
       }
-      debugger;
     });
   }
 

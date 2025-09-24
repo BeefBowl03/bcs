@@ -1,7 +1,6 @@
 import { BranchLocation } from '@model/branch-location';
 import { Storage } from '@service/storage';
 import { Events, pubsub } from '@service/pubsub';
-import zipcodes from '@repository/zipcodes';
 import logger from '@service/logger';
 
 export class ZipCodeModal extends HTMLElement {
@@ -192,6 +191,7 @@ export class ZipCodeModal extends HTMLElement {
       return;
     }
 
+    sessionStorage.setItem('customerZipCode', zipCode);
     pubsub.publish(Events.zipCodeCollected, zipCode);
 
     this.submitButton.disabled = true;
@@ -258,7 +258,9 @@ export class ZipCodeModal extends HTMLElement {
    * @returns {BranchLocation|null}
    */
   getStoredLocationInformation() {
-    const thing = this.storage.read();
+    const data = sessionStorage.getItem('locationInformation');
+    if (!data) return null;
+    const thing = data;
     try {
       const parsed = JSON.parse(thing);
       return BranchLocation.fromJSON(parsed);
@@ -269,7 +271,7 @@ export class ZipCodeModal extends HTMLElement {
 
   shouldShowModal() {
     const stored = this.getStoredLocationInformation();
-    const valid = stored.isValid ?? false;
+    const valid = 5 === stored?.zip?.length;
     return !valid;
   }
 
