@@ -119,7 +119,7 @@
             endif
           -%}
 
-          <ul class="grid mb-8 md:mb-12 {% if section.settings.filters_open_lg %}{{ grid_classes_filters_open }}{% else %}{{ grid_classes_filters_closed }}{% endif %} gap-4 md:gap-6 lg:gap-8 {% if settings.card_contain %}gap-y-5 md:gap-y-8{% else %}gap-y-16{% endif %}"
+          <ul class="grid mb-8 md:mb-12 gap-theme {% if section.settings.filters_open_lg %}{{ grid_classes_filters_open }}{% else %}{{ grid_classes_filters_closed }}{% endif %} gap-4 md:gap-6 lg:gap-8 {% if settings.card_contain %}gap-y-5 md:gap-y-8{% else %}gap-y-16{% endif %}"
               data-filters-open-classes="grid mb-8 md:mb-12 {{ grid_classes_filters_open }} gap-4 md:gap-6 lg:gap-8 {% if settings.card_contain %}gap-y-5 md:gap-y-8{% else %}gap-y-16{% endif %}"
               data-filters-closed-classes="grid mb-8 md:mb-12 {{ grid_classes_filters_closed }} gap-4 md:gap-6 lg:gap-8 {% if settings.card_contain %}gap-y-5 md:gap-y-8{% else %}gap-y-16{% endif %}{% unless paginate.pages > 1 %} mb-8 md:mb-12{% endunless %}" role="list">
             {%- comment -%}Process wide promos aligned top{%- endcomment -%}

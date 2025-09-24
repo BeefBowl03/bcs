@@ -227,6 +227,7 @@ product-model[loaded] .media-poster {
     width: auto;
     height: 100%;
     transform: translatex(-50%);
+    padding: 10%;
   }
   [dir=rtl] .product-image.img-fit--contain,
   [dir=rtl] .zoom-image--contain {

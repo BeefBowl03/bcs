@@ -194,6 +194,13 @@
   display: none;
 }
 
+.product-info__block .aasaved-cart-wrapper .cs-button--split {
+  background-color: #FFF;
+  color: #000;
+  border: 1px solid #000;
+  border-radius: 30px !important;
+}
+
 .product-info__block.custom-option + .product-info__block.custom-option {
   margin-top: 3rem;
 }
@@ -430,6 +437,31 @@
   color: rgb(var(--no-stock-backordered-text-color));
 }
 
+product-card .card__main-image {
+  padding: 15%;
+}
+
+product-card.border {
+  border: 1px solid rgba(var(--text-color)/0.15);
+}
+
+product-card .product-vendor {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #666;
+}
+
+product-card .price--top {
+  font-size: 1.5em;
+}
+
+product-card .price--top .line-through {
+  margin-left: 5px;
+  font-size: .75em;
+}
+
 .product-spec {
   margin: 0;
 }
@@ -660,24 +692,25 @@
 }
 
 .complementary-products-section .h6 {
-  font-size: 1.125rem;
+  font-size: 1em;
   font-weight: 700;
   color: #000;
   margin-bottom: 1rem;
 }
 
 .complementary-products-section .card--related {
-  background-color: #f8f8f8;
+  background-color: #FFF;
   border: 1px solid #e0e0e0;
   border-radius: 6px;
   padding: 1rem;
   margin-bottom: 0.5rem;
   transition: all 0.2s ease;
+  min-height: 0;
 }
 
-.complementary-products-section .card--related:hover {
-  background-color: #f0f0f0;
-  border-color: #d0d0d0;
+.complementary-products-section .card__availability {
+  font-size: .9em;
+  font-weight: 900;
 }
 
 .complementary-products-section .card--related .card__media {
@@ -690,14 +723,14 @@
 }
 
 .complementary-products-section .card--related .h6 {
-  font-size: 1rem;
+  font-size: 1em;
   font-weight: 700;
   color: #000;
   margin-bottom: 0.25rem;
 }
 
 .complementary-products-section .card--related .price {
-  font-size: 1rem;
+  font-size: 1em;
   font-weight: 600;
   color: #000;
   margin-bottom: 0.5rem;
@@ -707,15 +740,12 @@
   background-color: #fff;
   border: 1px solid #000;
   color: #000;
-  font-size: 0.875rem;
-  font-weight: 600;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
   transition: all 0.2s ease;
+  float: right;
+  width: auto;
 }
 
 .complementary-products-section .card--related .btn:hover {
   background-color: #000;
   color: #fff;
 }
-

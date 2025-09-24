@@ -12,6 +12,9 @@
 .gallery.grid {
   gap: calc(3 * var(--space-unit));
 }
+.gallery.grid.no-gap {
+  gap: 0;
+}
 .gallery .color-scheme--white {
   background: none;
 }

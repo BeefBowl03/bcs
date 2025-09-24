@@ -154,10 +154,10 @@
       "disabled": true,
       "settings": {
         "trigger": "delay",
-        "delay": 5,
+        "delay": 30,
         "show_to_guests_only": false,
-        "show_on_mobile": true,
-        "dismiss_days": 2,
+        "show_on_mobile": false,
+        "dismiss_days": 0,
         "position": "justify-center items-center",
         "text_align": "text-center",
         "padding": "large",

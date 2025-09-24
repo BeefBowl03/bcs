@@ -125,12 +125,12 @@
         {%- if customer -%}
           <a class="header__icon text-current" href="{{ routes.account_url }}">
             {% render 'icon-customer' %}
-            <span class="visually-hidden">{{ 'sections.header.account' | t }}</span>
+            <span class="icon-label">{{ 'sections.header.account' | t }}</span>
           </a>
         {%- else -%}
           <a class="header__icon text-current" href="{{ routes.account_login_url }}">
             {% render 'icon-customer' %}
-            <span class="visually-hidden">{{ 'sections.header.log_in' | t }}</span>
+            <span class="icon-label">{{ 'sections.header.log_in' | t }}</span>
           </a>
         {%- endif -%}
       {%- endif -%}
@@ -138,13 +138,13 @@
       <a class="header__icon{% if settings.cart_shaking and cart != empty %} header__icon--cart-shake has-motion{% endif %} relative text-current" id="cart-icon" href="{{ routes.cart_url }}"{% if settings.cart_shaking and cart != empty %} data-shake-frequency="{{ settings.cart_shaking_frequency }}"{% endif %}{% if settings.preload_links %} data-no-instant{% endif %}>
         {%- if settings.cart_icon == 'bag' -%}
           {%- render 'icon-bag' -%}
-          <span class="visually-hidden">{{ 'sections.header.bag' | t }}</span>
+          <span class="icon-label">{{ 'sections.header.bag' | t }}</span>
         {%- elsif settings.cart_icon == 'basket' -%}
           {%- render 'icon-basket' -%}
-          <span class="visually-hidden">{{ 'sections.header.basket' | t }}</span>
+          <span class="icon-label">{{ 'sections.header.basket' | t }}</span>
         {%- else -%}
           {%- render 'icon-cart' -%}
-          <span class="visually-hidden">{{ 'sections.header.cart' | t }}</span>
+          <span class="icon-label">{{ 'sections.header.cart' | t }}</span>
         {%- endif -%}
 
         <div id="cart-icon-bubble">

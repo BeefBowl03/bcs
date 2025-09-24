@@ -1,3 +1,9 @@
+.section--template.cc-collection-banner {
+  margin: 0;
+  padding: 1em 0 2em;
+  background: #F5F5F5; /*TODO: confirm this is right with John is a digi off the others */
+}
+
 .collection-banner__content.color-scheme {
   padding: var(--gutter-sm, 20px);
 }
@@ -15,7 +21,7 @@
 
 .collection-banner__count {
   color: rgba(var(--heading-color)/0.6);
-  font-size: 1.4rem;
+  font-size: 2.4rem;
   line-height: 1.4rem;
   white-space: nowrap;
 }
