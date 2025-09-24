@@ -54,7 +54,7 @@ export class BranchLocationStore {
         logger.log(`Searching for branch with zip code: ${zipCode}`);
 
         // Create transaction directly to maintain control
-        const transaction = this.db.db.transaction([this.db.storeName], 'readonly');
+        const transaction = this.db.transaction([this.db.storeName], 'readonly');
         const store = transaction.objectStore(this.db.storeName);
 
         // First check if store has any data
