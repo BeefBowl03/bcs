@@ -18,10 +18,10 @@ module.exports = {
         'brand-green': '#168935',
         'brand-yellow': '#FFD700',
         'brand-blue': '#2478CC',
-        'brand-blue:dark': '#081B27',
+        'brand-blue-dark': '#081B27',
 
         // Gray scales
-        'brand-gray-100': '#F6F6F6F6',
+        'brand-gray-100': '#F6F6F6',
         'brand-gray-200': '#DADADA',
         'brand-gray-300': '#BBBBBB',
         'brand-gray-400': '#767676',
@@ -29,6 +29,16 @@ module.exports = {
         'brand-gray-600': '#525252',
         'brand-gray-700': '#3D3D3D',
         'brand-gray-800': '#212121',
+
+        // Grey scales - exactly the same as the gray scales except with an E
+        'brand-grey-100': '#F6F6F6',
+        'brand-grey-200': '#DADADA',
+        'brand-grey-300': '#BBBBBB',
+        'brand-grey-400': '#767676',
+        'brand-grey-500': '#6D6D6D',
+        'brand-grey-600': '#525252',
+        'brand-grey-700': '#3D3D3D',
+        'brand-grey-800': '#212121',
 
         // Blue scales
         'brand-blue-100': '#D3E4F5',
@@ -71,32 +81,32 @@ module.exports = {
       },
       fontFamily: {
         // Lato font family with fallbacks
-        'lato': ['Lato', 'system-ui', 'sans-serif'],
-        'display': ['Lato', 'system-ui', 'sans-serif'],
-        'body': ['Lato', 'system-ui', 'sans-serif'],
-        'text': ['Lato', 'system-ui', 'sans-serif'],
+        lato: ['Lato', 'system-ui', 'sans-serif'],
+        display: ['Lato', 'system-ui', 'sans-serif'],
+        body: ['Lato', 'system-ui', 'sans-serif'],
+        text: ['Lato', 'system-ui', 'sans-serif'],
       },
       fontWeight: {
         // Lato font weights
-        'light': '300',
-        'regular': '400',
-        'bold': '700',
-        'black': '900',
+        light: '300',
+        regular: '400',
+        bold: '700',
+        black: '900',
       },
       fontSize: {
         // Typography scale based on the specimen
         'display-3xl': ['3.75rem', { lineHeight: '1.2', fontWeight: '300' }], // Display 3xl | Lato 90 Light
-        'display-2xl': ['3rem', { lineHeight: '1.2', fontWeight: '700' }],     // Display 2xl | Lato 60 Bold
-        'display-xl': ['2.25rem', { lineHeight: '1.3', fontWeight: '700' }],   // Display xl | Lato 54 Bold
-        'display-lg': ['1.875rem', { lineHeight: '1.3', fontWeight: '400' }],  // Display lg | Lato 32 Medium
-        'display-md': ['1.5rem', { lineHeight: '1.4', fontWeight: '700' }],    // Display md | Lato 26 Bold
-        'display-sm': ['1.125rem', { lineHeight: '1.4', fontWeight: '700' }],  // Display sm | Lato 12 Bold
-        'text-2xl': ['1.5rem', { lineHeight: '1.4', fontWeight: '400' }],      // Text 24 | Lato 24 Regular
-        'text-xl': ['1.375rem', { lineHeight: '1.4', fontWeight: '400' }],     // Text xl | Lato 22 Regular
-        'text-lg': ['1.125rem', { lineHeight: '1.5', fontWeight: '400' }],     // Text lg | Lato 18 Regular
-        'text-md': ['0.875rem', { lineHeight: '1.5', fontWeight: '400' }],     // Text md | Lato 14 Regular
-        'text-sm': ['0.875rem', { lineHeight: '1.5', fontWeight: '400' }],     // Text sm | Lato 14 Regular
-        'text-xs': ['0.75rem', { lineHeight: '1.5', fontWeight: '400' }],      // Text xs | Lato 12 Regular
+        'display-2xl': ['3rem', { lineHeight: '1.2', fontWeight: '700' }], // Display 2xl | Lato 60 Bold
+        'display-xl': ['2.25rem', { lineHeight: '1.3', fontWeight: '700' }], // Display xl | Lato 54 Bold
+        'display-lg': ['1.875rem', { lineHeight: '1.3', fontWeight: '400' }], // Display lg | Lato 32 Medium
+        'display-md': ['1.5rem', { lineHeight: '1.4', fontWeight: '700' }], // Display md | Lato 26 Bold
+        'display-sm': ['1.125rem', { lineHeight: '1.4', fontWeight: '700' }], // Display sm | Lato 12 Bold
+        'text-2xl': ['1.5rem', { lineHeight: '1.4', fontWeight: '400' }], // Text 24 | Lato 24 Regular
+        'text-xl': ['1.375rem', { lineHeight: '1.4', fontWeight: '400' }], // Text xl | Lato 22 Regular
+        'text-lg': ['1.125rem', { lineHeight: '1.5', fontWeight: '400' }], // Text lg | Lato 18 Regular
+        'text-md': ['0.875rem', { lineHeight: '1.5', fontWeight: '400' }], // Text md | Lato 14 Regular
+        'text-sm': ['0.875rem', { lineHeight: '1.5', fontWeight: '400' }], // Text sm | Lato 14 Regular
+        'text-xs': ['0.75rem', { lineHeight: '1.5', fontWeight: '400' }], // Text xs | Lato 12 Regular
       },
       spacing: {
         // Example: Add custom spacing values

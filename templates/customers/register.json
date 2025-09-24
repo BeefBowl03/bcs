@@ -11,10 +11,32 @@
   "sections": {
     "main": {
       "type": "main-register",
+      "disabled": true,
       "settings": {}
+    },
+    "175813194278aa98a9": {
+      "type": "apps",
+      "blocks": {
+        "helium_customer_fields_app_block_mCcWcy": {
+          "type": "shopify://apps/helium-customer-fields/blocks/app-block/bab58598-3e6a-4377-aaaa-97189b15f131",
+          "settings": {
+            "form_id": "DAtKMb",
+            "width": 600,
+            "vertical_spacing": 60,
+            "horizontal_spacing": 0
+          }
+        }
+      },
+      "block_order": [
+        "helium_customer_fields_app_block_mCcWcy"
+      ],
+      "settings": {
+        "full_width": false
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "175813194278aa98a9"
   ]
 }

@@ -108,13 +108,20 @@
     "@tailwindcss/forms": "^0.5.10",
     "@tailwindcss/postcss": "^4.1.12",
     "@tailwindcss/typography": "^0.5.16",
+    "@vitejs/plugin-legacy": "^7.2.1",
     "postcss": "^8.5.6",
     "prettier": "^3.6.2",
-    "tailwindcss": "^4.1.12"
+    "tailwindcss": "^4.1.12",
+    "vite": "^7.1.6"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "tailwind:dev": "npx @tailwindcss/cli -i ./src/index.css -o ./assets/bundle.css --watch"
+    "tailwind:dev": "npx @tailwindcss/cli -i src/css/index.css -o ./assets/bundle.css --watch",
+    "vite:dev": "vite build --watch --mode development",
+    "vite:build": "vite build",
+    "dev": "npm run tailwind:dev & npm run vite:dev",
+    "build": "npm run tailwind:build & npm run vite:build",
+    "tailwind:build": "npx @tailwindcss/cli -i src/css/index.css -o ./assets/bundle.css --minify"
   },
   "keywords": [],
   "author": "",

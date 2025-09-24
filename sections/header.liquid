@@ -48,40 +48,32 @@
   }
 {%- endstyle -%}
 
-<store-header class="header bg-theme-bg text-theme-text{% if section.settings.enable_sticky or search_is_minimised %} has-motion{% endif %}{% if search_is_minimised %} search-is-collapsed{% endif %}"
+<store-header class="header
+                        bg-theme-bg
+                        text-theme-text{% if section.settings.enable_sticky or search_is_minimised %} has-motion{% endif %}
+                        {% if search_is_minimised %} search-is-collapsed{% endif %}"
   {%- if section.settings.enable_sticky -%} data-is-sticky="true"{%- endif -%}
   {%- if search_is_minimised -%} data-is-search-minimised="true"{%- endif -%}
   style="--header-transition-speed: 300ms">
-  <header class="header__grid{% if section.settings.logo_center %} header__grid--centered-logo{% else %} header__grid--left-logo{% endif %} container flex flex-wrap items-center">
-    <div class="header__logo logo{% if section.settings.logo_center %} text-center{% endif %} flex js-closes-menu">
+  <header class="header__grid{% if section.settings.logo_center %} header__grid--centered-logo{% else %} header__grid--left-logo{% endif %} container flex flex-wrap items-center pb-4">
+    <div class="header__logo logo{% if section.settings.logo_center %} text-center{% endif %} flex flex-row space-between align-items items-center js-closes-menu">
       {%- if request.page_type == 'index' and section.settings.logo_h1 -%}
         <h1 class="logo__h1 m-0">
       {%- endif -%}
         <a class="logo__link inline-block" href="{{ routes.root_url }}">
-          {%- if section.settings.logo != blank -%}
-            {%- liquid
-              assign logo_width = section.settings.logo_width
-              if section.settings.logo.width < logo_width
-                assign logo_width = section.settings.logo.width
-              endif
-              assign alt_text = section.settings.logo.alt | default: shop.name
-            -%}
-            <span class="flex" style="max-width: {{ section.settings.logo_width | plus: 0 }}px;">
-              {% render 'image',
-                image: section.settings.logo,
-                src_width: logo_width,
-                srcset_2x: true,
-                lazy_load: false,
-                alt_text: alt_text
-              %}
-            </span>
-          {%- else -%}
-            <span class="logo__text h2 text-theme-text m-0">{%- if section.settings.logo_text != blank -%}{{- section.settings.logo_text -}}{%- else -%}{{ shop.name }}{%- endif -%}</span>
-          {%- endif -%}
+            <img src="{{ 'bcs-site-logo@2x.png' | asset_url }}"
+                 alt="{{ shop.name }}"
+                 class="logo-image max-w-[191px] max-h-[81px]">
         </a>
       {%- if request.page_type == 'index' and section.settings.logo_h1 -%}
         </h1>
       {%- endif -%}
+
+      {%- render 'header-branch-location-info' -%}
+
+      {%- render 'header-zip-code' -%}
+
+
     </div>
 
     {%- if section.settings.enable_search -%}
@@ -133,12 +125,12 @@
         {%- if customer -%}
           <a class="header__icon text-current" href="{{ routes.account_url }}">
             {% render 'icon-customer' %}
-            <span class="visually-hidden">{{ 'sections.header.account' | t }}</span>
+            <span class="icon-label">{{ 'sections.header.account' | t }}</span>
           </a>
         {%- else -%}
           <a class="header__icon text-current" href="{{ routes.account_login_url }}">
             {% render 'icon-customer' %}
-            <span class="visually-hidden">{{ 'sections.header.log_in' | t }}</span>
+            <span class="icon-label">{{ 'sections.header.log_in' | t }}</span>
           </a>
         {%- endif -%}
       {%- endif -%}
@@ -146,13 +138,13 @@
       <a class="header__icon{% if settings.cart_shaking and cart != empty %} header__icon--cart-shake has-motion{% endif %} relative text-current" id="cart-icon" href="{{ routes.cart_url }}"{% if settings.cart_shaking and cart != empty %} data-shake-frequency="{{ settings.cart_shaking_frequency }}"{% endif %}{% if settings.preload_links %} data-no-instant{% endif %}>
         {%- if settings.cart_icon == 'bag' -%}
           {%- render 'icon-bag' -%}
-          <span class="visually-hidden">{{ 'sections.header.bag' | t }}</span>
+          <span class="icon-label">{{ 'sections.header.bag' | t }}</span>
         {%- elsif settings.cart_icon == 'basket' -%}
           {%- render 'icon-basket' -%}
-          <span class="visually-hidden">{{ 'sections.header.basket' | t }}</span>
+          <span class="icon-label">{{ 'sections.header.basket' | t }}</span>
         {%- else -%}
           {%- render 'icon-cart' -%}
-          <span class="visually-hidden">{{ 'sections.header.cart' | t }}</span>
+          <span class="icon-label">{{ 'sections.header.cart' | t }}</span>
         {%- endif -%}
 
         <div id="cart-icon-bubble">
@@ -660,17 +652,21 @@
                     -%}
                   {% endfor %}
 
-                  {%- if section.settings.cta_show -%}
-                    {%- assign cta_bg_color_hover = section.settings.cta_bg_color | color_mix: section.settings.cta_text_color, 85 | color_lighten: 3 -%}
+
+                  {%- if settings.business_phone_number_show_in_header -%}
                     <li class="inline-flex items-center self-center">
-                      <a href="{{ section.settings.cta_link }}" class="secondary-nav__item secondary-nav__cta{% if section.settings.cta_bg_color.alpha > 0 or section.settings.cta_border_color.alpha > 0 %} secondary-nav__cta--button{% endif %} flex items-center"{% if link.current %} aria-current="page"{% endif %}
-                        style="{% if section.settings.cta_bg_color.alpha > 0 %}--cta-bg-color: {{ section.settings.cta_bg_color.rgb }};--cta-bg-hover-color: {{ cta_bg_color_hover.rgb }};{% endif %}color: {{ section.settings.cta_text_color }};{% if section.settings.cta_border_color.alpha > 0 %}border: var(--btn-border-width, 1px) solid {{ section.settings.cta_border_color }};{% endif %}">
-                        {%- if section.settings.cta_icon != "none" -%}
-                          {%- render 'icon', icon: section.settings.cta_icon, width: 17, height: 17 -%}
-                        {%- endif -%}
-                        {%- if section.settings.cta_label != blank -%}
-                          <span>{{ section.settings.cta_label }}</span>
-                        {%- endif -%}
+                      <a href="tel:{{ settings.business_phone_number }}"
+                         class="secondary-nav__item
+                                secondary-nav__cta
+                                bg-brand-yellow
+                                rounded-[50px]
+                                py-4
+                                px-8
+                                text-brand-gray-800">
+                          {%- render 'icon', icon: 'phone', width: 17, height: 17 -%}
+                          <span class="secondary-nav__text">
+                            {{- settings.business_phone_number_formatted | escape -}}
+                          </span>
                       </a>
                     </li>
                   {%- endif -%}
