@@ -48,77 +48,14 @@ export class BranchLocationStore {
   async queryBranchLocationByZipCode(zipCode) {
     return new Promise(async (resolve, reject) => {
       try {
-        // Ensure database is initialized
+        logger.log(`Searching for branch with zip code: ${zipCode}`);
         const records = await this.fetchRecords();
         const match = records.find(it => it.zip === zipCode);
-        logger.log(`Searching for branch with zip code: ${zipCode}`);
-
-        // Create transaction directly to maintain control
-        const transaction = this.db.db.transaction([this.db.storeName], 'readonly');
-        const store = transaction.objectStore(this.db.storeName);
-
-        // First check if store has any data
-        const countRequest = store.count();
-
-        countRequest.onsuccess = event => {
-          const count = event.target.result;
-          logger.log(`Branch store contains ${count} records`);
-
-          if (count === 0) {
-            logger.warn('Branch store is empty - no records to search');
-            resolve(null);
-            return;
-          }
-
-          // Now open cursor to search
-          logger.log('Opening cursor to search records...');
-          const cursorRequest = store.openCursor();
-
-          cursorRequest.onsuccess = event => {
-            logger.log('Cursor success callback fired');
-            const cursor = event.target.result;
-
-            if (cursor) {
-              const record = cursor.value;
-              logger.log('Examining record:', record);
-
-              // Check if zip matches (handle different property name cases)
-              if (record.zip === zipCode || record.Zip === zipCode || record.zipCode === zipCode) {
-                logger.log(`Found matching branch for zip code ${zipCode}:`, record);
-                const branchLocation = BranchLocation.fromJSON(record);
-
-                resolve(branchLocation);
-                return;
-              }
-
-              // Continue to next record
-              cursor.continue();
-            } else {
-              logger.log(`No branch found for zip code: ${zipCode}`);
-              resolve(null);
-            }
-          };
-
-          cursorRequest.onerror = event => {
-            logger.error('Cursor error:', event.target.error);
-            reject(event.target.error);
-          };
-        };
-
-        countRequest.onerror = event => {
-          logger.error('Count request error:', event.target.error);
-          reject(event.target.error);
-        };
-
-        transaction.onerror = event => {
-          logger.error('Transaction error:', event.target.error);
-          reject(event.target.error);
-        };
-
-        transaction.onabort = event => {
-          logger.error('Transaction aborted');
-          reject(new Error('Transaction aborted'));
-        };
+        if (!!match) {
+          resolve(match);
+        } else {
+          resolve(null);
+        }
       } catch (error) {
         logger.error('Error accessing branch store:', error);
         reject(error);
