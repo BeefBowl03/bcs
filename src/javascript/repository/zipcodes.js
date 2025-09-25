@@ -1,5 +1,4 @@
 import { ZipCode } from '@model';
-import database, { SimpleDb } from '@service/database';
 import { Events, pubsub, Storage } from '@service';
 import logger from '@service/logger';
 import { ZipCodeQueryResponse } from '@model/http';
@@ -7,12 +6,6 @@ import { ZipCodeQueryResponse } from '@model/http';
 export class ZipcodeStore {
   static endpoint =
     'https://building-controls-solutions-default-rtdb.firebaseio.com/zip-codes.json';
-
-  /**
-   *
-   * @type {SimpleDb}
-   */
-  db;
 
   /** @type {Storage} */
   session = sessionStorage;
@@ -28,20 +21,8 @@ export class ZipcodeStore {
   async init() {
     this.session = Storage.sessionForKey('locationInformation');
 
-    const topic = Events.zipcodeDatabaseReady;
-    pubsub.sub(topic, async () => {
-      this.db = database.namedStore('zipcodes');
-      const isEmpty = await this.db.isEmpty();
-
-      if (isEmpty) {
-        logger.log('Database is empty. Fetching data...');
-        await this.fetchRecords();
-      }
-    });
-
     // Receiving a ZIP code from somewhere
     pubsub.sub(Events.zipCodeCollected, async zipCode => {
-      logger.log(`Querying zipcode endpoint for: "${zipCode}"...`);
       const zipCodeData = await this.getZipCode(zipCode);
 
       // Announce that a zip code object was collected
@@ -52,7 +33,6 @@ export class ZipcodeStore {
 
       // If there is a branch zip code in this object then we need to query the branch location store for it
       if (zipCodeData.branchZipCode) {
-        logger.log(`Branch zip code found: ${zipCodeData.branchZipCode}`);
         pubsub.pub(Events.branchZipCodeCollected, zipCodeData.branchZipCode);
       }
     });
@@ -81,7 +61,6 @@ export class ZipcodeStore {
   async getZipCode(zipCode) {
     return new Promise((resolve, reject) => {
       const url = this.buildFirebaseQuery(zipCode);
-      logger.log(`Fetching zipcode data for ${zipCode}...`);
 
       fetch(url)
         .then(response => {
@@ -108,33 +87,6 @@ export class ZipcodeStore {
           return zipCodeResponse;
         });
     });
-  }
-
-  async processResponse(json) {
-    logger.log('Processing zip code response data...');
-    logger.dir(json);
-
-    if (Array.isArray(json)) {
-      const records = json;
-      logger.log(`Processing ${records.length} zipcode records...`);
-
-      try {
-        // Process records one by one to avoid transaction issues
-        for (let i = 0; i < records.length; i++) {
-          const record = records[i];
-          const object = ZipCode.fromJSON(record);
-
-          logger.log(`Saving zipcode record ${i + 1}/${records.length}:`, object.zip);
-          await this.db.put(object);
-        }
-
-        logger.log('✅ All zipcode records saved successfully!');
-      } catch (error) {
-        logger.error('❌ Error saving zipcode records:', error);
-      }
-    } else {
-      logger.warn('Expected array of records, got:', typeof json);
-    }
   }
 }
 

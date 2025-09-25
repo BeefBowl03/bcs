@@ -2,13 +2,14 @@ import { Storage } from '@service/storage';
 import { Events, pubsub } from '@service/pubsub';
 import { BranchLocation } from '@model/branch-location';
 import logger from '@service/logger';
+import initializer from '@service/initializer';
 
 // ZIP Code Header Management
-export class HeaderZipCodeManager {
+export class HeaderZipCodeSelector extends HTMLElement {
   storage = Storage.sessionForKey('locationInformation');
 
   /**
-   * @type {HTMLElement|null}
+   * @type {HTMLElement}
    */
   zipDisplay;
 
@@ -16,37 +17,24 @@ export class HeaderZipCodeManager {
   hasLocationInformation = false;
 
   /**
-   * @type {HTMLElement|null}
+   * @type {HTMLElement}
    */
   zipCollector;
 
-  /**
-   * @type {HTMLElement|null}
-   */
-  swivel;
-
-  constructor() {
-    this.swivel = document.querySelector('.zip-code-swivel');
-    if (!!this.swivel) {
-      this.zipDisplay = this.swivel.querySelector('.zip-code-display');
-      this.zipCollector = this.swivel.querySelector('.zip-code-collector');
-      this.init();
-    }
-  }
-
-  init() {
-    if (!this.swivel) {
-      logger.error('There is no working area to add/update a ZIP code');
-      return;
-    }
+  async init() {
+    // Listen for events that say a ZIP code was collected.
+    // Our component will need to update itself when a new value appears.
+    pubsub.sub(Events.zipCodeResolved, zipCodeData => {
+      sessionStorage.setItem('customerZipCode', zipCodeData.zip);
+      this.updateZipCodeDisplay(zipCodeData);
+    });
 
     // Handle trigger click (show modal)
-    this.zipCollector &&
-      this.zipCollector.addEventListener('click', e => {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        pubsub.publish(Events.raiseZipCodeModal);
-      });
+    this.zipCollector.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      pubsub.publish(Events.raiseZipCodeModal);
+    });
 
     // Handle display click (allow changing zip code)
     if (this.zipDisplay) {
@@ -69,11 +57,18 @@ export class HeaderZipCodeManager {
     } else {
       this.updateZipCodeDisplay(null);
     }
+  }
 
-    pubsub.sub(Events.zipCodeResolved, zipCodeData => {
-      sessionStorage.setItem('customerZipCode', zipCodeData.zip);
-      this.updateZipCodeDisplay(zipCodeData);
-    });
+  constructor() {
+    super();
+    this.zipDisplay = this.querySelector('.zip-code-display');
+    this.zipCollector = this.querySelector('.zip-code-collector');
+    if (!this.zipDisplay || !this.zipCollector) {
+      console.error('Cannot resolve necessary child components. Where are you calling this from?');
+      return;
+    }
+
+    this.init().then(() => {});
   }
 
   /**
@@ -82,27 +77,18 @@ export class HeaderZipCodeManager {
    */
   updateZipCodeDisplay(zipCodeData) {
     if (!zipCodeData) {
-      let thing = null;
-      thing = this.zipDisplay;
-      thing && thing.classList.add('hidden');
-
-      thing = this.zipCollector;
-      thing && thing.classList.remove('hidden');
-
-      setTimeout(() => {
-        pubsub.publish(Events.raiseZipCodeModal);
-      }, 2000);
-
+      this.zipDisplay.classList.add('hidden');
+      this.zipCollector.classList.remove('hidden');
       return;
     }
+
     if (5 === zipCodeData?.zip?.length) {
       // Show the zip code display, hide the trigger
-      let thing = this.zipCollector;
-      thing && thing.classList.add('hidden');
+      this.zipCollector.classList.add('hidden');
 
       // show
-      thing && (thing.innerHTML = zipCodeData.zip);
-      thing && thing.classList.remove('hidden');
+      this.zipDisplay.innerHTML = zipCodeData.zip;
+      this.zipDisplay.classList.remove('hidden');
     }
   }
 
@@ -115,13 +101,19 @@ export class HeaderZipCodeManager {
   isValidZipCode(zipCode) {
     return zipCode && /^\d{5}$/.test(zipCode);
   }
+
+  static register() {
+    if (!customElements.get('header-zip-code-selector')) {
+      customElements.define('header-zip-code-selector', HeaderZipCodeSelector);
+    }
+  }
 }
 
+HeaderZipCodeSelector.register();
+
 // Initialize when DOM is ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => {
-    new HeaderZipCodeManager();
-  });
+if ('loading' === document.readyState) {
+  document.addEventListener('DOMContentLoaded', () => new HeaderZipCodeSelector());
 } else {
-  new HeaderZipCodeManager();
+  new HeaderZipCodeSelector();
 }

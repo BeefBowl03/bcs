@@ -4,9 +4,51 @@ class Logger {
    */
   enabled;
 
+  // Properties whose names match this regex will be filtered out when using dir/table
+  static ignore = /^(aria)/i;
+
   constructor() {
     this.enabled = true;
   }
+
+  /**
+   * Shallowly filter out properties from objects/arrays whose keys match Logger.ignore.
+   * For non-objects, the value is returned unchanged.
+   * @param {*} value
+   * @returns {*}
+   */
+  static filter(value) {
+    try {
+      if (Array.isArray(value)) {
+        return value.map(item => (item && typeof item === 'object' ? Logger.filter(item) : item));
+      }
+      if (value && typeof value === 'object') {
+        const output = {};
+        for (const key of Object.keys(value)) {
+          if (!Logger.ignore.test(key)) {
+            const v = value[key];
+            output[key] = v && (Array.isArray(v) || typeof v === 'object') ? Logger.filter(v) : v;
+          }
+        }
+        return output;
+      }
+      return value;
+    } catch {
+      return value;
+    }
+  }
+
+  /**
+   * Remove properties from an object that have null values.
+   * @param {*} object
+   * @returns {*} the stripped object
+   */
+  static stripNull = object => {
+    const properties = Object.keys(object);
+    const keysToRemove = properties.map(it => null === object[it]);
+    keysToRemove.forEach(it => delete object[it]);
+    return object;
+  };
 
   /**
    * Log a message to the console.
@@ -57,8 +99,15 @@ class Logger {
    * @param {*} message - Data to display in table format
    * @returns {Logger}
    */
-  table(message) {
-    this.enabled && console.table(message);
+  table(message, filterProperties = true, stripNullProperties = true) {
+    if (!this.enabled) return this;
+    if (filterProperties) {
+      message = Logger.filter(message);
+    }
+    if (stripNullProperties) {
+      message = Logger.stripNull(message);
+    }
+    console.table(message);
   }
 
   /**
@@ -66,8 +115,15 @@ class Logger {
    * @param {*} message - Object to inspect
    * @returns {Logger}
    */
-  dir(message) {
-    this.enabled && console.dir(message);
+  dir(message, filterProperties = true, stripNullProperties = true) {
+    if (!this.enabled) return this;
+    if (filterProperties) {
+      message = Logger.filter(message);
+    }
+    if (stripNullProperties) {
+      message = Logger.stripNull(message);
+    }
+    console.dir(message);
     return this;
   }
 

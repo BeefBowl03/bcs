@@ -1,3 +1,13 @@
+export class BranchLocationOperatingHours {
+  /** @type {Date} */
+  open = new Date(0);
+  /** @type {Date} */
+  close = new Date(0);
+
+  /** @type {string} */
+  timeZone;
+}
+
 export class BranchLocation {
   /**
    * @type {string}
@@ -34,6 +44,19 @@ export class BranchLocation {
    * @type {string}
    */
   zip;
+
+  /** @type {BranchLocationOperatingHours} */
+  operatingHours = new BranchLocationOperatingHours();
+
+  /**
+   *
+   * @param {BranchLocationOperatingHours} operatingHours
+   * @returns {BranchLocation}
+   */
+  updateOperatingHours(operatingHours) {
+    this.operatingHours = operatingHours;
+    return this;
+  }
 
   toString() {
     return JSON.stringify(this);

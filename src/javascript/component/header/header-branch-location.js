@@ -1,6 +1,7 @@
 import { Events, pubsub } from '@service';
 import logger from '@service/logger';
 import { BranchLocation, ZipCode } from '@model';
+import timeZoneService from '@service/timezone';
 
 export class HeaderBranchLocation extends HTMLElement {
   /** @type {BranchLocation} */
@@ -35,22 +36,33 @@ export class HeaderBranchLocation extends HTMLElement {
     this.city.textContent = branchLocation.city;
     this.state.textContent = branchLocation.state;
 
-    const now = new Date();
-    const hours = now.getHours();
-    const isNormalBusinessHours = hours >= 10 && hours <= 18;
+    if (!!branchLocation.operatingHours && !!branchLocation.operatingHours.timeZone) {
+      const timeZone = branchLocation.operatingHours.timeZone;
 
-    if (isNormalBusinessHours) {
-      this.isOpen.classList.remove('hidden');
-      this.isClosed.classList.add('hidden');
-    } else {
-      this.isOpen.classList.add('hidden');
-      this.isClosed.classList.remove('hidden');
+      // Create a variable representing opening and closing hours in the branch's time zone
+      const [openingHour, closingHour] = timeZoneService.getOperatingHoursForTimeZone(timeZone);
+
+      // Current time in the branch's time zone as a Date instance
+      const nowInZone = new Date(new Date().toLocaleString('en-US', { timeZone }));
+
+      const isNormalBusinessHours = nowInZone >= openingHour && nowInZone < closingHour;
+
+      if (isNormalBusinessHours) {
+        this.isOpen.classList.remove('hidden');
+        this.isClosed.classList.add('hidden');
+      } else {
+        this.isOpen.classList.add('hidden');
+        this.isClosed.classList.remove('hidden');
+      }
     }
+
     this.el.classList.remove('hidden');
   }
 
   async init() {
     pubsub.subscribe(Events.branchLocationResolved, branchLocation => {
+      // Update the branchLocation object to have some time information
+
       sessionStorage.setItem('branchLocationInformation', JSON.stringify(branchLocation));
       this.update(branchLocation);
     });
