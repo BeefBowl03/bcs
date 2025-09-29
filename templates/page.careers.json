@@ -80,9 +80,9 @@
       "name": "Image banner",
       "settings": {
         "url": "",
-        "height_mode": "auto",
-        "fixed_height_desktop": 600,
-        "fixed_height_mobile": 350,
+        "height_mode": "fixed",
+        "fixed_height_desktop": 400,
+        "fixed_height_mobile": 250,
         "overlay_position": "justify-center items-center",
         "overlay_text_align": "text-center",
         "mob_center_text": false,

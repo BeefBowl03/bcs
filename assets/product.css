@@ -455,6 +455,7 @@ product-card .product-vendor {
 
 product-card .price--top {
   font-size: 1.5em;
+  color: #000;
 }
 
 product-card .price--top .line-through {
