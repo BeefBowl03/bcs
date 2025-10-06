@@ -23,13 +23,16 @@
           "type": "heading",
           "settings": {
             "heading": "Careers",
-            "heading_size": "h3",
+            "heading_size": "h4",
             "heading_h1": true
           }
         }
       },
       "block_order": [
         "heading_RQGXRq"
+      ],
+      "custom_css": [
+        "h1 {font-weight: 700;}"
       ],
       "name": "Rich text",
       "settings": {
@@ -44,39 +47,6 @@
     },
     "image_banner_CHUqUL": {
       "type": "image-banner",
-      "blocks": {
-        "heading_7w9DmH": {
-          "type": "heading",
-          "settings": {
-            "heading": "Image banner",
-            "heading_size": "h1",
-            "heading_h1": false
-          }
-        },
-        "text_XkVW3m": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>",
-            "enlarge_text": true
-          }
-        },
-        "button_enLreP": {
-          "type": "button",
-          "settings": {
-            "button_1_label": "Optional button",
-            "button_1_link": "",
-            "button_1_style": "btn btn--primary",
-            "button_2_label": "Optional button",
-            "button_2_link": "",
-            "button_2_style": "btn btn--primary"
-          }
-        }
-      },
-      "block_order": [
-        "heading_7w9DmH",
-        "text_XkVW3m",
-        "button_enLreP"
-      ],
       "name": "Image banner",
       "settings": {
         "url": "",
@@ -196,7 +166,7 @@
       ],
       "name": "Multi-column",
       "settings": {
-        "title": "Jobs Near You",
+        "title": "Search Jobs Near You",
         "heading_align": "text-start",
         "button_label": "",
         "button_link": "",
@@ -216,7 +186,7 @@
           "type": "heading",
           "settings": {
             "heading": "Stay Connected",
-            "heading_size": "h4"
+            "heading_size": "h3"
           }
         },
         "text_E886ML": {

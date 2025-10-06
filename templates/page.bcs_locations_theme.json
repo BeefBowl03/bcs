@@ -144,64 +144,11 @@
         "prevent_animation": false
       }
     },
-    "rich_text_iWtwnh": {
-      "type": "rich-text",
-      "blocks": {
-        "subheading_6Pyhyd": {
-          "type": "subheading",
-          "settings": {
-            "text": "Subheading"
-          }
-        },
-        "heading_6Fjt3h": {
-          "type": "heading",
-          "settings": {
-            "heading": "Rich text headline",
-            "heading_size": "h2",
-            "heading_h1": false
-          }
-        },
-        "text_b3FVRK": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Share information about your store with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
-            "enlarge_text": true
-          }
-        },
-        "button_TXbiMP": {
-          "type": "button",
-          "settings": {
-            "button_1_label": "Optional button",
-            "button_1_link": "",
-            "button_1_style": "btn--primary",
-            "button_2_label": "Optional button",
-            "button_2_link": "",
-            "button_2_style": "btn btn--primary"
-          }
-        }
-      },
-      "block_order": [
-        "subheading_6Pyhyd",
-        "heading_6Fjt3h",
-        "text_b3FVRK",
-        "button_TXbiMP"
-      ],
-      "name": "Rich text",
-      "settings": {
-        "text_position": "justify-center",
-        "text_align": "text-center",
-        "mob_center_text": true,
-        "wide": false,
-        "color_scheme": "1",
-        "full_width": true,
-        "prevent_animation": false
-      }
-    },
     "custom_liquid_jY9La6": {
       "type": "custom-liquid",
       "name": "Custom HTML/Liquid",
       "settings": {
-        "custom_liquid": "Add HTML or Liquid code to create advanced customizations.",
+        "custom_liquid": "<div class=\"gallery grid sm:grid-cols-1 lg:grid-cols-3 no-gap\"><div class=\"hover-slide-block\"><a href=\"#\" class=\"\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero1.png\"><span><strong>Local Expertise <small>▼</small></strong><ul><li>Inventory</li><li>Technical Support</li><li>Technical Solutions</li><li>Training &amp; Events</li><li>Returns</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero2.png\"><span><strong>Showroom & Warehouse <small>▼</small></strong><ul><li>15 US Locations</li><li>Inventory In Stock</li><li>Large Distribution Network</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero3.png\"><span><strong>Onsite Training <small>▼</small></strong><ul><li>Job Walks</li><li>Take Offs</li><li>Estimating</li><li>Programming</li><li>Panel Fabrication</li></ul></span></a></div></div>",
         "section_height": "default",
         "full_width": false,
         "dividers": "none",
@@ -333,7 +280,6 @@
     "main",
     "media_with_text_8aix4j",
     "icons_with_text_mLxNez",
-    "rich_text_iWtwnh",
     "custom_liquid_jY9La6",
     "featured_collection_btRDcj",
     "rich_text_RqMRG3",

@@ -11,7 +11,6 @@
   "sections": {
     "main": {
       "type": "main-register",
-      "disabled": true,
       "settings": {}
     },
     "175813194278aa98a9": {
@@ -30,6 +29,7 @@
       "block_order": [
         "helium_customer_fields_app_block_mCcWcy"
       ],
+      "disabled": true,
       "settings": {
         "full_width": false
       }

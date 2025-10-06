@@ -17,7 +17,7 @@
     "button_text_color": "#ffffff",
     "button_alt_bg_color": "#ffffff",
     "button_alt_text_color": "#2a2b2a",
-    "color_scheme_1_bg": "#f4f4f4",
+    "color_scheme_1_bg": "#ffffff",
     "color_scheme_1_bg_grad": "linear-gradient(180deg, rgba(244, 244, 244, 1), rgba(244, 244, 244, 1) 100%)",
     "color_scheme_1_heading": "#2a2b2a",
     "color_scheme_1_text": "#2a2b2a",
