@@ -1,3 +1,13 @@
+import { pubsub } from '@/javascript/service/pubsub';
+
+class LogLevel {
+  static ERROR = 'error';
+  static WARN = 'warn';
+  static INFO = 'info';
+  static DEBUG = 'debug';
+  static TRACE = 'trace';
+  static LOG = 'log';
+}
 class Logger {
   /**
    * @type {boolean}
@@ -49,6 +59,16 @@ class Logger {
     keysToRemove.forEach(it => delete object[it]);
     return object;
   };
+
+  message(logLevel, message, ...anything) {
+    if (this.enabled) {
+      const func = console[logLevel];
+      if ('function' === typeof func) {
+        func(message, ...anything);
+        pubsub.pub(Events.message, message);
+      }
+    }
+  }
 
   /**
    * Log a message to the console.

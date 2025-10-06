@@ -135,7 +135,6 @@ export class ShopifyService {
     });
 
     pubsub.sub(Events.zipCodeCollected, async zipCode => {
-      debugger;
       await this.applyZipCode(zipCode);
     });
 
@@ -161,7 +160,6 @@ export class ShopifyService {
    * @returns {Promise<boolean>} - A promise that resolves to true if the zip code was applied successfully, or false otherwise.
    */
   async applyZipCode(zipCode) {
-    debugger;
     const query = gql`
       mutation cartBuyerIdentityUpdate($cartId: ID!, $buyerIdentity: CartBuyerIdentityInput!) {
         cartBuyerIdentityUpdate(cartId: $cartId, buyerIdentity: $buyerIdentity) {
