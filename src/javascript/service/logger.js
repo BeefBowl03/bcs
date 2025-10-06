@@ -56,8 +56,8 @@ class Logger {
    * @param {*} [anything] - Optional parameter of any type
    * @returns {Logger}
    */
-  log(message, anything) {
-    this.enabled && console.log(message, anything);
+  log(message, ...anything) {
+    this.enabled && console.log(message, ...anything);
     return this;
   }
 
@@ -67,8 +67,8 @@ class Logger {
    * @param {*} [anything] - Optional parameter of any type
    * @returns {Logger}
    */
-  warn(message, anything) {
-    this.enabled && console.warn(message, anything);
+  warn(message, ...anything) {
+    this.enabled && console.warn(message, ...anything);
     return this;
   }
 
@@ -78,8 +78,8 @@ class Logger {
    * @param {*} [anything] - Optional parameter of any type
    * @returns {Logger}
    */
-  error(message, anything) {
-    this.enabled && console.error(message, anything);
+  error(message, ...anything) {
+    this.enabled && console.error(message, ...anything);
     return this;
   }
 
@@ -89,14 +89,16 @@ class Logger {
    * @param {*} [anything] - Optional parameter of any type
    * @returns {Logger}
    */
-  debug(message, anything) {
-    this.enabled && console.debug(message, anything);
+  debug(message, ...anything) {
+    this.enabled && console.debug(message, ...anything);
     return this;
   }
 
   /**
    * Log a table to the console.
    * @param {*} message - Data to display in table format
+   * @param {boolean} filterProperties
+   * @param {boolean} stripNullProperties
    * @returns {Logger}
    */
   table(message, filterProperties = true, stripNullProperties = true) {
@@ -113,6 +115,8 @@ class Logger {
   /**
    * Dissect an object in the console.
    * @param {*} message - Object to inspect
+   * @param {boolean} filterProperties
+   * @param {boolean} stripNullProperties
    * @returns {Logger}
    */
   dir(message, filterProperties = true, stripNullProperties = true) {
@@ -151,8 +155,8 @@ class Logger {
    * @param {string} message
    * @param {*} [anything] - Optional parameter of any type
    */
-  trace(message, anything) {
-    this.enabled && console.trace(message, anything);
+  trace(message, ...anything) {
+    this.enabled && console.trace(message, ...anything);
   }
 
   /**
@@ -160,8 +164,8 @@ class Logger {
    * @param {string} message
    * @param {*} [anything] - Optional parameter of any type
    */
-  info(message, anything) {
-    this.enabled && console.info(message, anything);
+  info(message, ...anything) {
+    this.enabled && console.info(message, ...anything);
   }
 }
 

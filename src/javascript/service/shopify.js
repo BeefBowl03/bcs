@@ -1,6 +1,7 @@
 import { gql, GraphQLClient } from 'graphql-request';
 import { Events, pubsub } from '@/javascript/service/pubsub';
 import { Storage } from '@/javascript/service/storage';
+import logger from '@service/logger';
 
 class ShopifyServiceConfiguration {
   accessToken = '9749ee2a87028098fc8c6a0b3ae94326';
@@ -33,8 +34,99 @@ export class ShopifyService {
     );
   }
 
+  /**
+   * @param {string} cartId - The ID of the cart to get.
+   * @param {boolean} useExisting - Whether to use the existing cart ID if available.
+   * @returns {Promise<import('@/javascript/model/cart').Cart>}
+   * */
+  async getCart(cartId, useExisting = true) {
+    if (!cartId) {
+      if (useExisting) {
+        // Try to get the cart id from myself
+        cartId = this.cartId;
+      }
+    }
+
+    const query = gql`
+      query cart($cartId: ID!) {
+        cart(id: $cartId) {
+          id
+          cost {
+            totalAmount {
+              amount
+              currencyCode
+            }
+          }
+        }
+      }
+    `;
+    const variables = {
+      cartId: cartId,
+    };
+    try {
+      const response = await this.client.request(query, variables);
+      return response.cart;
+    } catch (e) {
+      console.error('Failed to get cart:', e);
+      return null;
+    }
+  }
+
+  _notifyCartId(cartId) {
+    pubsub.pub(Events.cartIdResolved, cartId);
+  }
+
+  /** @returns {Promise<string>} */
+  async ensureCart() {
+    // Is there any cart information?
+    const key = 'cartId';
+    const cartObject = this.storage.object;
+    const existingCartId = cartObject[key];
+    let shouldCreateCart = false;
+    if (!!existingCartId?.trim().length) {
+      // Make sure the cart exists and is still valid
+      const existingCart = await this.getCart(existingCartId);
+      if (existingCart?.id) {
+        this.cartId = existingCart.id;
+        this._notifyCartId(this.cartId);
+        return this.cartId;
+      }
+
+      shouldCreateCart = true;
+    }
+
+    if (shouldCreateCart) {
+      const freshCartId = await this.createCart();
+      cartObject[key] = freshCartId;
+      this.storage.write(cartObject);
+      // Tell the world that we have a cart id
+      this.cartId = freshCartId;
+      this._notifyCartId(this.cartId);
+      return freshCartId;
+    }
+
+    return null;
+  }
+
+  /** @returns {Promise<boolean>} */
+  async _observeLocation() {
+    const storedZipCode = sessionStorage.getItem('customerZipCode');
+    if (!!storedZipCode?.trim().length) {
+      const zipCode = storedZipCode;
+      const didApplyZipCode = await this.applyZipCode(zipCode);
+      if (didApplyZipCode) {
+        logger.debug(`ZIP Code [${zipCode}] has been applied to cart [${this.cartId}].`);
+      } else {
+        logger.warn(`Failed to apply ZIP Code [${zipCode}] to cart [${this.cartId}].`);
+      }
+      return didApplyZipCode;
+    }
+    logger.debug(`There is no zip code to apply. The cart will not be modified.`);
+    return false;
+  }
+
   /** @returns {boolean} */
-  async listen() {
+  async _listen() {
     pubsub.sub(Events.zipCodeResolved, async zipCodeData => {
       if (!!zipCodeData.hasOwnProperty('zip')) {
         const zipCode = zipCodeData.zip;
@@ -42,34 +134,34 @@ export class ShopifyService {
       }
     });
 
-    // Is there any cart information?
-    const key = 'cartId';
-    const cartObject = this.storage.object;
-    const cartId = cartObject[key];
-    if (!!cartId?.trim().length) {
-      // Tell the world that we have a cart id
-      this.cartId = cartId;
-      pubsub.pub(Events.cartIdResolved, cartId);
-    } else {
-      const cartId = await this.createCart();
-      cartObject[key] = cartId;
-      this.storage.write(cartObject);
-      // Tell the world that we have a cart id
-      this.cartId = cartId;
-      pubsub.pub(Events.cartIdResolved, cartId);
-    }
+    pubsub.sub(Events.zipCodeCollected, async zipCode => {
+      debugger;
+      await this.applyZipCode(zipCode);
+    });
 
-    return true;
+    const cartId = await this.ensureCart();
+    const location = await this._observeLocation();
+
+    let maybe = false;
+    maybe = maybe || !!cartId?.trim().length;
+
+    return maybe;
   }
 
   constructor() {
     this.storage = Storage.sessionForKey('shopify');
     this._createClient();
 
-    this.listen();
+    this._listen();
   }
 
+  /**
+   * Applies a zip code to the cart.
+   * @param {string} zipCode - The zip code to apply.
+   * @returns {Promise<boolean>} - A promise that resolves to true if the zip code was applied successfully, or false otherwise.
+   */
   async applyZipCode(zipCode) {
+    debugger;
     const query = gql`
       mutation cartBuyerIdentityUpdate($cartId: ID!, $buyerIdentity: CartBuyerIdentityInput!) {
         cartBuyerIdentityUpdate(cartId: $cartId, buyerIdentity: $buyerIdentity) {
@@ -114,7 +206,6 @@ export class ShopifyService {
 
     try {
       const response = await this.client.request(query, variables);
-      console.dir(response);
       return true;
     } catch (e) {
       console.error('Failed to apply zip code:', e);

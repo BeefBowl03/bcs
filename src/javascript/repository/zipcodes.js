@@ -26,16 +26,6 @@ export class ZipcodeStore {
         pubsub.pub(Events.branchZipCodeCollected, zipCodeData.branchZipCode);
       }
     });
-
-    pubsub.sub(Events.cartIdResolved, async cartId => {
-      // See if we have a zip code here. If we do then we can associate this zip code with
-      // our current cartId.
-      const zipCodeData = await this.getZipCode(this.session.getItem('customerZipCode'));
-      debugger;
-      if (!!zipCodeData) {
-        debugger;
-      }
-    });
   }
 
   constructor() {
