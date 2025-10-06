@@ -1,0 +1,10 @@
+schema:
+  - https://shopify.dev/storefront-graphql-direct-proxy/2024-10
+documents: 
+  - "**/*.{graphql,js,ts,jsx,tsx}"
+extensions:
+  endpoints:
+    default:
+      url: https://7rn2gx-vx.myshopify.com/api/2024-10/graphql.json
+      headers:
+        X-Shopify-Storefront-Access-Token: d63955dd6026adcb0160d62b9a5722b4

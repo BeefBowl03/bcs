@@ -1,6 +1,4 @@
-import { ZipCode } from '@model';
 import { Events, pubsub, Storage } from '@service';
-import logger from '@service/logger';
 import { ZipCodeQueryResponse } from '@model/http';
 
 export class ZipcodeStore {
@@ -9,14 +7,6 @@ export class ZipcodeStore {
 
   /** @type {Storage} */
   session = sessionStorage;
-
-  async fetchRecords() {
-    fetch(ZipcodeStore.endpoint)
-      .then(response => response.json())
-      .then(async data => {
-        await this.processResponse(data);
-      });
-  }
 
   async init() {
     this.session = Storage.sessionForKey('locationInformation');
@@ -34,6 +24,16 @@ export class ZipcodeStore {
       // If there is a branch zip code in this object then we need to query the branch location store for it
       if (zipCodeData.branchZipCode) {
         pubsub.pub(Events.branchZipCodeCollected, zipCodeData.branchZipCode);
+      }
+    });
+
+    pubsub.sub(Events.cartIdResolved, async cartId => {
+      // See if we have a zip code here. If we do then we can associate this zip code with
+      // our current cartId.
+      const zipCodeData = await this.getZipCode(this.session.getItem('customerZipCode'));
+      debugger;
+      if (!!zipCodeData) {
+        debugger;
       }
     });
   }

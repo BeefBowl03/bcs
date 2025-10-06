@@ -40,6 +40,8 @@
     "global-prefix": "^3.0.0",
     "globby": "^11.1.0",
     "globjoin": "^0.1.4",
+    "graphql": "^16.11.0",
+    "graphql-request": "^7.2.0",
     "has-flag": "^4.0.0",
     "hookified": "^1.11.0",
     "html-tags": "^3.3.1",

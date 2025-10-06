@@ -9,6 +9,7 @@ export class Events {
   static branchZipCodeCollected = 'branch.zipcode.collected';
   static zipcodeDatabaseReady = 'database.zipcode.ready';
   static branchLocationResolved = 'branch.location.resolved';
+  static cartIdResolved = 'cart.id.resolved';
 }
 
 /**
