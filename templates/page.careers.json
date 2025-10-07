@@ -1,0 +1,229 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "Bss-QO-default-061",
+      "settings": {
+        "banner_width": 1920,
+        "container_width": 1200
+      }
+    },
+    "rich_text_bF7jYD": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_RQGXRq": {
+          "type": "heading",
+          "settings": {
+            "heading": "Careers",
+            "heading_size": "h4",
+            "heading_h1": true
+          }
+        }
+      },
+      "block_order": [
+        "heading_RQGXRq"
+      ],
+      "custom_css": [
+        "h1 {font-weight: 700;}"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "image_banner_CHUqUL": {
+      "type": "image-banner",
+      "name": "Image banner",
+      "settings": {
+        "url": "",
+        "height_mode": "fixed",
+        "fixed_height_desktop": 400,
+        "fixed_height_mobile": 250,
+        "overlay_position": "justify-center items-center",
+        "overlay_text_align": "text-center",
+        "mob_center_text": false,
+        "mobile_stacked": false,
+        "color_scheme": "white",
+        "full_width": true,
+        "transparent_content_color": "#ffffff",
+        "tint_color": "#000000",
+        "tint_opacity": 40,
+        "prevent_animation": false
+      }
+    },
+    "multi_column_3ehrGf": {
+      "type": "multi-column",
+      "blocks": {
+        "column_qETJ8Q": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "media_scale": 100,
+            "heading": "Column",
+            "text": "<p>Pair text with an image to focus on a product, collection or blog post. Add details on availability, style, or even provide a review.</p>",
+            "button_label": "Read More",
+            "button_link": "shopify://blogs/news"
+          }
+        },
+        "column_QJjbYd": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "media_scale": 100,
+            "heading": "Column",
+            "text": "<p>Pair text with an image to focus on a product, collection or blog post. Add details on availability, style, or even provide a review.</p>",
+            "button_label": "Read More",
+            "button_link": "shopify://blogs/news"
+          }
+        },
+        "column_XAp3Dx": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "media_scale": 100,
+            "heading": "Column",
+            "text": "<p>Pair text with an image to focus on a product, collection or blog post. Add details on availability, style, or even provide a review.</p>",
+            "button_label": "Read More",
+            "button_link": "shopify://blogs/news"
+          }
+        }
+      },
+      "block_order": [
+        "column_qETJ8Q",
+        "column_QJjbYd",
+        "column_XAp3Dx"
+      ],
+      "name": "Multi-column",
+      "settings": {
+        "title": "Featured Jobs",
+        "heading_align": "text-start",
+        "button_label": "",
+        "button_link": "",
+        "layout": "grid",
+        "column_size": "small",
+        "column_align": "center",
+        "media_align": "text-center",
+        "image_ratio": "1",
+        "color_scheme": "1",
+        "button_style": "btn btn--secondary"
+      }
+    },
+    "multi_column_yVQKRr": {
+      "type": "multi-column",
+      "blocks": {
+        "column_KQBgNV": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "media_scale": 100,
+            "heading": "Column",
+            "text": "<p>Pair text with an image to focus on a product, collection or blog post. Add details on availability, style, or even provide a review.</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "column_whpKMp": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "media_scale": 100,
+            "heading": "Column",
+            "text": "<p>Pair text with an image to focus on a product, collection or blog post. Add details on availability, style, or even provide a review.</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "column_97qMTp": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "media_scale": 100,
+            "heading": "Column",
+            "text": "<p>Pair text with an image to focus on a product, collection or blog post. Add details on availability, style, or even provide a review.</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_KQBgNV",
+        "column_whpKMp",
+        "column_97qMTp"
+      ],
+      "name": "Multi-column",
+      "settings": {
+        "title": "Search Jobs Near You",
+        "heading_align": "text-start",
+        "button_label": "",
+        "button_link": "",
+        "layout": "grid",
+        "column_size": "medium",
+        "column_align": "left",
+        "media_align": "text-center",
+        "image_ratio": "1",
+        "color_scheme": "1",
+        "button_style": "btn btn--secondary"
+      }
+    },
+    "newsletter_QRMw6L": {
+      "type": "newsletter",
+      "blocks": {
+        "heading_4M64QR": {
+          "type": "heading",
+          "settings": {
+            "heading": "Stay Connected",
+            "heading_size": "h3"
+          }
+        },
+        "text_E886ML": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Sign up for job alerts from Building Controls & Solutions</p>",
+            "enlarge_text": false
+          }
+        },
+        "form_fKiJHb": {
+          "type": "form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading_4M64QR",
+        "text_E886ML",
+        "form_fKiJHb"
+      ],
+      "name": "Email signup",
+      "settings": {
+        "overlay_position": "justify-center",
+        "text_align": "text-center",
+        "color_scheme": "default",
+        "full_width": true,
+        "transparent_content_color": "#ffffff",
+        "tint_color": "#000000",
+        "tint_opacity": 20
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_bF7jYD",
+    "image_banner_CHUqUL",
+    "multi_column_3ehrGf",
+    "multi_column_yVQKRr",
+    "newsletter_QRMw6L"
+  ]
+}

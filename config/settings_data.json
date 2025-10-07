@@ -17,7 +17,7 @@
     "button_text_color": "#ffffff",
     "button_alt_bg_color": "#ffffff",
     "button_alt_text_color": "#2a2b2a",
-    "color_scheme_1_bg": "#f4f4f4",
+    "color_scheme_1_bg": "#ffffff",
     "color_scheme_1_bg_grad": "linear-gradient(180deg, rgba(244, 244, 244, 1), rgba(244, 244, 244, 1) 100%)",
     "color_scheme_1_heading": "#2a2b2a",
     "color_scheme_1_text": "#2a2b2a",
@@ -123,9 +123,9 @@
     "image_quality": "1.25",
     "blur_message_delay": 4,
     "vibrate_on_atc": false,
-    "heading_type_scale": "1.3",
     "business_phone_number": "2143902201",
     "business_phone_number_formatted": "(214) 390-2201",
+    "heading_type_scale": "1.3",
     "business_phone_number_show_in_header": true,
     "content_for_index": [],
     "blocks": {
@@ -167,20 +167,6 @@
         "type": "shopify://apps/easy-reorder/blocks/easy-reorder-page/095cb4c2-cd42-4f2d-88e5-e4da0db8035b",
         "disabled": false,
         "settings": {}
-      },
-      "15683396631634586217": {
-        "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
-        "disabled": false,
-        "settings": {
-          "button_color": "#168935",
-          "secondary_color": "#ffffff",
-          "ternary_color": "#6a6a6a",
-          "button_icon": "chat_bubble",
-          "button_text": "no_text",
-          "button_horizontal_position": "bottom_right",
-          "button_vertical_position": "lowest",
-          "greeting_message": "Hello - we're happy you're here! How can we help you find what you're looking for today?"
-        }
       },
       "406024653658000078": {
         "type": "shopify://apps/pluralcart/blocks/add-product-embed/6d5574dc-9fb8-484c-96e4-d6123e2934d8",
@@ -262,6 +248,20 @@
           "error_text": "An error occurred",
           "login_text": "Log in to save",
           "login_create_text": "Log in to create a new saved cart"
+        }
+      },
+      "15683396631634586217": {
+        "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
+        "disabled": true,
+        "settings": {
+          "button_color": "#168935",
+          "secondary_color": "#ffffff",
+          "ternary_color": "#6a6a6a",
+          "button_icon": "chat_bubble",
+          "button_text": "no_text",
+          "button_horizontal_position": "bottom_right",
+          "button_vertical_position": "lowest",
+          "greeting_message": "Hello - we're happy you're here! How can we help you find what you're looking for today?"
         }
       }
     }

@@ -77,7 +77,6 @@ class DatabaseManager {
     return new Promise((resolve, reject) => {
       this.upgradeDatabase(storeConfigurations)
         .then(upgradeResult => {
-          logger.dir(upgradeResult);
           resolve();
         })
         .catch(reject);
@@ -241,57 +240,3 @@ export class SimpleDb {
 const databaseName = 'bcs_db';
 const database = new DatabaseManager(databaseName, 1);
 export default database;
-
-(async () => {
-  const shouldDeleteDatabase = false; // developmentModeOverride;
-
-  const initializeDatabase = async () => {
-    try {
-      await database.init([
-        { name: 'zipcodes', keyPath: 'zip' },
-        { name: 'branches', keyPath: 'id' },
-      ]);
-
-      pubsub.publish(Events.branchDatabaseReady);
-      pubsub.publish(Events.zipcodeDatabaseReady);
-    } catch (error) {
-      logger.error('Failed to initialize database:', error);
-    }
-  };
-
-  if (shouldDeleteDatabase) {
-    try {
-      logger.log('🗑️ Deleting existing database...');
-
-      // Ensure database deletion completes before proceeding
-      await new Promise((resolve, reject) => {
-        const deleteRequest = indexedDB.deleteDatabase('bcs_db');
-
-        deleteRequest.onsuccess = () => {
-          logger.log('✅ Database bcs_db deleted successfully.');
-          resolve();
-        };
-
-        deleteRequest.onerror = event => {
-          logger.error('❌ Failed to delete database:', event.target.error);
-          reject(event.target.error);
-        };
-
-        deleteRequest.onblocked = () => {
-          logger.warn('🚫 Database deletion blocked - close all tabs using this database');
-          reject(new Error('Database deletion blocked'));
-        };
-      });
-
-      // Add a small delay to ensure deletion is fully processed
-      await new Promise(resolve => setTimeout(resolve, 100));
-
-      logger.log('🔄 Initializing fresh database...');
-      await initializeDatabase();
-    } catch (error) {
-      logger.error('Database deletion/initialization failed:', error);
-    }
-  } else {
-    await initializeDatabase();
-  }
-})();

@@ -1,7 +1,7 @@
 import { BranchLocation } from '@model';
-import database, { SimpleDb } from '@service/database';
 import { Events, pubsub } from '@service';
 import logger from '@service/logger';
+import timeZoneService from '@service/timezone';
 
 export class BranchLocationStore {
   static endpoint =
@@ -56,6 +56,28 @@ export class BranchLocationStore {
         } else {
           resolve(null);
         }
+        if (!!match) {
+          // Update its operating hours if possible
+          const matchTimeZone = timeZoneService.getTimeZoneForState(match.state);
+          if (!!matchTimeZone) {
+            const currentTimeInMatchedLocation =
+              timeZoneService.getCurrentTimeInTimeZone(matchTimeZone);
+            const operatingHours = timeZoneService.getOperatingHoursForTimeZone(matchTimeZone);
+            if (2 === operatingHours.length) {
+              const [openTime, closeTime] = operatingHours;
+              const isClosed =
+                currentTimeInMatchedLocation < openTime || currentTimeInMatchedLocation > closeTime;
+              match.isClosed = isClosed;
+              match.operatingHours.timeZone = matchTimeZone;
+              match.operatingHours.open = openTime;
+              match.operatingHours.close = closeTime;
+            }
+          }
+
+          resolve(match);
+        } else {
+          resolve(null);
+        }
       } catch (error) {
         logger.error('Error accessing branch store:', error);
         reject(error);
@@ -63,30 +85,8 @@ export class BranchLocationStore {
     });
   }
 
-  /**
-   * Ensure the database is initialized.
-   * @returns {SimpleDb}
-   */
-  ensureDb() {
-    if (!this.db) {
-      const db = database.getSimpleDb('branches');
-      this.db = db;
-      return db;
-    }
-    return this.db;
-  }
-
   async init() {
-    pubsub.sub(Events.branchDatabaseReady, async event => {
-      this.ensureDb();
-      if (await this.db.isEmpty()) {
-        logger.log('Branches store is empty. Fetching data...');
-        await this.fetchRecords();
-      }
-    });
-
     pubsub.sub(Events.branchZipCodeCollected, async branchZipCode => {
-      logger.log(`Received branch zip code request: ${branchZipCode}`);
       const response = await this.queryBranchLocationByZipCode(branchZipCode);
       if (response) {
         pubsub.pub(Events.branchLocationResolved, response);
@@ -96,31 +96,6 @@ export class BranchLocationStore {
 
   constructor() {
     this.init().then(() => {});
-  }
-
-  async processResponse(json) {
-    logger.log('Processing branch location response data...');
-    if (Array.isArray(json)) {
-      const records = json;
-
-      const store = await this.db.writable();
-
-      records.forEach((record, index) => {
-        const object = BranchLocation.fromJSON(record);
-        store.put(object);
-      });
-
-      return new Promise((resolve, reject) => {
-        transaction.oncomplete = () => {
-          logger.log('Transaction completed successfully');
-          resolve();
-        };
-        transaction.onerror = event => {
-          logger.error('Transaction error:', event.target.error);
-          reject(transaction.error);
-        };
-      });
-    }
   }
 }
 

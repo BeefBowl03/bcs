@@ -1,3 +1,5 @@
+import logger from '@service/logger';
+
 export class Storable {
   /**
    * The key used to store the data in localStorage or sessionStorage.
@@ -57,7 +59,7 @@ export class Storable {
   }
 
   set isSession(maybe) {
-    this._isLocal = maybe;
+    this._isLocal = !maybe;
   }
 
   get isLocal() {
@@ -128,5 +130,14 @@ export class Storage extends Storable {
     storage.isLocal = false;
     storage.isSession = true;
     return storage;
+  }
+
+  get value() {
+    return this.read();
+  }
+
+  get object() {
+    const objectified = this.parse() || {};
+    return objectified;
   }
 }

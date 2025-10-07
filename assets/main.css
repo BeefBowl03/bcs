@@ -5218,6 +5218,7 @@ body > .os-scrollbar {
 
 .header header {
   position: relative;
+  padding-bottom: 0;
 }
 
 .header .container {
