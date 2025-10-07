@@ -65,7 +65,9 @@ export class HeaderZipCodeSelector extends HTMLElement {
       const isCartPage = window.location.pathname === '/cart';
       const shouldRaiseModal = isHomePage || isCheckoutPage || isCartPage;
       if (shouldRaiseModal) {
-        pubsub.publish(Events.raiseZipCodeModal);
+        setTimeout(() => {
+          pubsub.publish(Events.raiseZipCodeModal);
+        }, 3000);
       }
     }
   }
