@@ -82,17 +82,16 @@ export class ShopifyService {
     const key = 'cartId';
     const cartObject = this.storage.object;
     const existingCartId = cartObject[key];
-    let shouldCreateCart = false;
+    let shouldCreateCart = true;
     if (!!existingCartId?.trim().length) {
       // Make sure the cart exists and is still valid
       const existingCart = await this.getCart(existingCartId);
       if (existingCart?.id) {
         this.cartId = existingCart.id;
         this._notifyCartId(this.cartId);
+        shouldCreateCart = false;
         return this.cartId;
       }
-
-      shouldCreateCart = true;
     }
 
     if (shouldCreateCart) {
@@ -204,8 +203,19 @@ export class ShopifyService {
 
     try {
       const response = await this.client.request(query, variables);
-      return true;
+      return !!response;
     } catch (e) {
+      // This may not have a cart id. Try to get one and then try again.
+
+      if (!this.cartId) {
+        this.cartId = await this.ensureCart();
+        if (!!this.cartId?.trim().length) {
+          return this.applyZipCode(zipCode);
+        } else {
+          console.error('Failed to apply zip code:', e);
+          return false;
+        }
+      }
       console.error('Failed to apply zip code:', e);
       return false;
     }
