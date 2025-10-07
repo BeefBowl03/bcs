@@ -59,7 +59,7 @@ export class Storable {
   }
 
   set isSession(maybe) {
-    this._isLocal = maybe;
+    this._isLocal = !maybe;
   }
 
   get isLocal() {
@@ -112,6 +112,7 @@ export class Storage extends Storable {
    * @returns {Storage}
    */
   static sessionForKey(key) {
+    debugger;
     const storage = Storage.forKey(key);
     storage.isLocal = false;
     storage.isSession = true;
