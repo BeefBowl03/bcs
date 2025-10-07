@@ -1,5 +1,4 @@
 import { Events, pubsub } from '@service';
-import logger from '@service/logger';
 import { BranchLocation, ZipCode } from '@model';
 import timeZoneService from '@service/timezone';
 
