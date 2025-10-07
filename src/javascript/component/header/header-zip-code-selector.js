@@ -57,6 +57,19 @@ export class HeaderZipCodeSelector extends HTMLElement {
     } else {
       this.updateZipCodeDisplay(null);
     }
+
+    if (!this.hasLocationInformation) {
+      // Check to see if this is the home page or the checkout page
+      const isHomePage = window.location.pathname === '/';
+      const isCheckoutPage = window.location.pathname === '/checkout';
+      const isCartPage = window.location.pathname === '/cart';
+      const shouldRaiseModal = isHomePage || isCheckoutPage || isCartPage;
+      if (shouldRaiseModal) {
+        setTimeout(() => {
+          pubsub.publish(Events.raiseZipCodeModal);
+        }, 3000);
+      }
+    }
   }
 
   constructor() {
@@ -64,7 +77,6 @@ export class HeaderZipCodeSelector extends HTMLElement {
     this.zipDisplay = this.querySelector('.zip-code-display');
     this.zipCollector = this.querySelector('.zip-code-collector');
     if (!this.zipDisplay || !this.zipCollector) {
-      console.error('Cannot resolve necessary child components. Where are you calling this from?');
       return;
     }
 
@@ -110,10 +122,3 @@ export class HeaderZipCodeSelector extends HTMLElement {
 }
 
 HeaderZipCodeSelector.register();
-
-// Initialize when DOM is ready
-if ('loading' === document.readyState) {
-  document.addEventListener('DOMContentLoaded', () => new HeaderZipCodeSelector());
-} else {
-  new HeaderZipCodeSelector();
-}

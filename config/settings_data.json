@@ -276,14 +276,14 @@
           "mount_json_code": ""
         }
       },
-      "13786924369225772985": {
-        "type": "shopify://apps/c-hub-customer-accounts/blocks/accounts-everywhere/0fb3ba0b-4c65-4919-a85a-48bc2d368e9c",
-        "disabled": true,
-        "settings": {}
-      },
       "2367010369087667184": {
         "type": "shopify://apps/deluxe-accounts/blocks/cad/b059626d-05f0-44bc-b55f-d2fc6d268902",
         "disabled": false,
+        "settings": {}
+      },
+      "13786924369225772985": {
+        "type": "shopify://apps/c-hub-customer-accounts/blocks/accounts-everywhere/0fb3ba0b-4c65-4919-a85a-48bc2d368e9c",
+        "disabled": true,
         "settings": {}
       }
     }

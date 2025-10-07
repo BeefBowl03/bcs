@@ -10,7 +10,7 @@
 {
   "sections": {
     "main": {
-      "type": "Bss-QO-default-061",
+      "type": "bss-qo-default-061",
       "settings": {
         "banner_width": 1920,
         "container_width": 1200

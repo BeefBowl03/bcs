@@ -52,6 +52,11 @@ export class BranchLocationStore {
         const records = await this.fetchRecords();
         const match = records.find(it => it.zip === zipCode);
         if (!!match) {
+          resolve(match);
+        } else {
+          resolve(null);
+        }
+        if (!!match) {
           // Update its operating hours if possible
           const matchTimeZone = timeZoneService.getTimeZoneForState(match.state);
           if (!!matchTimeZone) {
