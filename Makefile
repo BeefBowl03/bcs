@@ -116,3 +116,26 @@ format-check:
 format:
 	@echo "Formatting code..."
 	npx prettier --write .
+
+.PHONY: sync
+sync: check-env check-cli ## Sync develop branch: git pull, shopify theme pull, reset generated files
+	@CURRENT_BRANCH=$$(git rev-parse --abbrev-ref HEAD 2>/dev/null); \
+	if [ "$$CURRENT_BRANCH" = "develop" ]; then \
+		echo "On develop branch, syncing..."; \
+		echo "Running git pull..."; \
+		git pull || exit 1; \
+		echo "Running shopify theme pull..."; \
+		if [ -n "$(THEME_ID)" ]; then \
+			shopify theme pull --store=$(SHOPIFY_STORE) --theme=$(THEME_ID) $(SHOPIFY_FLAGS) || exit 1; \
+		else \
+			shopify theme pull --store=$(SHOPIFY_STORE) $(SHOPIFY_FLAGS) || exit 1; \
+		fi; \
+		echo "Resetting generated files..."; \
+		git reset --hard HEAD; \
+		echo "Sync complete!"; \
+	else \
+		echo "Error: Not on develop branch (current: $$CURRENT_BRANCH)"; \
+		echo "Switch to develop branch first: git checkout develop"; \
+		exit 1; \
+	fi
+
