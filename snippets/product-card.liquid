@@ -252,7 +252,7 @@
              
              {%- comment -%} Always show inventory status below price {%- endcomment -%}
 
-             <div class="mt-3 text-base font-bold flex items-center gap-2" data-inventory-level="{{ inventory_level }}">
+             <div class="mt-3 text-[13px] flex items-center gap-2" data-inventory-level="{{ inventory_level }}">
               {%- if inventory_level == 'very_low' -%}
                 <span class="w-2 h-2 bg-red-500 rounded-full"></span>
                 <span class="text-red-600">Very low stock ({{ total }} units)</span>
