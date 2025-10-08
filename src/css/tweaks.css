@@ -1,0 +1,15 @@
+/* Tailwind Tweaks */
+/*
+    Some of the assumptions that Tailwind makes are not always valid for our theme.
+    For example, it assumes that <svg> should be display: block, but this looks really
+    dumb in our theme where SVGs are intended to be used as inline elements, and appear
+    in their own little horizontal strip instead.
+ */
+
+/*
+    This one corrects the `@layer base { svg { display: block; } }` issue and resets it
+    to inline, which is more predictable in this theme.
+ */
+svg {
+    display: inline;
+}

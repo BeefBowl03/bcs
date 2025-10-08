@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './tweaks.css';
 @import './components.css';
 
 /* Define custom brand colors for Tailwind v4 */
