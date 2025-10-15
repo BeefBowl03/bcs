@@ -35,6 +35,8 @@ export class HeaderBranchLocation extends HTMLElement {
     this.city.textContent = branchLocation.city;
     this.state.textContent = branchLocation.state;
 
+    document.getElementById('BCS-header-phone').textContent = branchLocation.phone;
+
     if (!!branchLocation.operatingHours && !!branchLocation.operatingHours.timeZone) {
       const timeZone = branchLocation.operatingHours.timeZone;
 
