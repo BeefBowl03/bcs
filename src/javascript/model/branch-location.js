@@ -45,6 +45,21 @@ export class BranchLocation {
    */
   zip;
 
+  /**
+   * @type {string}
+   */
+  headshot;
+
+  /**
+   * @type {string}
+   */
+  manager;
+
+  /**
+   * @type {string}
+   */
+  shopify;
+
   /** @type {BranchLocationOperatingHours} */
   operatingHours = new BranchLocationOperatingHours();
 

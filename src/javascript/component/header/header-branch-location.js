@@ -37,6 +37,10 @@ export class HeaderBranchLocation extends HTMLElement {
 
     document.getElementById('BCS-header-phone').textContent = branchLocation.phone;
 
+    if (document.getElementById('BCS-branch-manager')) {
+      document.getElementById('BCS-branch-manager').innerHTML = '<div class="bcs-local"><img src="'+branchLocation.headshot+'" /><strong>Need Assistance?</strong><p>Call '+branchLocation.manager+', your local '+branchLocation.name+' branch manager</p><a href="tel:'+branchLocation.phone+'" class="secondary-nav__item secondary-nav__cta bg-brand-yellow rounded-[50px] py-4 px-8 text-brand-gray-800"><svg class="icon icon--phone" width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" focusable="false" role="presentation"><path stroke="currentColor" d="M11,8.92l-2.75.53A6.82,6.82,0,0,1,4.61,5.79L5.12,3,4.15.46H1.65A1.2,1.2,0,0,0,.42,1.82,13.93,13.93,0,0,0,3.94,9.45a17.1,17.1,0,0,0,8.2,4.08,1.22,1.22,0,0,0,1.47-1.23V9.91Z" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" transform="translate(1.5 1.5)"></path></svg><span class="secondary-nav__text">'+branchLocation.phone+'</span></a></div>';
+    }
+
     if (!!branchLocation.operatingHours && !!branchLocation.operatingHours.timeZone) {
       const timeZone = branchLocation.operatingHours.timeZone;
 
