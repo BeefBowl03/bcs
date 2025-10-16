@@ -168,11 +168,57 @@
         "bg_grad": "linear-gradient(225deg, rgba(51, 59, 67, 0.88) 8%, rgba(41, 47, 54, 1) 56%, rgba(20, 20, 20, 1) 92%)",
         "tint_opacity": 60
       }
+    },
+    "hubspot_feedback_drawer_DBewjX": {
+      "type": "hubspot-feedback-drawer",
+      "name": "HubSpot Feedback Drawer",
+      "settings": {
+        "portal_id": "5332139",
+        "form_id": "47c20f03-12da-4d7f-953f-7d84482cc2f1",
+        "region": "na1",
+        "tab_text": "Feedback",
+        "drawer_title": "Send Feedback",
+        "side": "right",
+        "tab_bg": "#ffffff",
+        "tab_fg": "#2478cc",
+        "tab_border": "#2478cc",
+        "show_privacy_note": false,
+        "privacy_note": "We respect your privacy. Your information will be used to respond to your request.",
+        "mobile_stack_index": 0,
+        "mobile_base_top": 235,
+        "mobile_stack_spacing": 92,
+        "desktop_base_top": 490,
+        "desktop_stack_spacing": 124
+      }
+    },
+    "hubspot_contact_us_drawer_fQYDjg": {
+      "type": "hubspot-contact-us-drawer",
+      "name": "HubSpot Contact Us Drawer",
+      "settings": {
+        "portal_id": "5332139",
+        "form_id": "12abbadb-7e8b-448d-bb0c-6032315c2fab",
+        "region": "na1",
+        "tab_text": "Contact us",
+        "drawer_title": "Contact us",
+        "side": "right",
+        "tab_bg": "#ffffff",
+        "tab_fg": "#2478cc",
+        "tab_border": "#2478cc",
+        "show_privacy_note": false,
+        "privacy_note": "We respect your privacy. Your information will be used to respond to your request.",
+        "mobile_stack_index": 1,
+        "mobile_base_top": 235,
+        "mobile_stack_spacing": 92,
+        "desktop_base_top": 490,
+        "desktop_stack_spacing": 124
+      }
     }
   },
   "order": [
     "cart-drawer",
     "product-compare",
-    "popup"
+    "popup",
+    "hubspot_feedback_drawer_DBewjX",
+    "hubspot_contact_us_drawer_fQYDjg"
   ]
 }

@@ -73,6 +73,38 @@
       endif
     endfor
   endif
+
+  assign total = 0
+  assign inventory_policy = ''
+  for variant in product.variants
+    if variant.inventory_quantity > 0
+      assign total = total | plus: variant.inventory_quantity
+    endif
+    if variant.inventory_policy == 'continue'
+      assign inventory_policy = 'continue'
+    endif
+  endfor
+
+  if total <= 0
+    if inventory_policy == 'continue'
+      assign inventory_level = 'backordered'
+    elsif product.available
+      assign inventory_level = 'in_stock'
+    else
+      assign inventory_level = 'none'
+    endif
+  elsif total <= 5
+    assign inventory_level = 'very_low'
+  elsif total <= 20
+    assign inventory_level = 'low'
+  else
+    assign inventory_level = 'normal'
+  endif
+
+  assign is_out_of_stock = false
+  if inventory_level == 'none' and inventory_policy != 'continue'
+    assign is_out_of_stock = true
+  endif
 -%}
 
 {%- style -%}
@@ -397,13 +429,20 @@
               {% render 'product-inventory', product: product, current_variant: current_variant, block: block %}
             {%- endif -%}
 
+          {%- when 'delivery-options' -%}
             <div class="fulfillment-options">
               <!-- Local Availability Section -->
               <div class="fulfillment-section">
-                <h3 class="fulfillment-section__title">Local Availability</h3>
+                <h3 class="fulfillment-section__title">Local Availability (
+                  {% for availability in product.selected_or_first_available_variant.store_availabilities %}
+                    {% if availability.available %}
+                      -{{ availability.location.name }}
+                    {% endif %}
+                  {% endfor %}
+                  )</h3>
                 <div class="fulfillment-section__stock-status">
-                  <span class="stock-dot stock-dot--low"></span>
-                  <span class="stock-status-text">Very low stock (3 units)</span>
+                  <span class="stock-dot stock-dot--normal"></span>
+                  <span class="stock-status-text">{% if product.selected_or_first_available_variant.available %} In Stock {% else %} Out of stock {% endif %}                  </span>
                 </div>
                 
                 <div class="fulfillment-card fulfillment-card--selected">
@@ -429,7 +468,7 @@
                 <h3 class="fulfillment-section__title">Delivery options</h3>
                 <div class="fulfillment-section__stock-status">
                   <span class="stock-dot stock-dot--normal"></span>
-                  <span class="stock-status-text">In stock (274 units)</span>
+                  <span class="stock-status-text">In stock ({{ total }} units)</span>
                 </div>
                 
                 <div class="fulfillment-card">
@@ -461,71 +500,6 @@
                   <div class="fulfillment-card__content">
                     <p class="fulfillment-card__availability">Usually ships next day</p>
                     <div class="fulfillment-card__cost">Calculated at checkout</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          {%- when 'delivery-options' -%}
-            <div class="mb-8 w-full overflow-hidden relative">
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 w-full min-w-0 relative z-10">
-                <div class="border border-gray-300 rounded-lg p-4 bg-white min-w-0 flex-shrink-0 w-full box-border relative z-20 flex flex-col min-h-[140px] hover:border-gray-400 hover:shadow-md transition-all duration-200">
-                  <div class="flex items-start gap-3 mb-3">
-                    <div class="flex-shrink-0 w-6 h-6 text-current">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                    </div>
-                    <div class="delivery-option__title">
-                      <h4 class="h6 mb-1">Instore Pick Up</h4>
-                      <p class="text-sm">Available today at Dallas Location. <a href="#" class="text-blue-500 no-underline text-sm hover:underline">Change Store</a></p>
-                    </div>
-                  </div>
-                  <div class="mt-auto">
-                    <p class="text-sm m-0 text-sm text-green-600">No Cost</p>
-                    <p class="text-sm m-0 text-sm text-red-500">Very low stock (2 units)</p>
-                  </div>
-                </div>
-
-                <div class="border border-gray-300 rounded-lg p-4 bg-white min-w-0 flex-shrink-0 w-full box-border relative z-20 flex flex-col min-h-[140px] hover:border-gray-400 hover:shadow-md transition-all duration-200">
-                  <div class="flex items-start gap-3 mb-3">
-                    <div class="flex-shrink-0 w-6 h-6 text-current">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M3 3H21L19 12H7.31" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M7 21C8.10457 21 9 20.1046 9 19C9 17.8954 8.10457 17 7 21C5.89543 17 5 17.8954 5 19C5 20.1046 5.89543 21 7 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M19 21C20.1046 21 21 20.1046 21 19C21 17.8954 20.1046 17 19 17C17.8954 17 17 17.8954 17 19C17 20.1046 17.8954 21 19 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                    </div>
-                    <div class="delivery-option__title">
-                      <h4 class="h6 mb-1">Ship to Store</h4>
-                      <p class="text-sm">Get it as soon as Wednesday 10/15</p>
-                    </div>
-                  </div>
-                  <div class="mt-auto">
-                    <p class="text-sm m-0 text-sm text-green-600">No Cost on orders over $50</p>
-                    <p class="text-sm m-0 text-sm text-green-600">In stock (274 units)</p>
-                  </div>
-                </div>
-
-                <div class="border border-gray-300 rounded-lg p-4 bg-white min-w-0 flex-shrink-0 w-full box-border relative z-20 flex flex-col min-h-[140px] hover:border-gray-400 hover:shadow-md transition-all duration-200">
-                  <div class="flex items-start gap-3 mb-3">
-                    <div class="flex-shrink-0 w-6 h-6 text-current">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                    </div>
-                    <div class="delivery-option__title">
-                      <h4 class="h6 mb-1">Delivery</h4>
-                      <p class="text-sm">Usually ships next day</p>
-                    </div>
-                  </div>
-                  <div class="mt-auto">
-                    <p class="text-sm m-0 text-sm">Calculated at checkout</p>
-                    <p class="text-sm m-0 text-sm text-green-600">In stock (274 units)</p>
                   </div>
                 </div>
               </div>
