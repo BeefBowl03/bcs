@@ -1,0 +1,256 @@
+{% comment %}
+Section: HubSpot Contact Us Drawer (Liquid-safe)
+Adds a floating edge tab that opens a slide-in drawer containing a HubSpot form.
+Configure Portal ID + Form ID in the section settings.
+{% endcomment %}
+
+
+<section
+  id="hs-drawer-{{ section.id }}"
+  class="hsd-wrapper"
+  data-side="{{ section.settings.side }}"
+  style="--stack-index: {{ section.settings.mobile_stack_index | default: 0 }};">
+  <button class="hsd-tab" aria-controls="hsd-panel-{{ section.id }}" aria-expanded="false">
+    <span class="hsd-tab__label">{{ section.settings.tab_text }}</span>
+  </button>
+
+  <div class="hsd-overlay" hidden></div>
+
+  <aside id="hsd-panel-{{ section.id }}" class="hsd-panel" role="dialog" aria-modal="true" hidden tabindex="-1">
+    <div class="hsd-body">
+      <button class="hsd-close" aria-label="Close form" type="button">&times;</button>
+      <div id="hubspot-form-container-{{ section.id }}">
+        <script src="https://js.hsforms.net/forms/embed/5332139.js" defer></script>
+        <div id="BCSslideoutContactForm" class="hs-form-frame" data-region="na1" data-form-id="{{ section.settings.form_id | strip }}" data-portal-id="{{ section.settings.portal_id | strip }}"></div>
+      </div>
+      {% if section.settings.show_privacy_note %}
+        <p class="hsd-privacy">{{ section.settings.privacy_note }}</p>
+      {% endif %}
+    </div>
+  </aside>
+</section>
+
+<style>
+  /* Base */
+  #hs-drawer-{{ section.id }}.hsd-wrapper { position: static; }
+
+  /* Edge tab (DESKTOP: pixel-based stack) */
+  #hs-drawer-{{ section.id }} .hsd-tab {
+    position: fixed;
+
+    /* Base + spacing, using the same --stack-index as mobile */
+    top: calc( {{ section.settings.desktop_base_top | default: 320 }}px
+               + ( var(--stack-index) * {{ section.settings.desktop_stack_spacing | default: 84 }}px ) );
+
+    {% if section.settings.side == 'right' %}
+      right: -45px; /* slightly pulled in for visibility */
+    {% else %}
+      left: -45px;
+    {% endif %}
+
+    transform: rotate(-90deg);
+    transform-origin: center;
+    z-index: 9999;
+    background: {{ section.settings.tab_bg }};
+    color: {{ section.settings.tab_fg }};
+    border: none; /* border added/overridden below */
+    padding: 10px 14px;
+    font: inherit;
+    cursor: pointer;
+    border-radius: 0; /* square by default */
+    box-shadow: 0 4px 14px rgba(0,0,0,.18);
+    width: 120px;               /* consistent size regardless of label length */
+    text-align: center;
+    white-space: nowrap;
+    box-sizing: border-box;
+  }
+  #hs-drawer-{{ section.id }} .hsd-tab:focus { outline: 2px solid #000; outline-offset: 2px; }
+  #hs-drawer-{{ section.id }} .hsd-tab__label { white-space: nowrap; }
+
+  /* Overlay */
+  #hs-drawer-{{ section.id }} .hsd-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 9998;
+  }
+
+  /* Drawer */
+  #hs-drawer-{{ section.id }} .hsd-panel {
+    position: fixed;
+    top: 0; bottom: 0;
+    {% if section.settings.side == 'right' %}
+      right: 0;
+    {% else %}
+      left: 0;
+    {% endif %}
+    width: min(500px, 92vw);
+    max-width: 100%;
+    background: #fff;
+    z-index: 10000;
+    box-shadow: 0 0 24px rgba(0,0,0,.2);
+    display: flex; flex-direction: column;
+    {% if section.settings.side == 'right' %}
+      transform: translateX(100%);
+    {% else %}
+      transform: translateX(-100%);
+    {% endif %}
+    transition: transform .28s ease;
+  }
+  #hs-drawer-{{ section.id }} .hsd-panel.is-open { transform: translateX(0); }
+
+  #hs-drawer-{{ section.id }} .hsd-close {
+    background: transparent; 
+    border: none; 
+    font-size: 28px; 
+    line-height: 1; 
+    cursor: pointer;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+  }
+  #hs-drawer-{{ section.id }} .hsd-body { padding: 16px 18px; overflow: auto; position: relative; }
+  #hs-drawer-{{ section.id }} .hsd-privacy { font-size: 12px; color: #555; margin-top: 10px; }
+
+  /* === Custom enhancements for tab styling === */
+  #hs-drawer-{{ section.id }} .hsd-tab {
+    border: 2px solid {{ section.settings.tab_border }} !important;
+    background-clip: padding-box;
+    z-index: 39; /* lower than cart drawer; adjust if needed */
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.3px;
+    padding: 1px 3px;
+  }
+  #hs-drawer-{{ section.id }} .hsd-tab:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  }
+
+  #BCSslideoutContactForm {
+    opacity: 0;
+    transition: opacity .25s ease-in-out .4s;
+    min-height: 1750px;
+  }
+  .hsd-panel.is-open #BCSslideoutContactForm {
+    opacity: 1;
+  }
+
+  /* --- MOBILE: equal spacing using a pixel-based stack --- */
+  @media (max-width: 720px) {
+    #hs-drawer-{{ section.id }} .hsd-tab {
+      position: fixed !important;
+      transform: rotate(-90deg) !important;
+      transform-origin: center;
+
+      /* Base anchor + per-tab spacing (Theme Editor controls) */
+      top: calc( {{ section.settings.mobile_base_top | default: 220 }}px
+                 + ( var(--stack-index) * {{ section.settings.mobile_stack_spacing | default: 72 }}px ) ) !important;
+
+      bottom: auto !important;
+      {% if section.settings.side == 'right' %}
+        right: -33.5px !important;
+        left: auto !important;
+      {% else %}
+        left: -33.5px !important;
+        right: auto !important;
+      {% endif %}
+
+      width: 90px;             /* consistent mobile size */
+      font-size: 12px !important;
+      padding: 1px 1px;
+      white-space: nowrap;
+      z-index: 29 !important; /* lower than cart drawer; adjust if needed */
+      border-radius: 0;
+      box-sizing: border-box;
+    }
+  }
+</style>
+
+<script>
+(function() {
+  var root = document.getElementById('hs-drawer-{{ section.id }}');
+  if (!root) return;
+
+  var tab = root.querySelector('.hsd-tab');
+  var panel = root.querySelector('.hsd-panel');
+  var overlay = root.querySelector('.hsd-overlay');
+  var closeBtn = root.querySelector('.hsd-close');
+
+  function openDrawer() {
+    var customerZip = sessionStorage.getItem('customerZipCode'); 
+    var currentLocationString = sessionStorage.getItem('branchLocationInformation');
+    var currentLocationJson = JSON.parse(currentLocationString);
+    var prefillBranch = '';
+    if (currentLocationJson.name) {
+        prefillBranch = currentLocationJson.name;
+    }
+    var contactFrameWraper = document.getElementById('BCSslideoutContactForm');
+    var contactFrame = contactFrameWraper.querySelector('iframe');
+    var curSrc = contactFrame.src;
+    contactFrame.src = curSrc+'&zip='+customerZip+'&branch_location='+prefillBranch;
+
+    panel.hidden = false;
+    overlay.hidden = false;
+    requestAnimationFrame(function(){ panel.classList.add('is-open'); });
+    tab.setAttribute('aria-expanded', 'true');
+    setTimeout(function(){ panel.focus(); }, 50);
+  }
+
+  function closeDrawer() {
+    panel.classList.remove('is-open');
+    tab.setAttribute('aria-expanded', 'false');
+    setTimeout(function(){ panel.hidden = true; overlay.hidden = true; }, 280);
+    tab.focus();
+  }
+
+  tab.addEventListener('click', openDrawer);
+  overlay.addEventListener('click', closeDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !panel.hidden) closeDrawer(); });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "HubSpot Contact Us Drawer",
+  "settings": [
+    { "type": "text", "id": "portal_id", "label": "HubSpot Portal ID", "default": "your-portal-id" },
+    { "type": "text", "id": "form_id", "label": "HubSpot Form ID", "default": "your-form-id" },
+    {
+      "type": "select", "id": "region", "label": "HubSpot Region", "default": "na1",
+      "options": [
+        { "value": "na1", "label": "na1 (default)" },
+        { "value": "eu1", "label": "eu1" },
+        { "value": "na2", "label": "na2" }
+      ]
+    },
+
+    { "type": "text", "id": "tab_text", "label": "Tab label", "default": "Contact us" },
+
+    { "type": "radio", "id": "side", "label": "Side", "default": "right",
+      "options": [
+        { "value": "right", "label": "Right" },
+        { "value": "left", "label": "Left" }
+      ]
+    },
+
+    { "type": "color", "id": "tab_bg", "label": "Tab background", "default": "#FFFFFF" },
+    { "type": "color", "id": "tab_fg", "label": "Tab text color", "default": "#2478CC" },
+    { "type": "color", "id": "tab_border", "label": "Tab border color", "default": "#2478CC" },
+
+    { "type": "checkbox", "id": "show_privacy_note", "label": "Show privacy note", "default": false },
+    { "type": "textarea", "id": "privacy_note", "label": "Privacy note text", "default": "We respect your privacy. Your information will be used to respond to your request." },
+
+    /* Mobile stacking controls */
+    { "type": "range", "id": "mobile_stack_index", "label": "Mobile stack index (0 = first)", "min": 0, "max": 6, "step": 1, "default": 0 },
+    { "type": "range", "id": "mobile_base_top", "label": "Mobile base top (px)", "min": 120, "max": 420, "step": 5, "default": 220 },
+    { "type": "range", "id": "mobile_stack_spacing", "label": "Mobile spacing between tabs (px)", "min": 10, "max": 120, "step": 2, "default": 72 },
+
+    /* Desktop stacking controls */
+    { "type": "range", "id": "desktop_base_top", "label": "Desktop base top (px)", "min": 120, "max": 720, "step": 10, "default": 320 },
+    { "type": "range", "id": "desktop_stack_spacing", "label": "Desktop spacing between tabs (px)", "min": 48, "max": 160, "step": 4, "default": 84 }
+  ],
+  "presets": [
+    { "name": "HubSpot Contact Us Drawer" }
+  ]
+}
+{% endschema %}
