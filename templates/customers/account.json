@@ -23,12 +23,26 @@
             "show_add_to_cart": true,
             "show_variant_selector": true,
             "layout": "grid",
-            "limit": 3
+            "limit": 6
+          }
+        },
+        "pluralcart_list_carts_block_KmKgDc": {
+          "type": "shopify://apps/pluralcart/blocks/list-carts-block/6d5574dc-9fb8-484c-96e4-d6123e2934d8",
+          "settings": {
+            "table_class": "",
+            "items_per_page": 20,
+            "section_title_text": "Saved Lists",
+            "empty_text": "You haven't saved any saved lists yet.",
+            "table_head_id_text": "ID",
+            "table_head_date_text": "Date",
+            "table_head_title_text": "Title",
+            "table_head_count_text": "Item Count"
           }
         }
       },
       "block_order": [
-        "easy_reorder_recent_order_widget_4cU6NP"
+        "easy_reorder_recent_order_widget_4cU6NP",
+        "pluralcart_list_carts_block_KmKgDc"
       ],
       "settings": {
         "full_width": false
