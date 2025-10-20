@@ -1,0 +1,51 @@
+<product-detail-instore-pickup-card>
+
+    <template data-slot="loading">
+        <div data-card class="fulfillment-card fulfillment-card--selected bg bg-brand-blue">
+            <div class="fulfillment-card__header">
+                <h4 class="fulfillment-card__title">Checking Instore Availability</h4>
+            </div>
+            <div class="fulfillment-card__content">
+                <p class="fulfillment-card__availability">
+                    One moment...
+                </p>
+
+            </div>
+        </div>
+    </template>
+
+    <template data-slot="available">
+        <div data-card class="fulfillment-card fulfillment-card--selected bg bg-brand-blue">
+            <div class="fulfillment-card__header">
+                <h4 class="fulfillment-card__title">Instore Pick Up</h4>
+                <div class="fulfillment-card__selection-indicator">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="10" fill="#007bff"/>
+                        <path d="M8 13L5 10L6.4 8.6L8 10.2L13.6 4.6L15 6L8 13Z" fill="white"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="fulfillment-card__content">
+                <p class="fulfillment-card__availability">
+                    <span data-quantity-available>0</span>
+                    available today at <span data-location-name>DEFAULT</span> location
+                </p>
+
+                <a href="#" class="fulfillment-card__change-link" data-location-change-trigger>Change Store</a>
+                <div class="fulfillment-card__cost">No Cost</div>
+            </div>
+        </div>
+
+    </template>
+    <template data-slot="unavailable">
+        <div class="fulfillment-card">
+            <div class="fulfillment-card__content">
+                <p>None are available today at <span data-location-name>DEFAULT</span> location for instore pickup.</p>
+                <a href="#" class="fulfillment-card__change-link" data-location-change-trigger>Change Store</a>
+            </div>
+        </div>
+    </template>
+
+    <div data-slot-output></div>
+
+</product-detail-instore-pickup-card>

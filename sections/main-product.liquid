@@ -444,8 +444,11 @@
                   <span class="stock-dot stock-dot--normal"></span>
                   <span class="stock-status-text">{% if product.selected_or_first_available_variant.available %} In Stock {% else %} Out of stock {% endif %}                  </span>
                 </div>
-                
-                <div class="fulfillment-card fulfillment-card--selected">
+
+                {% render 'product-detail-instore-pickup-card' %}
+
+                  <h4>Static Card:</h4>
+                <div class="fulfillment-card fulfillment-card--selected bg !bg-brand-yellow">
                   <div class="fulfillment-card__header">
                     <h4 class="fulfillment-card__title">Instore Pick Up</h4>
                     <div class="fulfillment-card__selection-indicator">

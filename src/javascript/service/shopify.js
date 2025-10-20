@@ -258,6 +258,52 @@ export class ShopifyService {
     }
     return null;
   }
+
+
+  /**
+   * Returns the `window.meta` object provided by Shopify (if possible).
+   *
+   * @returns {{}|*}
+   */
+  get meta() {
+    if ("meta" in window) {
+      return window.meta;
+    }
+    return {};
+  }
+
+  /**
+   * Returns the `window.meta.product` object provided by Shopify (if possible).
+   * @returns {{}|*}
+   */
+  get productMeta() {
+    const meta = this.meta;
+    if ("product" in meta) {
+      return meta.product;
+    }
+    return {};
+  }
+
+  /**
+   * Returns the first element of the `window.meta.product.variants` array (if possible).
+   * @returns {*|null}
+   */
+  get firstProductVariantOrNull() {
+    const variants = this.productMeta.variants;
+    if (!variants || variants.length === 0) {
+      return null;
+    }
+    return variants[0];
+  }
+
+  get isProductView() {
+    const firstVariant = this.firstProductVariantOrNull;
+    const tests = [];
+    tests.push(!!firstVariant);
+    tests.push(!isNaN(Number(firstVariant.id)));
+    const maybe = tests.every(it => it);
+    return maybe;
+  }
 }
 
 const shopifyService = new ShopifyService();
