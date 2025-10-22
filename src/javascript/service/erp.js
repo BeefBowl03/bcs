@@ -6,23 +6,23 @@ class ErpServiceConfig {
   endpoints = {};
 
   static defaultEndpoints = {
-    "health": "/v1/health",
-    "webhooks": "/v1/webhooks",
-    "pricing": "/v1/pricing",
-    "cart": "/v1/cart",
-    "inventoryLookup": "/v1/inventory-lookup",
+    "health": "/health",
+    "webhooks": "/webhooks",
+    "pricing": "/pricing",
+    "cart": "/cart",
+    "inventoryLookup": "/inventory-lookup",
   }
 
   static default_nonprod() {
     const instance = new ErpServiceConfig();
-    instance.baseUrl = 'https://diuz88nvv5.execute-api.us-east-1.amazonaws.com/mw/';
+    instance.baseUrl = 'https://api-nonprod.mw.building-controls.com/';
     instance.endpoints = ErpServiceConfig.defaultEndpoints;
     return instance;
   }
 
   static default_prod() {
     const instance = new ErpServiceConfig();
-    instance.baseUrl = 'https://diuz88nvv5.execute-api.us-east-1.amazonaws.com/mw/';
+    instance.baseUrl = 'https://api.mw.building-controls.com/';
     instance.endpoints = ErpServiceConfig.defaultEndpoints;
     return instance;
   }
