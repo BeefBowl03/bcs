@@ -59,17 +59,37 @@ export class HeaderZipCodeSelector extends HTMLElement {
     }
 
     if (!this.hasLocationInformation) {
-      // Check to see if this is the home page or the checkout page
-      const isHomePage = window.location.pathname === '/';
-      const isCheckoutPage = window.location.pathname === '/checkout';
-      const isCartPage = window.location.pathname === '/cart';
-      const shouldRaiseModal = isHomePage || isCheckoutPage || isCartPage;
-      if (shouldRaiseModal) {
-        setTimeout(() => {
-          pubsub.publish(Events.raiseZipCodeModal);
-        }, 3000);
-      }
+        const maxMindScriptURL = 'https://geoip-js.com/js/apis/geoip2/v2.1/geoip2.js';
+     
+        let maxMindScript = document.createElement('script');
+            maxMindScript.type = 'text/javascript';
+            maxMindScript.id = 'maxMindScript';
+            maxMindScript.src = maxMindScriptURL;
+
+        logger.log('hasLocationInformation is false - using MaxMind ('+maxMindScriptURL+') to autofill zip code field...');
+
+        document.head.appendChild(maxMindScript);
+     
+        document.getElementById('maxMindScript').addEventListener('load', function() {
+          if (!sessionStorage.getItem('locationInformation')) { // fallback
+            geoip2.city(function(result) {
+
+              logger.log('MaxMind zip returned: '+result.postal.code);
+
+              document.getElementById('zipcode-modal-entry-input').value = result.postal.code;
+
+              let submitBtn =  document.querySelector('[data-submit-zipcode]');
+              setTimeout(() => {
+                submitBtn.click();
+              }, 150); // race defense + trigger default submit
+
+            });
+          }
+        });
+    } else {
+      logger.log('hasLocationInformation - no need to call MaxMind');
     }
+
   }
 
   constructor() {
