@@ -121,6 +121,7 @@
     "tailwind:dev": "npx @tailwindcss/cli -i src/css/index.css -o ./assets/bundle.css --watch",
     "vite:dev": "vite build --watch --mode development",
     "vite:build": "vite build",
+    "shopify:dev": "make shopify-dev",
     "dev": "npm run tailwind:dev & npm run vite:dev",
     "build": "npm run tailwind:build & npm run vite:build",
     "tailwind:build": "npx @tailwindcss/cli -i src/css/index.css -o ./assets/bundle.css --minify"
