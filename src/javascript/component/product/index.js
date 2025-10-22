@@ -1,0 +1,1 @@
+export * from './product-detail-instore-pickup-card';

@@ -3,6 +3,10 @@ import { Events, pubsub } from '@service';
 import logger from '@service/logger';
 import timeZoneService from '@service/timezone';
 
+export class BranchDefaults {
+  static DEFAULT_BRANCH_ID = "173043";
+}
+
 export class BranchLocationStore {
   static endpoint =
     'https://building-controls-solutions-default-rtdb.firebaseio.com/locations.json';
@@ -18,26 +22,16 @@ export class BranchLocationStore {
    * @returns {Promise<BranchLocation[]>}
    */
   async fetchRecords() {
-    return new Promise(async (resolve, reject) => {
-      fetch(BranchLocationStore.endpoint)
-        .then(response => response.json())
-        .then(async data => {
-          if (Array.isArray(data)) {
-            const records = data.map(it => {
-              const branchLocation = BranchLocation.fromJSON(it);
-              return branchLocation;
-            });
-            resolve(records);
-            return;
-          }
-          resolve([]);
-        })
-        .catch(error => {
-          console.error(error);
-          reject(error);
-          return;
-        });
-    });
+    const response = await fetch(BranchLocationStore.endpoint);
+    const data = await response.json();
+    if (Array.isArray(data)) {
+      const records = data.map(it => {
+        const branchLocation = BranchLocation.fromJSON(it);
+        return branchLocation;
+      });
+      return records;
+    }
+    return [];
   }
 
   /**
@@ -52,8 +46,10 @@ export class BranchLocationStore {
         const records = await this.fetchRecords();
         const match = records.find(it => it.zip === zipCode);
         if (!!match) {
+          logger.log(`Found branch with zip code: ${zipCode}`);
           resolve(match);
         } else {
+          logger.log(`Did not find branch with zip code: ${zipCode}`);
           resolve(null);
         }
         if (!!match) {
