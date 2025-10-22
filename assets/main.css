@@ -5206,6 +5206,21 @@ body > .os-scrollbar {
   top: -1px;
 }
 
+#zipcode-modal-entry-dialog {
+  border-radius: 0;
+  background: #FFF;
+  margin: 0;
+  height: 100%;
+}
+
+#zipcode-modal-entry-dialog::backdrop {
+  backdrop-filter: none;
+}
+
+.predictive-result span.js-value {
+  color: #FFF;
+}
+
 .header {
   display: block;
   position: relative;
@@ -5242,6 +5257,48 @@ body > .os-scrollbar {
 
 .header__logo {
   flex: 1;
+}
+
+.header header-branch-location,
+.header header-zip-code-selector {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.header header-zip-code-selector {
+  margin: 10px 0 0 20px;
+}
+
+.header header-zip-code-selector .zip-code-display {
+  cursor: pointer;
+  transition: opacity .3s ease-in-out;
+}
+
+.header header-zip-code-selector .zip-code-display:hover {
+  opacity: .65;
+}
+
+.header__logo .logo__link {
+  max-width: 150px;
+  padding: 10px 0;
+}
+
+@media screen and (min-width: 1280px) {
+  .header__logo .logo__link {
+    max-width: 180px;
+  }
+}
+
+.header .main-nav__item--primary {
+  padding-right: 25px;
+  margin-right: 10px;
+  background: url(https://cdn.shopify.com/s/files/1/0777/5118/9744/files/arrow-down.png) no-repeat 100% 55%;
+  background-size: 20px;
+  transition: opacity .3s ease-in-out;
+}
+
+.header .main-nav__item--primary:hover {
+  opacity: .65;
 }
 
 .logo__h1 {
@@ -5362,7 +5419,7 @@ body > .os-scrollbar {
   .header__logo {
     order: 0;
     padding-inline-start: 0;
-    padding-inline-end: calc(6 * var(--space-unit));
+    padding-inline-end: 0;
     margin-bottom: 0;
   }
   .header__search {
