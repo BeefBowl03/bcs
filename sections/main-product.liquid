@@ -416,7 +416,7 @@
             {%- endunless -%}
 
             {%- if block.settings.show_backorder_text -%}
-              <div class="my-6 first:mt-0 last:mb-0">
+              <div class="my-6 first:mt-0 last:mb-0" style="display:none !important;">
                 {% render 'backorder', product: product, variant: current_variant %}
               </div>
             {%- endif -%}
