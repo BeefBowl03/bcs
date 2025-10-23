@@ -85,6 +85,7 @@
     "inventory_threshold_low": 2,
     "inventory_threshold_very_low": 1,
     "inventory_show_notice": "always",
+    "hide_no_stock_backordered": true,
     "inventory_show_count": "always",
     "in_stock_text_color": "#168935",
     "no_stock_text_color": "#b40c1c",
