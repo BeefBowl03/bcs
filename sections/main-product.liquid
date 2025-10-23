@@ -360,7 +360,7 @@
                     </div>
                     <div class="price__signin">
                       <a href="/account/login" class="btn btn--outline btn--member-signin">
-                        Sign In for Member Pricing
+                        Login for your best price
                       </a>
                     </div>
                   </div>
@@ -881,7 +881,7 @@
             {%- if variant_labels != blank -%}
               <variant-label
                 class="block product-info__block product-info__block--sm"
-                data-current-variant-id="{{ current_variant.id }}"
+                data-current-variant-id="{{ current_variant.id }}" style="display:none;"
               >
                 {{ variant_labels }}
               </variant-label>
