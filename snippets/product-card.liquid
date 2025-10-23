@@ -222,7 +222,7 @@
 
           <h6 class="text-3xl font-bold text-gray-900 mb-2 line-clamp-2">
             <a href="{{ product_url }}" class="text-current hover:text-blue-600 transition-colors duration-200 js-prod-link">
-              {{- current_variant.sku | escape -}}
+              {{- product.metafields.custom.supplier-part-number | escape -}}
             </a>
           </h6>
 

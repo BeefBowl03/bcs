@@ -217,7 +217,7 @@
                       &nbsp;|&nbsp;
                     {%- endif -%}
                     <span>{{ 'products.product.sku' | t }}</span>
-                    <span class="product-sku__value">{{ current_variant.sku }}</span>
+                    <span class="product-sku__value">{{ product.metafields.custom.supplier-part-number }}</span>
                   </span>
                 {%- endif -%}
 
@@ -433,13 +433,7 @@
             <div class="fulfillment-options">
               <!-- Local Availability Section -->
               <div class="fulfillment-section">
-                <h3 class="fulfillment-section__title">Local Availability (
-                  {% for availability in product.selected_or_first_available_variant.store_availabilities %}
-                    {% if availability.available %}
-                      -{{ availability.location.name }}
-                    {% endif %}
-                  {% endfor %}
-                  )</h3>
+                <h3 class="fulfillment-section__title">Local Availability</h3>
                 <div class="fulfillment-section__stock-status">
                   <span class="stock-dot stock-dot--normal"></span>
                   <span class="stock-status-text">{% if product.selected_or_first_available_variant.available %} In Stock {% else %} Out of stock {% endif %}                  </span>
@@ -460,12 +454,6 @@
                 <div class="fulfillment-card">
                   <div class="fulfillment-card__header">
                     <h4 class="fulfillment-card__title">Ship to Store</h4>
-                    <div class="fulfillment-card__info-icon">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <circle cx="8" cy="8" r="7" stroke="#6c757d" stroke-width="1.5"/>
-                        <path d="M8 4v4M8 12h.01" stroke="#6c757d" stroke-width="1.5" stroke-linecap="round"/>
-                      </svg>
-                    </div>
                   </div>
                   <div class="fulfillment-card__content">
                     <p class="fulfillment-card__availability">Get it as soon as Wednesday 10/15</p>
@@ -476,12 +464,6 @@
                 <div class="fulfillment-card">
                   <div class="fulfillment-card__header">
                     <h4 class="fulfillment-card__title">Delivery</h4>
-                    <div class="fulfillment-card__info-icon">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <circle cx="8" cy="8" r="7" stroke="#6c757d" stroke-width="1.5"/>
-                        <path d="M8 4v4M8 12h.01" stroke="#6c757d" stroke-width="1.5" stroke-linecap="round"/>
-                      </svg>
-                    </div>
                   </div>
                   <div class="fulfillment-card__content">
                     <p class="fulfillment-card__availability">Usually ships next day</p>
