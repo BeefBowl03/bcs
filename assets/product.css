@@ -596,7 +596,7 @@ product-card .price--top .line-through {
 }
 
 .stock-status-text {
-  font-size: 0.875rem;
+  font-size: 12px;
   color: #6c757d;
 }
 
@@ -606,17 +606,12 @@ product-card .price--top .line-through {
   padding: 1rem;
   background: #fff;
   transition: all 0.2s ease;
-  cursor: pointer;
+  cursor: default;
+  min-height: 105px;
 }
 
 .fulfillment-card:hover {
-  border-color: #007bff;
-  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.1);
-}
-
-.fulfillment-card--selected {
-  border: 2px solid #007bff;
-  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.15);
+  background: #F5F5F5;
 }
 
 .fulfillment-card__header {
@@ -627,7 +622,7 @@ product-card .price--top .line-through {
 }
 
 .fulfillment-card__title {
-  font-size: 1rem;
+  font-size: 12px;
   font-weight: 700;
   color: #000;
   margin: 0;
@@ -635,6 +630,7 @@ product-card .price--top .line-through {
 
 .fulfillment-card__selection-indicator {
   flex-shrink: 0;
+  display: none;
 }
 
 .fulfillment-card__info-icon {
@@ -648,14 +644,19 @@ product-card .price--top .line-through {
   gap: 0.25rem;
 }
 
+.fulfillment-card__content p {
+  font-size: 12px;
+  margin: 0;
+}
+
 .fulfillment-card__availability {
-  font-size: 0.875rem;
+  font-size: 12px;
   color: #6c757d;
   margin: 0;
 }
 
 .fulfillment-card__change-link {
-  font-size: 0.875rem;
+  font-size: 12px;
   color: #007bff;
   text-decoration: underline;
   align-self: flex-start;
@@ -666,10 +667,9 @@ product-card .price--top .line-through {
 }
 
 .fulfillment-card__cost {
-  font-size: 0.875rem;
+  font-size: 12px;
   font-weight: 600;
   color: #28a745;
-  margin-top: 0.25rem;
 }
 
 /* Responsive Design */
