@@ -610,10 +610,6 @@ product-card .price--top .line-through {
   min-height: 105px;
 }
 
-.fulfillment-card:hover {
-  background: #F5F5F5;
-}
-
 .fulfillment-card__header {
   display: flex;
   justify-content: space-between;
