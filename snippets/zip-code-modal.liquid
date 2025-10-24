@@ -42,9 +42,9 @@
             <div class="px-8 pt-8 pb-4 text-center">
 
                 <!-- Title and Subtitle -->
-                <h2 class="text-2xl font-semibold text-gray-900 mb-2" data-modal-title>
+                <h3 class="text-2xl font-bold text-gray-900 mb-2" data-modal-title>
                     Your Local Branch
-                </h2>
+                </h3>
 
                 <p class="text-gray-600 leading-relaxed" data-modal-subtitle>
                     {% if modal_context == 'checkout' %}
@@ -59,7 +59,7 @@
             <div class="px-8 pb-4">
                 <form data-zipcode-form class="space-y-4">
                     <div>
-                        <label for="{{ modal_id }}-input" class="block text-sm font-medium text-gray-700 mb-2">
+                        <label for="{{ modal_id }}-input" style="display:none;" class="block text-sm font-medium text-gray-700 mb-2">
                             ZIP Code
                         </label>
                         <input
