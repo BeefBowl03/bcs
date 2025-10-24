@@ -439,11 +439,9 @@
                   <span class="stock-dot stock-dot--normal"></span>
                   <span class="stock-status-text">In stock</span>
                   {%- elsif inventory_level == 'backordered' -%}
-                    <span class="w-2 h-2 bg-gray-500 rounded-full"></span>
-                    <span class="stock-status-text">Out of stock</span>
+                    
                   {%- elsif inventory_level == 'none' -%}
-                    <span class="w-2 h-2 bg-gray-500 rounded-full"></span>
-                    <span class="stock-status-text">Out of stock</span>
+                    
                   {%- else -%}
                   <span class="stock-dot stock-dot--normal"></span>
                   <span class="stock-status-text">In stock</span>
