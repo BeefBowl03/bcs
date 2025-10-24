@@ -13,7 +13,8 @@
       "type": "main-contact",
       "disabled": true,
       "settings": {
-        "show_contact_title": false
+        "show_contact_title": false,
+        "heading_align": "text-center"
       }
     },
     "image-banner": {
@@ -39,7 +40,9 @@
         "heading",
         "text"
       ],
+      "disabled": true,
       "settings": {
+        "url": "",
         "height_mode": "fixed",
         "fixed_height_desktop": 560,
         "fixed_height_mobile": 440,
@@ -48,54 +51,22 @@
         "mob_center_text": true,
         "mobile_stacked": false,
         "color_scheme": "white",
-        "full_width": true
+        "full_width": true,
+        "transparent_content_color": "#ffffff",
+        "tint_color": "#000000",
+        "tint_opacity": 40,
+        "prevent_animation": false
       }
     },
-    "form": {
-      "type": "contact-form",
-      "blocks": {
-        "contact-name-2": {
-          "type": "name",
-          "settings": {
-            "required": true,
-            "half_width": true
-          }
-        },
-        "contact-email-3": {
-          "type": "email",
-          "settings": {
-            "required": true,
-            "half_width": true
-          }
-        },
-        "contact-dropdown-4": {
-          "type": "dropdown",
-          "settings": {
-            "title": "How can we help?",
-            "half_width": false
-          }
-        },
-        "contact-body-5": {
-          "type": "body",
-          "settings": {
-            "required": true,
-            "half_width": false
-          }
-        }
-      },
-      "block_order": [
-        "contact-name-2",
-        "contact-email-3",
-        "contact-dropdown-4",
-        "contact-body-5"
-      ],
+    "custom_liquid_EVd8xa": {
+      "type": "custom-liquid",
+      "name": "Custom HTML/Liquid",
       "settings": {
-        "heading": "Drop us an email",
-        "heading_align": "text-center",
-        "image_position": "top",
-        "color_scheme": "1",
+        "custom_liquid": "<script src=\"https://js.hsforms.net/forms/embed/5332139.js\" defer></script>\n        <div id=\"\" class=\"hs-form-frame\" data-region=\"na1\" data-form-id=\"12abbadb-7e8b-448d-bb0c-6032315c2fab\" data-portal-id=\"5332139\"></div>",
+        "section_height": "default",
         "full_width": false,
-        "button_style": "btn btn--primary"
+        "dividers": "none",
+        "prevent_animation": false
       }
     },
     "newsletter": {
@@ -111,6 +82,7 @@
         "newsletter-text-1": {
           "type": "text",
           "settings": {
+            "text": "<p>Be the first to know about new collections and exclusive offers.</p>",
             "enlarge_text": false
           }
         },
@@ -124,18 +96,22 @@
         "newsletter-text-1",
         "newsletter-form-2"
       ],
+      "disabled": true,
       "settings": {
         "overlay_position": "justify-center",
         "text_align": "text-center",
         "color_scheme": "default",
-        "full_width": true
+        "full_width": true,
+        "transparent_content_color": "#ffffff",
+        "tint_color": "#000000",
+        "tint_opacity": 20
       }
     }
   },
   "order": [
     "main",
     "image-banner",
-    "form",
+    "custom_liquid_EVd8xa",
     "newsletter"
   ]
 }

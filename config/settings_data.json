@@ -274,6 +274,11 @@
           "edit_account_back_link_text": "Back to account",
           "enable_js_api": false
         }
+      },
+      "140237710760941474": {
+        "type": "shopify://apps/persistent-cart/blocks/script_js/4ce05194-341e-4641-aaf4-5a8dad5444cb",
+        "disabled": false,
+        "settings": {}
       }
     }
   },
