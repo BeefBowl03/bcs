@@ -5217,6 +5217,16 @@ body > .os-scrollbar {
   backdrop-filter: none;
 }
 
+#zipcode-modal-entry-input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  font-size: 20px;
+  background: #F5F5F5;
+  font-weight: bold;
+  text-align: center;
+}
+
 .predictive-result span.js-value {
   color: #FFF;
 }
@@ -5838,4 +5848,4 @@ body > .os-scrollbar {
   background-color: #3b82f6;
   color: white;
   text-decoration: none;
-}it 
+}
