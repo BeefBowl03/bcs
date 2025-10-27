@@ -282,6 +282,10 @@
           "enable_js_api": false
         }
       },
+      "140237710760941474": {
+        "type": "shopify://apps/persistent-cart/blocks/script_js/4ce05194-341e-4641-aaf4-5a8dad5444cb",
+        "disabled": false,
+        "settings": {}
       "16881471024131275657": {
         "type": "shopify://apps/searchanise-search-filter/blocks/app-embed/d8f24ada-02b1-458a-bbeb-5bf16d5c921e",
         "disabled": true,
