@@ -99,6 +99,6 @@ export class ErpService {
 
 }
 
-const erpService = ErpService.nonprod();
+const erpService = ErpService.prod();
 
 export default erpService;
