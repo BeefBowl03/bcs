@@ -96,7 +96,7 @@
         "custom_liquid_WWUb7C": {
           "type": "custom-liquid",
           "settings": {
-            "custom_liquid": "<div id=\"BCS-branch-manager\"></div>\n<style>\n.bcs-local:before, .bcs-local:after {content:\"\"; display:table;}\n.bcs-local:after {clear:both;}\n.bcs-local {\n    margin: 20px 0;\n    padding: 20px 0;\n    border-top: 1px solid #EFEFEF;\n    border-bottom: 1px solid #EFEFEF;\n}\n.bcs-local > *:not(strong) {\n    float: left;\n}\n.bcs-local p {\n    margin-bottom: 12px;\n}\n.bcs-local strong {\n    display: block;\n}\n.bcs-local img {\n    width: 100px;\n    height: auto;\n    margin-right: 15px;\n}\n.bcs-local .secondary-nav__cta {\n    margin: 0;\n}\n.complementary-products-section {\n    padding: 0 !important;\n}\n.complementary-products-section product-recommendations h2,\n.complementary-products-section product-recommendations ul {\n    padding-left: 20px;\n    padding-right: 20px;\n}\n.complementary-products-section product-recommendations h2 {\n    padding-top: 20px;\n}\n.complementary-products-section product-recommendations ul {\n    padding-bottom: 20px;\n}\n</style>"
+            "custom_liquid": "<div id=\"BCS-branch-manager\"></div>\n<style>\n.bcs-local:before, .bcs-local:after {content:\"\"; display:table;}\n.bcs-local:after {clear:both;}\n.bcs-local {\n    margin: 20px 0;\n    padding: 20px 0;\n    border-top: 1px solid #EFEFEF;\n    border-bottom: 1px solid #EFEFEF;\n}\n.bcs-local > *:not(strong) {\n    float: left;\n}\n.bcs-local p {\n    margin-bottom: 12px;\n    margin-right: 45px;\n}\n.bcs-local strong {\n    display: block;\n}\n.bcs-local img {\n    width: 100px;\n    height: auto;\n    margin-right: 15px;\n}\n.bcs-local .secondary-nav__cta {\n    margin: 0;\n}\n.complementary-products-section {\n    padding: 0 !important;\n}\n.complementary-products-section product-recommendations h2,\n.complementary-products-section product-recommendations ul {\n    padding-left: 20px;\n    padding-right: 20px;\n}\n.complementary-products-section product-recommendations h2 {\n    padding-top: 20px;\n}\n.complementary-products-section product-recommendations ul {\n    padding-bottom: 20px;\n}\n</style>"
           }
         },
         "complementary_feenWr": {
@@ -207,7 +207,7 @@
         "title": "Featured Products",
         "heading_align": "text-start",
         "show_view_all": true,
-        "collection": "test-relays",
+        "collection": "frontpage",
         "layout": "carousel",
         "card_size_mobile": "small",
         "card_size": "small",

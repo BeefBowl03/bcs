@@ -85,6 +85,7 @@
     "inventory_threshold_low": 2,
     "inventory_threshold_very_low": 1,
     "inventory_show_notice": "always",
+    "hide_no_stock_backordered": true,
     "inventory_show_count": "always",
     "in_stock_text_color": "#168935",
     "no_stock_text_color": "#b40c1c",
@@ -105,7 +106,7 @@
     "predictive_search_limit": 5,
     "predictive_search_show_vendor": true,
     "predictive_search_show_price": true,
-    "predictive_search_include_skus": false,
+    "predictive_search_include_skus": true,
     "search_input_placeholder_1": "Search by product, category, or keyword",
     "search_input_placeholder_2": "",
     "search_input_placeholder_3": "",
@@ -132,6 +133,18 @@
     "business_phone_number_formatted": "(214) 390-2201",
     "heading_type_scale": "1.3",
     "business_phone_number_show_in_header": true,
+    "sections": {
+      "main-register": {
+        "type": "main-register",
+        "settings": {}
+      },
+      "main-login": {
+        "type": "main-login",
+        "settings": {
+          "enable_shop_login_button": false
+        }
+      }
+    },
     "content_for_index": [],
     "blocks": {
       "14082181514032464150": {
@@ -252,11 +265,6 @@
           "greeting_message": "Hello - we're happy you're here! How can we help you find what you're looking for today?"
         }
       },
-      "14479319785270113485": {
-        "type": "shopify://apps/zapiet-pickup-delivery/blocks/app-embed/5599aff0-8af1-473a-a372-ecd72a32b4d5",
-        "disabled": true,
-        "settings": {}
-      },
       "5017882195547572635": {
         "type": "shopify://apps/sc-easy-redirects/blocks/app/be3f8dbd-5d43-46b4-ba43-2d65046054c2",
         "disabled": false,
@@ -272,6 +280,41 @@
           "edit_account_heading": "Edit account",
           "edit_account_back_link_text": "Back to account",
           "enable_js_api": false
+        }
+      },
+      "16881471024131275657": {
+        "type": "shopify://apps/searchanise-search-filter/blocks/app-embed/d8f24ada-02b1-458a-bbeb-5bf16d5c921e",
+        "disabled": true,
+        "settings": {}
+      },
+      "6245747486017935503": {
+        "type": "shopify://apps/cartsaver-persistent-cart/blocks/app-embed/6490a88d-cc4d-40ba-b3e8-b7721dcf8d8e",
+        "disabled": true,
+        "settings": {}
+      },
+      "3703718642129649661": {
+        "type": "shopify://apps/casper-cart-sync/blocks/cross-device-cart/3e8e9213-3920-4806-a1c5-772d07bb1e4e",
+        "disabled": true,
+        "settings": {
+          "reload": true,
+          "not_replace_with_empty": false,
+          "clear_after_logout": false
+        }
+      },
+      "150511111351304098": {
+        "type": "shopify://apps/arco-cart-sync/blocks/cart-sync/dc1aadb6-0c8f-4c4b-b6e9-49b655c0b3ad",
+        "disabled": false,
+        "settings": {
+          "enable_sync": true,
+          "sync_frequency": "fast"
+        }
+      },
+      "9305901301634205573": {
+        "type": "shopify://apps/firecart/blocks/firecart/0602273e-dcaf-4351-87e2-9b7ab0328598",
+        "disabled": true,
+        "settings": {
+          "reload_on_sync": true,
+          "logout_behavior": "default"
         }
       }
     }

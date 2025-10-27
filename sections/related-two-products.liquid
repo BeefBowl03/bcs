@@ -8,6 +8,9 @@
     {% assign recommendations = recommendations.products | slice: 0, 2 %}
 
     {% for product in recommendations %}
+      {%- comment %}<locksmith:8665>{% endcomment -%}
+        {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+      {%- comment %}</locksmith:8665>{% endcomment -%}
       <div class="related-two-products_item">
         <div class="related-two-products_image">
           <a href="{{ product.url }}">

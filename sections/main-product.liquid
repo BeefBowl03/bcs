@@ -217,7 +217,7 @@
                       &nbsp;|&nbsp;
                     {%- endif -%}
                     <span>{{ 'products.product.sku' | t }}</span>
-                    <span class="product-sku__value">{{ current_variant.sku }}</span>
+                    <span class="product-sku__value">{{ product.metafields.custom.supplier-part-number }}</span>
                   </span>
                 {%- endif -%}
 
@@ -272,9 +272,9 @@
                 {% endif %}
               </h1>
 
-              {%- if product.metafields.custom.main_description != blank -%}
+              {%- if product.metafields.custom.short-desc != blank -%}
                 <div class="product-main-description text-bold">
-                  <strong>{{ product.metafields.custom.main_description }}</strong>
+                  <strong>{{ product.metafields.custom.short-desc }}</strong>
                 </div>
               {% endif %}
             </div>
@@ -332,9 +332,6 @@
                         </span>
                       {%- endif -%}
                     </div>
-                    <div class="price__label">
-                      <span class="price__member-label">// Member Price</span>
-                    </div>
                   </div>
                 {%- else -%}
                   {%- comment -%} Non-logged in customer - show retail pricing with sign-in button {%- endcomment -%}
@@ -360,7 +357,7 @@
                     </div>
                     <div class="price__signin">
                       <a href="/account/login" class="btn btn--outline btn--member-signin">
-                        Sign In for Member Pricing
+                        Login for your best price
                       </a>
                     </div>
                   </div>
@@ -419,7 +416,7 @@
             {%- endunless -%}
 
             {%- if block.settings.show_backorder_text -%}
-              <div class="my-6 first:mt-0 last:mb-0">
+              <div class="my-6 first:mt-0 last:mb-0" style="display:none !important;">
                 {% render 'backorder', product: product, variant: current_variant %}
               </div>
             {%- endif -%}
@@ -433,16 +430,22 @@
             <div class="fulfillment-options">
               <!-- Local Availability Section -->
               <div class="fulfillment-section">
-                <h3 class="fulfillment-section__title">Local Availability (
-                  {% for availability in product.selected_or_first_available_variant.store_availabilities %}
-                    {% if availability.available %}
-                      -{{ availability.location.name }}
-                    {% endif %}
-                  {% endfor %}
-                  )</h3>
+                <h3 class="fulfillment-section__title">Local Availability</h3>
                 <div class="fulfillment-section__stock-status">
+                  {%- if inventory_level == 'very_low' -%}
                   <span class="stock-dot stock-dot--normal"></span>
-                  <span class="stock-status-text">{% if product.selected_or_first_available_variant.available %} In Stock {% else %} Out of stock {% endif %}                  </span>
+                  <span class="stock-status-text">In stock</span>
+                  {%- elsif inventory_level == 'low' -%}
+                  <span class="stock-dot stock-dot--normal"></span>
+                  <span class="stock-status-text">In stock</span>
+                  {%- elsif inventory_level == 'backordered' -%}
+                    
+                  {%- elsif inventory_level == 'none' -%}
+                    
+                  {%- else -%}
+                  <span class="stock-dot stock-dot--normal"></span>
+                  <span class="stock-status-text">In stock</span>
+                  {%- endif -%}
                 </div>
 
                 {% render 'product-detail-instore-pickup-card' %}
@@ -451,21 +454,29 @@
 
               <!-- Delivery Options Section -->
               <div class="fulfillment-section">
-                <h3 class="fulfillment-section__title">Delivery options</h3>
+                <h3 class="fulfillment-section__title">Delivery</h3>
                 <div class="fulfillment-section__stock-status">
+                  {%- if inventory_level == 'very_low' -%}
                   <span class="stock-dot stock-dot--normal"></span>
                   <span class="stock-status-text">In stock ({{ total }} units)</span>
+                  {%- elsif inventory_level == 'low' -%}
+                  <span class="stock-dot stock-dot--normal"></span>
+                  <span class="stock-status-text">In stock ({{ total }} units)</span>
+                  {%- elsif inventory_level == 'backordered' -%}
+                    <span class="w-2 h-2 bg-gray-500 rounded-full"></span>
+                    <span class="stock-status-text">Out of stock</span>
+                  {%- elsif inventory_level == 'none' -%}
+                    <span class="w-2 h-2 bg-gray-500 rounded-full"></span>
+                    <span class="stock-status-text">Out of stock</span>
+                  {%- else -%}
+                  <span class="stock-dot stock-dot--normal"></span>
+                  <span class="stock-status-text">In stock ({{ total }} units)</span>
+                  {%- endif -%}
                 </div>
                 
-                <div class="fulfillment-card">
+                <div class="fulfillment-card" id="shipToStore" style="display:none;">
                   <div class="fulfillment-card__header">
                     <h4 class="fulfillment-card__title">Ship to Store</h4>
-                    <div class="fulfillment-card__info-icon">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <circle cx="8" cy="8" r="7" stroke="#6c757d" stroke-width="1.5"/>
-                        <path d="M8 4v4M8 12h.01" stroke="#6c757d" stroke-width="1.5" stroke-linecap="round"/>
-                      </svg>
-                    </div>
                   </div>
                   <div class="fulfillment-card__content">
                     <p class="fulfillment-card__availability">Get it as soon as Wednesday 10/15</p>
@@ -476,12 +487,6 @@
                 <div class="fulfillment-card">
                   <div class="fulfillment-card__header">
                     <h4 class="fulfillment-card__title">Delivery</h4>
-                    <div class="fulfillment-card__info-icon">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <circle cx="8" cy="8" r="7" stroke="#6c757d" stroke-width="1.5"/>
-                        <path d="M8 4v4M8 12h.01" stroke="#6c757d" stroke-width="1.5" stroke-linecap="round"/>
-                      </svg>
-                    </div>
                   </div>
                   <div class="fulfillment-card__content">
                     <p class="fulfillment-card__availability">Usually ships next day</p>
@@ -899,7 +904,7 @@
             {%- if variant_labels != blank -%}
               <variant-label
                 class="block product-info__block product-info__block--sm"
-                data-current-variant-id="{{ current_variant.id }}"
+                data-current-variant-id="{{ current_variant.id }}" style="display:none;"
               >
                 {{ variant_labels }}
               </variant-label>

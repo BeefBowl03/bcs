@@ -93,6 +93,19 @@
               if settings.prod_card_image_ratio == 'shortest'
                 assign image_ratio = 0
                 for item in search.results
+                  comment
+                    <locksmith:9c09> Code added automatically by the Locksmith app. Do not modify or remove.
+                  endcomment
+                  capture var
+                    render 'locksmith-variables', scope: 'subject', subject: item, subject_parent: search, variable: 'transparent'
+                  endcapture
+                  if var == "true"
+                  else
+                    continue
+                  endif
+                  comment
+                    </locksmith:9c09> End Locksmith code block.
+                  endcomment
                   if item.object_type == 'product'
                     if item.featured_media.preview_image.aspect_ratio > image_ratio
                       assign image_ratio = item.featured_media.preview_image.aspect_ratio
@@ -106,6 +119,19 @@
               elsif settings.prod_card_image_ratio == 'tallest'
                 assign image_ratio = 99
                 for item in search.results
+                  comment
+                    <locksmith:5b97> Code added automatically by the Locksmith app. Do not modify or remove.
+                  endcomment
+                  capture var
+                    render 'locksmith-variables', scope: 'subject', subject: item, subject_parent: search, variable: 'transparent'
+                  endcapture
+                  if var == "true"
+                  else
+                    continue
+                  endif
+                  comment
+                    </locksmith:5b97> End Locksmith code block.
+                  endcomment
                   if item.object_type == 'product'
                     if item.featured_media.preview_image.aspect_ratio < image_ratio
                       assign image_ratio = item.featured_media.preview_image.aspect_ratio
@@ -124,6 +150,9 @@
                 data-filters-open-classes="grid mb-8 md:mb-12 {{ grid_classes_filters_open }} gap-x-theme {% if settings.card_contain %}gap-y-5 md:gap-y-8{% else %}gap-y-10{% endif %}"
                 data-filters-closed-classes="grid mb-8 md:mb-12 {{ grid_classes_filters_closed }} gap-x-theme {% if settings.card_contain %}gap-y-5 md:gap-y-8{% else %}gap-y-10{% endif %}" role="list">
               {%- for item in search.results -%}
+                {%- comment %}<locksmith:e6c3>{% endcomment -%}
+                  {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: item, subject_parent: search, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                {%- comment %}</locksmith:e6c3>{% endcomment -%}
                 <li class="js-pagination-result">
                   {%- case item.object_type -%}
                     {%- when 'product' -%}

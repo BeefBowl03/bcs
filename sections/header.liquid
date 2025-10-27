@@ -172,7 +172,13 @@
           <div class="main-menu__content has-motion {% if section.settings.quicklinks_menu == blank and section.settings.cta_show == false and section.settings.menu_center %}justify-center{% else %}justify-center{% endif %}">
             <nav aria-label="{{ 'accessibility.main_navigation' | t }}">
               <ul class="main-nav{% if section.settings.quicklinks_menu == blank and section.settings.cta_show == false and section.settings.menu_center %} justify-center{% endif %}">
+                {%- comment %}<locksmith:4b62>{% endcomment -%}
+                  {%- assign locksmith_93d2_forloop__size = 0 %}{%- for link in section.settings.menu.links -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: section.settings.menu, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_93d2_forloop__size = locksmith_93d2_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_93d2_forloop__index = nil -%}
+                {%- comment %}</locksmith:4b62>{% endcomment -%}
                 {%- for link in section.settings.menu.links -%}
+                  {%- comment %}<locksmith:857c>{% endcomment -%}
+                    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: section.settings.menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_93d2_forloop__index == nil %}{% assign locksmith_93d2_forloop__index = 1 %}{% assign locksmith_93d2_forloop__index0 = 0 %}{% else %}{% assign locksmith_93d2_forloop__index = locksmith_93d2_forloop__index | plus: 1 %}{% assign locksmith_93d2_forloop__index0 = locksmith_93d2_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_93d2_forloop__index == 1 %}{% assign locksmith_93d2_forloop__first = true %}{% else %}{% assign locksmith_93d2_forloop__first = false %}{% endif %}{% if locksmith_93d2_forloop__index == locksmith_93d2_forloop__size %}{% assign locksmith_93d2_forloop__last = true %}{% else %}{% assign locksmith_93d2_forloop__last = false %}{% endif %}{% assign locksmith_93d2_forloop__rindex = locksmith_93d2_forloop__size | minus: locksmith_93d2_forloop__index | minus: 1 %}{% assign locksmith_93d2_forloop__rindex0 = locksmith_93d2_forloop__size | minus: locksmith_93d2_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
+                  {%- comment %}</locksmith:857c>{% endcomment -%}
                   {%- assign link_title_downcase = link.title | downcase -%}
                   <li>
                     {%- if link.links == blank -%}
@@ -214,6 +220,19 @@
                           else
                             assign has_grandchildren_menus = false
                             for child_link in link.links
+                              comment
+                                <locksmith:6edc> Code added automatically by the Locksmith app. Do not modify or remove.
+                              endcomment
+                              capture var
+                                render 'locksmith-variables', scope: 'subject', subject: child_link, subject_parent: link, variable: 'transparent'
+                              endcapture
+                              if var == "true"
+                              else
+                                continue
+                              endif
+                              comment
+                                </locksmith:6edc> End Locksmith code block.
+                              endcomment
                               if child_link.links != blank
                                 assign has_grandchildren_menus = true
                                 break
@@ -288,7 +307,13 @@
                                 </a>
                               </li>
 
+                              {%- comment %}<locksmith:859f>{% endcomment -%}
+                                {%- assign locksmith_fb0f_forloop__size = 0 %}{%- for child_link in link.links -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: child_link, subject_parent: link, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_fb0f_forloop__size = locksmith_fb0f_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_fb0f_forloop__index = nil -%}
+                              {%- comment %}</locksmith:859f>{% endcomment -%}
                               {%- for child_link in link.links -%}
+                                {%- comment %}<locksmith:173a>{% endcomment -%}
+                                  {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: child_link, subject_parent: link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_fb0f_forloop__index == nil %}{% assign locksmith_fb0f_forloop__index = 1 %}{% assign locksmith_fb0f_forloop__index0 = 0 %}{% else %}{% assign locksmith_fb0f_forloop__index = locksmith_fb0f_forloop__index | plus: 1 %}{% assign locksmith_fb0f_forloop__index0 = locksmith_fb0f_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_fb0f_forloop__index == 1 %}{% assign locksmith_fb0f_forloop__first = true %}{% else %}{% assign locksmith_fb0f_forloop__first = false %}{% endif %}{% if locksmith_fb0f_forloop__index == locksmith_fb0f_forloop__size %}{% assign locksmith_fb0f_forloop__last = true %}{% else %}{% assign locksmith_fb0f_forloop__last = false %}{% endif %}{% assign locksmith_fb0f_forloop__rindex = locksmith_fb0f_forloop__size | minus: locksmith_fb0f_forloop__index | minus: 1 %}{% assign locksmith_fb0f_forloop__rindex0 = locksmith_fb0f_forloop__size | minus: locksmith_fb0f_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
+                                {%- comment %}</locksmith:173a>{% endcomment -%}
                                 {%- liquid
                                   assign child_link_title_downcase = child_link.title | downcase
                                   assign collection_image = false
@@ -345,7 +370,7 @@
                                           </div>
                                         {%- endif -%}
                                       {%- endif -%}
-                                      <a class="main-nav__item child-nav__item{% if mega_nav and mega_nav_has_columns and mega_nav.settings.show_underline == false %} nav__item--no-underline{% endif %}{% if has_grandchildren_menus and mega_nav.type == "pills" %} md:flex md:items-center md:nav-pb-6{% endif %}{% if mega_nav.type == "sidebar" and forloop.first %} is-visible{% endif %}{% unless collection_image %}{% if mega_nav.type == "sidebar" %} js-sidebar-hover{% endif %}{% endunless %}"
+                                      <a class="main-nav__item child-nav__item{% if mega_nav and mega_nav_has_columns and mega_nav.settings.show_underline == false %} nav__item--no-underline{% endif %}{% if has_grandchildren_menus and mega_nav.type == "pills" %} md:flex md:items-center md:nav-pb-6{% endif %}{% if mega_nav.type == "sidebar" and locksmith_fb0f_forloop__first %} is-visible{% endif %}{% unless collection_image %}{% if mega_nav.type == "sidebar" %} js-sidebar-hover{% endif %}{% endunless %}"
                                          href="{{ child_link.url }}"{% if child_link.current %} aria-current="page"{% endif %}>
                                         {{- child_link.title | escape -}}
                                         {% if has_grandchildren_menus and mega_nav.type == "pills" %}
@@ -358,7 +383,7 @@
                                   {%- else -%}
                                     <nav-menu {% if mega_nav %}class="js-mega-nav"{% endif %}>
                                       <details open>
-                                        <summary class="child-nav__item--toggle main-nav__item--toggle relative{% if mega_nav %} js-no-toggle-md{% if mega_nav_has_columns and mega_nav.settings.show_underline == false %} nav__item--no-underline{% endif %}{% if mega_nav.type == "sidebar" %} js-sidebar-hover{% if forloop.first %} is-visible{% endif %}{% endif %}{% endif %}">
+                                        <summary class="child-nav__item--toggle main-nav__item--toggle relative{% if mega_nav %} js-no-toggle-md{% if mega_nav_has_columns and mega_nav.settings.show_underline == false %} nav__item--no-underline{% endif %}{% if mega_nav.type == "sidebar" %} js-sidebar-hover{% if locksmith_fb0f_forloop__first %} is-visible{% endif %}{% endif %}{% endif %}">
                                           <div class="main-nav__item-content{% if mega_nav.settings.collection_images != 'none' %} child-nav__collection-image w-full{% endif %}">
                                             {%- if collection_image -%}
                                               {%- liquid
@@ -409,6 +434,19 @@
                                             assign image_grid_classes = ""
                                             if mega_nav.type == "sidebar"
                                               for grandchild_link in child_link.links
+                                                comment
+                                                  <locksmith:b4f0> Code added automatically by the Locksmith app. Do not modify or remove.
+                                                endcomment
+                                                capture var
+                                                  render 'locksmith-variables', scope: 'subject', subject: grandchild_link, subject_parent: child_link, variable: 'transparent'
+                                                endcapture
+                                                if var == "true"
+                                                else
+                                                  continue
+                                                endif
+                                                comment
+                                                  </locksmith:b4f0> End Locksmith code block.
+                                                endcomment
                                                 if mega_nav.settings.show_collection_images and grandchild_link.type == 'collection_link'
                                                   assign image_grid_classes = "main-nav__grandchild-grid grid grid-cols-2 gap-theme"
                                                   break
@@ -422,6 +460,9 @@
 
                                           <ul class="main-nav__grandchild has-motion{% if image_grid_classes %} {{ image_grid_classes }}{% endif %}{% if grandchild_nav_classes %} {{ grandchild_nav_classes }}{% endif %}" role="list"{% if badge_colors %} style="{{ badge_colors }}"{% endif %}>
                                             {%- for grandchild_link in child_link.links -%}
+                                              {%- comment %}<locksmith:f58b>{% endcomment -%}
+                                                {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: grandchild_link, subject_parent: child_link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                                              {%- comment %}</locksmith:f58b>{% endcomment -%}
                                               <li>
                                                 {%- assign grandchild_link_title_downcase = grandchild_link.title | downcase -%}
                                                 <a class="grandchild-nav__item main-nav__item relative{% if featured_links contains grandchild_link_title_downcase %} main-nav__link--featured{% endif %}" href="{{ grandchild_link.url }}"{% if grandchild_link.current %} aria-current="page"{% endif %}>
@@ -639,14 +680,20 @@
             {%- if section.settings.quicklinks_menu != blank or section.settings.cta_show -%}
               <nav aria-label="{{ 'accessibility.secondary_navigation' | t }}" class="secondary-nav-container">
                 <ul class="secondary-nav" role="list">
+                  {%- comment %}<locksmith:1e1c>{% endcomment -%}
+                    {%- assign locksmith_ffa7_forloop__size = 0 %}{% for link in section.settings.quicklinks_menu.links %}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: section.settings.quicklinks_menu, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_ffa7_forloop__size = locksmith_ffa7_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_ffa7_forloop__index = nil -%}
+                  {%- comment %}</locksmith:1e1c>{% endcomment -%}
                   {% for link in section.settings.quicklinks_menu.links %}
+                    {%- comment %}<locksmith:a7ac>{% endcomment -%}
+                      {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: section.settings.quicklinks_menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_ffa7_forloop__index == nil %}{% assign locksmith_ffa7_forloop__index = 1 %}{% assign locksmith_ffa7_forloop__index0 = 0 %}{% else %}{% assign locksmith_ffa7_forloop__index = locksmith_ffa7_forloop__index | plus: 1 %}{% assign locksmith_ffa7_forloop__index0 = locksmith_ffa7_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_ffa7_forloop__index == 1 %}{% assign locksmith_ffa7_forloop__first = true %}{% else %}{% assign locksmith_ffa7_forloop__first = false %}{% endif %}{% if locksmith_ffa7_forloop__index == locksmith_ffa7_forloop__size %}{% assign locksmith_ffa7_forloop__last = true %}{% else %}{% assign locksmith_ffa7_forloop__last = false %}{% endif %}{% assign locksmith_ffa7_forloop__rindex = locksmith_ffa7_forloop__size | minus: locksmith_ffa7_forloop__index | minus: 1 %}{% assign locksmith_ffa7_forloop__rindex0 = locksmith_ffa7_forloop__size | minus: locksmith_ffa7_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
+                    {%- comment %}</locksmith:a7ac>{% endcomment -%}
                     <li>
                       <a class="secondary-nav__item" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>
                         {{- link.title | escape -}}
                       </a>
                     </li>
                     {%- liquid
-                      if forloop.index == 4
+                      if locksmith_ffa7_forloop__index == 4
                         break
                       endif
                     -%}

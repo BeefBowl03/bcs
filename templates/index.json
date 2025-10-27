@@ -13,7 +13,7 @@
       "type": "custom-liquid",
       "name": "Custom HTML/Liquid",
       "settings": {
-        "custom_liquid": "<div class=\"gallery grid sm:grid-cols-1 lg:grid-cols-3 no-gap\"><div class=\"hover-slide-block\"><a href=\"#\" class=\"\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero1.png\"><span><strong>Local Presence <small>▼</small></strong><ul><li>Inventory</li><li>Technical Support</li><li>Technical Solutions</li><li>Training &amp; Events</li><li>Returns</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero2.png\"><span><strong>National Footprint <small>▼</small></strong><ul><li>15 US Locations</li><li>Inventory In Stock</li><li>Large Distribution Network</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero3.png\"><span><strong>Expert Solutions <small>▼</small></strong><ul><li>Job Walks</li><li>Take Offs</li><li>Estimating</li><li>Programming</li><li>Panel Fabrication</li></ul></span></a></div></div>\n<div class=\"bc-text-bar\"><h3>15 US LOCATIONS &nbsp; | &nbsp; 300+ SUPPLIERS &nbsp; | &nbsp;  1 MILLION+ PARTS &nbsp; | &nbsp; FREE SHIPPING ON ORDERS OVER $495 </h3></div>",
+        "custom_liquid": "<div class=\"gallery grid sm:grid-cols-1 lg:grid-cols-3 no-gap\"><div class=\"hover-slide-block\"><a href=\"#\" class=\"\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero1.png\"><span><strong>Local Presence <small>▼</small></strong><ul><li>Inventory</li><li>Technical Support</li><li>Technical Solutions</li><li>Training &amp; Events</li><li>Returns</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero2.png\"><span><strong>National Footprint <small>▼</small></strong><ul><li>15 US Locations</li><li>Inventory In Stock</li><li>Large Distribution Network</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero3.png\"><span><strong>Expert Solutions <small>▼</small></strong><ul><li>Job Walks</li><li>Take Offs</li><li>Estimating</li><li>Programming</li><li>Panel Fabrication</li></ul></span></a></div></div>\n<div class=\"bc-text-bar\"><h3>15 US LOCATIONS &nbsp; | &nbsp; 300+ SUPPLIERS &nbsp; | &nbsp;  1 MILLION+ PARTS </h3></div>",
         "section_height": "default",
         "full_width": false,
         "dividers": "none",
@@ -26,7 +26,7 @@
         "title": "Top Selling Products",
         "heading_align": "text-start",
         "show_view_all": false,
-        "collection": "test-relays",
+        "collection": "frontpage",
         "layout": "carousel",
         "card_size_mobile": "small",
         "card_size": "small",
@@ -46,7 +46,7 @@
       "type": "custom-liquid",
       "name": "Custom HTML/Liquid",
       "settings": {
-        "custom_liquid": "<div class=\"section-header\">\n<h2 class=\"h4\">Featured Partners</h2>\n</div>\n<div class=\"gallery grid sm:grid-cols-1 lg:grid-cols-1\">\n<div class=\"bcs-feature\">\n<a href=\"/search?q=honeywell\"><img src=\"https://7rn2gx-vx.myshopify.com/cdn/shop/files/feature-honeywell.jpg?v=1757938080&width=2400\" style=\"margin-bottom:25px;\" /></a>\n</div>\n</div>\n<div class=\"gallery grid sm:grid-cols-2 lg:grid-cols-2\">\n<div class=\"bcs-feature\">\n<a href=\"/search?q=functional\"><img src=\"https://7rn2gx-vx.myshopify.com/cdn/shop/files/feature-functional.jpg?v=1757939015&width=1000\" /></a>\n</div>\n<div class=\"bcs-feature\">\n<a href=\"/search?q=belimo\"><img src=\"https://7rn2gx-vx.myshopify.com/cdn/shop/files/feature-belimo.jpg?v=1757939026&width=1000\" /></a>\n</div>\n</div>",
+        "custom_liquid": "<div class=\"section-header\">\n<h2 class=\"h4\">Featured Partners</h2>\n</div>\n<div class=\"gallery grid sm:grid-cols-1 lg:grid-cols-1\">\n<div class=\"bcs-feature\">\n<a href=\"/pages/search-results-page?rb_vendor=Honeywell\"><img src=\"https://7rn2gx-vx.myshopify.com/cdn/shop/files/feature-honeywell.jpg?v=1757938080&width=2400\" style=\"margin-bottom:25px;\" /></a>\n</div>\n</div>\n<div class=\"gallery grid sm:grid-cols-2 lg:grid-cols-2\">\n<div class=\"bcs-feature\">\n<a href=\"/pages/search-results-page?rb_vendor=Functional%20Devices\"><img src=\"https://7rn2gx-vx.myshopify.com/cdn/shop/files/feature-functional.jpg?v=1757939015&width=1000\" /></a>\n</div>\n<div class=\"bcs-feature\">\n<a href=\"/pages/search-results-page?rb_vendor=Belimo\"><img src=\"https://7rn2gx-vx.myshopify.com/cdn/shop/files/feature-belimo.jpg?v=1757939026&width=1000\" /></a>\n</div>\n</div>",
         "section_height": "default",
         "full_width": false,
         "dividers": "none",
@@ -60,7 +60,7 @@
           "type": "media",
           "settings": {
             "image": "shopify://shop_images/brands-content-block-1560x1516.png",
-            "link_url": "/pages/brands",
+            "link_url": "/pages/search-results-page",
             "columns": 2,
             "rows": 2,
             "line1_text": "",
@@ -164,7 +164,7 @@
         "media_9JGqEf"
       ],
       "settings": {
-        "title": "Section Headline",
+        "title": "About Us",
         "heading_align": "text-start",
         "button_label": "",
         "button_link": "",
