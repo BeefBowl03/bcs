@@ -142,6 +142,19 @@
       if settings.show_new_label_collection
         assign collection_handles = settings.new_label_collections | map: 'handle'
         for collection in product.collections
+          comment
+            <locksmith:a7a9> Code added automatically by the Locksmith app. Do not modify or remove.
+          endcomment
+          capture var
+            render 'locksmith-variables', scope: 'subject', subject: collection, subject_parent: product, variable: 'transparent'
+          endcapture
+          if var == "true"
+          else
+            continue
+          endif
+          comment
+            </locksmith:a7a9> End Locksmith code block.
+          endcomment
           if collection_handles contains collection.handle
             assign new_label_text = 'products.product.new' | t
             assign showing_new_label = true

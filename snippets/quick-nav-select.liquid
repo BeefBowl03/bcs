@@ -22,6 +22,9 @@
 -%}
 {%- capture options -%}
   {%- for link in menu.links -%}
+    {%- comment %}<locksmith:d65b>{% endcomment -%}
+      {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+    {%- comment %}</locksmith:d65b>{% endcomment -%}
     {%- assign image_object = null -%}
     {%- if level == 1 -%}
       {%- liquid
@@ -72,6 +75,9 @@
       {%- assign counter = counter | plus: 1 -%}
     {%- else -%}
       {%- for child_link in link.links -%}
+        {%- comment %}<locksmith:bd3b>{% endcomment -%}
+          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: child_link, subject_parent: link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+        {%- comment %}</locksmith:bd3b>{% endcomment -%}
         {%- liquid
           if child_link.type == "collection_link" or child_link.url == "/collections/all"
             assign is_collection = true
@@ -121,6 +127,9 @@
           {%- assign counter = counter | plus: 1 -%}
         {%- elsif level == 3 %}
           {%- for grandchild_link in child_link.links -%}
+            {%- comment %}<locksmith:7526>{% endcomment -%}
+              {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: grandchild_link, subject_parent: child_link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+            {%- comment %}</locksmith:7526>{% endcomment -%}
             {%- liquid
               if grandchild_link.type == "collection_link" or grandchild_link.url == "/collections/all"
                 assign is_collection = true

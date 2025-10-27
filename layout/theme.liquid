@@ -1,3 +1,7 @@
+{%- comment %}<locksmith:9770>{% endcomment -%}
+  {%- include 'locksmith' -%}
+{%- comment %}</locksmith:9770>{% endcomment -%}
+
 {%- liquid
     assign rtl = false
     assign rtl_iso_codes = 'ar,arc,dv,fa,ha,he,khw,ks,ku,ps,ur,yi' | split: ','
@@ -21,6 +25,7 @@
 <!doctype html>
 <html class="no-js" lang="{{ request.locale.iso_code }}" dir="{% if rtl %}rtl{% else %}ltr{% endif %}">
 <head>
+    {{ locksmith_initializations }}
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],

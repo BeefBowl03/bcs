@@ -26,7 +26,7 @@
         "title": "Top Selling Products",
         "heading_align": "text-start",
         "show_view_all": false,
-        "collection": "test-relays",
+        "collection": "frontpage",
         "layout": "carousel",
         "card_size_mobile": "small",
         "card_size": "small",
@@ -60,7 +60,7 @@
           "type": "media",
           "settings": {
             "image": "shopify://shop_images/brands-content-block-1560x1516.png",
-            "link_url": "/pages/brands",
+            "link_url": "/pages/search-results-page",
             "columns": 2,
             "rows": 2,
             "line1_text": "",
