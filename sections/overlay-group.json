@@ -169,6 +169,39 @@
         "tint_opacity": 60
       }
     },
+    "pop_up_h7KJPT": {
+      "type": "pop-up",
+      "blocks": {
+        "image_9HyQgW": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/pop_up.png",
+            "image_position_desktop": "top",
+            "image_position_mobile": "top"
+          }
+        }
+      },
+      "block_order": [
+        "image_9HyQgW"
+      ],
+      "name": "Pop-up",
+      "settings": {
+        "trigger": "delay",
+        "delay": 1,
+        "show_to_guests_only": false,
+        "show_on_mobile": true,
+        "dismiss_days": 0,
+        "position": "justify-center items-center",
+        "text_align": "text-center",
+        "padding": "large",
+        "shrink_width": false,
+        "heading_color": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "bg_color": "rgba(0,0,0,0)",
+        "bg_grad": "",
+        "tint_opacity": 60
+      }
+    },
     "hubspot_feedback_drawer_DBewjX": {
       "type": "hubspot-feedback-drawer",
       "name": "HubSpot Feedback Drawer",
@@ -210,13 +243,21 @@
         "desktop_base_top": 490,
         "desktop_stack_spacing": 124
       }
+    },
+    "176187449781a2edb7": {
+      "type": "apps",
+      "settings": {
+        "full_width": false
+      }
     }
   },
   "order": [
     "cart-drawer",
     "product-compare",
     "popup",
+    "pop_up_h7KJPT",
     "hubspot_feedback_drawer_DBewjX",
-    "hubspot_contact_us_drawer_fQYDjg"
+    "hubspot_contact_us_drawer_fQYDjg",
+    "176187449781a2edb7"
   ]
 }

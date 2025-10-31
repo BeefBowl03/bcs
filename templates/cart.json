@@ -33,9 +33,16 @@
         "show_shipping_calculator": false,
         "shipping_calculator_default_country": "United States"
       }
+    },
+    "17617960095691b203": {
+      "type": "apps",
+      "settings": {
+        "full_width": false
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "17617960095691b203"
   ]
 }

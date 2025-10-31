@@ -81,8 +81,8 @@
             "button_icon_html": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M23 17V22.5C23 22.7761 22.7761 23 22.5 23H1.5C1.22386 23 1 22.7761 1 22.5V17\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"></path><path d=\"M12 1V16M12 16L6 10M12 16L18 10\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
             "trigger_button_text": "Save to a List",
             "modal_title_text": "Save Product",
-            "create_new_section_text": "Create new",
-            "create_new_placeholder_text": "My new list",
+            "create_new_section_text": "Create a new saved product list!",
+            "create_new_placeholder_text": "Add a name for your new list. (e.g., Data Center Project 1)",
             "existing_section_text": "Save to existing",
             "create_new_text": "Save",
             "view_all_text": "View all",
@@ -162,38 +162,25 @@
             "text": "{{ product.description }}"
           }
         },
-        "custom-features-benefits": {
-          "type": "custom-features-benefits",
+        "custom_liquid_DnkaTg": {
+          "type": "custom-liquid",
+          "name": "Product Specs",
           "settings": {
-            "icon": "none",
-            "open": false
+            "custom_liquid": "{% if product.metafields.custom != blank %}\n  <div class=\"product-metafield-table product-details\">\n    <h2 class=\"font-bold text-black text-4x1 mb-3 text-left\">Product Specifications</h2>\n    <table class=\"metafields-table\">\n      <thead>\n        <tr>\n          <th style=\"min-width:200px;\">Name</th>\n          <th>Value</th>\n        </tr>\n      </thead>\n      <tbody>\n        {% for metafield in product.metafields.custom %}\n          <tr class=\"{{ metafield[0] | replace: '_', ' ' | lowercase }}\">\n            <td style=\"min-width:200px;\">\n              {% assign cleaned_metafield_value = metafield[0] | replace: '-', ' ' | capitalize %}\n              {% if cleaned_metafield_value == 'Display link 1' %}\n                Data Sheet\n              {% elsif cleaned_metafield_value == 'Display link 2' %}\n                Installation Guide\n              {% else %}\n                {{ cleaned_metafield_value }}\n              {% endif %}\n            </td>\n            <td>\n              {% assign metafield_value = metafield[1] %}\n              {% case metafield_value.type %}\n                {% when 'single_line_text_field' %}\n                  {% if cleaned_metafield_value == 'Display link 1' %}\n                      <a href=\"{{ metafield_value.value }}\" target=\"_blank\" class=\"btn btn--primary\">Download PDF</a>\n                      {% elsif cleaned_metafield_value == 'Display link 2' %}\n                       <a href=\"{{ metafield_value.value }}\" target=\"_blank\" class=\"btn btn--primary\">Download PDF</a>\n                    {% else %}\n                      {{ metafield_value.value }}\n                    {% endif %}\n                {% when 'multi_line_text_field' %}\n                  {{ metafield_value.value | newline_to_br }}\n                {% when 'number_integer', 'number_decimal' %}\n                  {{ metafield_value.value }}\n                {% when 'boolean' %}\n                  {{ metafield_value.value | t }}\n                {% when 'url' %}\n                  <a href=\"{{ metafield_value.value }}\">{{ metafield_value.value }}</a>\n                {% when 'rich_text_field' %}\n                  {{ metafield_value.value }}\n                {% when 'color' %}\n                  <div class=\"color-swatch\" style=\"background-color: {{ metafield_value.value }};\"></div>\n                  {{ metafield_value.value }}\n                {% when 'file' %}\n                  {% if metafield_value.value.url != blank %}\n                    <a href=\"{{ metafield_value.value.url }}\" target=\"_blank\">{{ metafield_value.value.original_filename }}</a>\n                  {% endif %}\n                {% when 'product_reference' %}\n                  <a href=\"{{ metafield_value.value.url }}\">{{ metafield_value.value.title }}</a>\n                {% when 'list.single_line_text_field' %}\n                  <ul>\n                    {% for item in metafield_value.value %}\n                      <li>{{ item }}</li>\n                    {% endfor %}\n                  </ul>\n                {% else %}\n                  {{ metafield_value.value }}\n              {% endcase %}\n            </td>\n          </tr>\n        {% endfor %}\n      </tbody>\n    </table>\n  </div>\n{% endif %}"
           }
         },
-        "custom-specifications": {
-          "type": "custom-specifications",
+        "custom_liquid_DdygqM": {
+          "type": "custom-liquid",
+          "name": "Features and Benefits",
           "settings": {
-            "icon": "none",
-            "open": false
-          }
-        },
-        "payment-methods": {
-          "type": "payment-methods",
-          "disabled": true,
-          "settings": {
-            "title": "Payment & Security",
-            "title1": "Payment methods",
-            "show_payment_icons": true,
-            "text1": "<p>Your payment information is processed securely. We do not store credit card details nor have access to your credit card information.</p>",
-            "title2": "",
-            "text2": ""
+            "custom_liquid": "{% if product.metafields.custom.features-and-benefits %}\n  <div class=\"features-and-benefits\">\n<h2 class=\"font-bold text-black text-4x1 mb-3 text-left\">Features and Benefits</h2>\n     <div id=\"BCS-features\">\n    {{ product.metafields.custom.features-and-benefits.value | metafield_tag }}\n     </div>\n<ul id=\"BCS-inject-features\"></ul>\n  </div>\n{% endif %}"
           }
         }
       },
       "block_order": [
         "highlight-text",
-        "custom-features-benefits",
-        "custom-specifications",
-        "payment-methods"
+        "custom_liquid_DnkaTg",
+        "custom_liquid_DdygqM"
       ],
       "settings": {}
     },
@@ -245,6 +232,23 @@
         "card_size": "small",
         "limit": 8
       }
+    },
+    "custom_liquid_C4FBTB": {
+      "type": "custom-liquid",
+      "name": "Schema Code",
+      "settings": {
+        "custom_liquid": "<script type=\"application/ld+json\"> \n  { \n    \"@context\": \"Schema.org - Schema.org \", \n    \"@type\": \"Product\", \n    \"name\": \"{{ product.title | escape }}\",\n    \"image\": [\n        {% for image in product.images %}\n          \"{{ image | img_url: '1024x1024' }}\"{% unless forloop.last %},{% endunless %}\n        {% endfor %}\n      ],\n    \"description\": \"{{ product.description }}\", \n    \"brand\": { \n    \"@type\": \"Brand\", \n    \"name\": \"{{ product.vendor }}\" \n    }, \n    \"sku\": \"{{ product.metafields.custom.supplier-part-number }}\" \n  } \n  </script>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "17617964026bc09483": {
+      "type": "apps",
+      "settings": {
+        "full_width": false
+      }
     }
   },
   "order": [
@@ -252,6 +256,8 @@
     "details",
     "featured_collection_78aQPj",
     "recommendations",
-    "recently-viewed"
+    "recently-viewed",
+    "custom_liquid_C4FBTB",
+    "17617964026bc09483"
   ]
 }

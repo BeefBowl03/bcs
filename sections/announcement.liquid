@@ -3,9 +3,14 @@
   if section.settings.enable_country_selector or section.settings.enable_language_selector
     assign show_localization = true
   endif
+
+  assign has_content = false
+  if section.settings.link1 or section.settings.link2 or show_localization or section.blocks.size > 0
+    assign has_content = true
+  endif
 -%}
 
-{%- if section.settings.link1 or section.settings.link2 or show_localization or section.blocks.size > 0 -%}
+{%- if customer == null and has_content -%}
   {{ 'announcement.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'announcement.js' | asset_url }}" defer="defer"></script>
 

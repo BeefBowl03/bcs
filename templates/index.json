@@ -22,6 +22,9 @@
     },
     "2b6638e0-7b54-4420-a891-39abab8a2a2b": {
       "type": "featured-collection",
+      "custom_css": [
+        "product-card .price--top .line-through {display: none;}"
+      ],
       "settings": {
         "title": "Top Selling Products",
         "heading_align": "text-start",
@@ -197,6 +200,23 @@
         "image_ratio": "1.77",
         "button_style": "btn btn--primary"
       }
+    },
+    "custom_liquid_zGJhXd": {
+      "type": "custom-liquid",
+      "name": "Schema Code",
+      "settings": {
+        "custom_liquid": "<script type=\"application/ld+json\"> \n { \n   \"@context\": \"Schema.org - Schema.org \", \n   \"@type\": \"Corporation\", \n   \"name\": \"Building Controls & Solutions\", \n   \"url\": \"BAS Parts | Building Controls & Solutions \", \n   \"logo\": \"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/BCS_logo_4e52998ab0.png\", \n   \"sameAs\": \"Building Controls & Solutions | Farmers Branch TX\" \n } \n </script>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "176187523944385e0f": {
+      "type": "apps",
+      "settings": {
+        "full_width": false
+      }
     }
   },
   "order": [
@@ -204,6 +224,8 @@
     "2b6638e0-7b54-4420-a891-39abab8a2a2b",
     "custom_liquid_Tj6PPQ",
     "promo_grid_dCeapW",
-    "featured_blog_37Jx98"
+    "featured_blog_37Jx98",
+    "custom_liquid_zGJhXd",
+    "176187523944385e0f"
   ]
 }

@@ -430,50 +430,14 @@
             <div class="fulfillment-options">
               <!-- Local Availability Section -->
               <div class="fulfillment-section">
-                <h3 class="fulfillment-section__title">Local Availability</h3>
-                <div class="fulfillment-section__stock-status">
-                  {%- if inventory_level == 'very_low' -%}
-                  <span class="stock-dot stock-dot--normal"></span>
-                  <span class="stock-status-text">In stock</span>
-                  {%- elsif inventory_level == 'low' -%}
-                  <span class="stock-dot stock-dot--normal"></span>
-                  <span class="stock-status-text">In stock</span>
-                  {%- elsif inventory_level == 'backordered' -%}
-                    
-                  {%- elsif inventory_level == 'none' -%}
-                    
-                  {%- else -%}
-                  <span class="stock-dot stock-dot--normal"></span>
-                  <span class="stock-status-text">In stock</span>
-                  {%- endif -%}
-                </div>
-
+                <h3 class="fulfillment-section__title" style="display:none;">Local Availability</h3>
                 {% render 'product-detail-instore-pickup-card' %}
-
               </div>
 
               <!-- Delivery Options Section -->
               <div class="fulfillment-section">
-                <h3 class="fulfillment-section__title">Delivery</h3>
-                <div class="fulfillment-section__stock-status">
-                  {%- if inventory_level == 'very_low' -%}
-                  <span class="stock-dot stock-dot--normal"></span>
-                  <span class="stock-status-text">In stock ({{ total }} units)</span>
-                  {%- elsif inventory_level == 'low' -%}
-                  <span class="stock-dot stock-dot--normal"></span>
-                  <span class="stock-status-text">In stock ({{ total }} units)</span>
-                  {%- elsif inventory_level == 'backordered' -%}
-                    <span class="w-2 h-2 bg-gray-500 rounded-full"></span>
-                    <span class="stock-status-text">Out of stock</span>
-                  {%- elsif inventory_level == 'none' -%}
-                    <span class="w-2 h-2 bg-gray-500 rounded-full"></span>
-                    <span class="stock-status-text">Out of stock</span>
-                  {%- else -%}
-                  <span class="stock-dot stock-dot--normal"></span>
-                  <span class="stock-status-text">In stock ({{ total }} units)</span>
-                  {%- endif -%}
-                </div>
-                
+                <h3 class="fulfillment-section__title" style="display:none;">Delivery</h3>
+
                 <div class="fulfillment-card" id="shipToStore" style="display:none;">
                   <div class="fulfillment-card__header">
                     <h4 class="fulfillment-card__title">Ship to Store</h4>
@@ -488,6 +452,24 @@
                   <div class="fulfillment-card__header">
                     <h4 class="fulfillment-card__title">Delivery</h4>
                   </div>
+                  <div class="fulfillment-section__stock-status">
+                      {%- if inventory_level == 'very_low' -%}
+                      <span class="stock-dot stock-dot--normal"></span>
+                      <span class="stock-status-text">In stock ({{ total }} units)</span>
+                      {%- elsif inventory_level == 'low' -%}
+                      <span class="stock-dot stock-dot--normal"></span>
+                      <span class="stock-status-text">In stock ({{ total }} units)</span>
+                      {%- elsif inventory_level == 'backordered' -%}
+                        <span class="w-2 h-2 bg-gray-500 rounded-full"></span>
+                        <span class="stock-status-text">Out of stock</span>
+                      {%- elsif inventory_level == 'none' -%}
+                        <span class="w-2 h-2 bg-gray-500 rounded-full"></span>
+                        <span class="stock-status-text">Out of stock</span>
+                      {%- else -%}
+                      <span class="stock-dot stock-dot--normal"></span>
+                      <span class="stock-status-text">In stock ({{ total }} units)</span>
+                      {%- endif -%}
+                    </div>
                   <div class="fulfillment-card__content">
                     <p class="fulfillment-card__availability">Usually ships next day</p>
                     <div class="fulfillment-card__cost">Calculated at checkout</div>
@@ -544,7 +526,7 @@
                       <button
                         type="submit"
                         data-add-to-cart-text="{{ add_to_cart_text | escape }}"
-                        class="btn {% if enable_dynamic_checkout %}btn--secondary{% else %}btn--primary{% endif %} w-full"
+                        class="btn {% if enable_dynamic_checkout %}btn--primary{% else %}btn--primary{% endif %} w-full"
                         name="add"
                         {% if product.available == false
                           or section.settings.select_first_variant == false

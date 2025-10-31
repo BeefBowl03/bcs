@@ -16,26 +16,8 @@
         "heading_align": "text-center"
       }
     },
-    "17600284168303afcc": {
+    "17618754386e40a972": {
       "type": "apps",
-      "blocks": {
-        "pluralcart_list_carts_block_G8TJMQ": {
-          "type": "shopify://apps/pluralcart/blocks/list-carts-block/6d5574dc-9fb8-484c-96e4-d6123e2934d8",
-          "settings": {
-            "table_class": "",
-            "items_per_page": 20,
-            "section_title_text": "Saved Collections",
-            "empty_text": "You haven't saved any collections yet.",
-            "table_head_id_text": "ID",
-            "table_head_date_text": "Date",
-            "table_head_title_text": "Title",
-            "table_head_count_text": "Item Count"
-          }
-        }
-      },
-      "block_order": [
-        "pluralcart_list_carts_block_G8TJMQ"
-      ],
       "settings": {
         "full_width": false
       }
@@ -43,6 +25,6 @@
   },
   "order": [
     "main",
-    "17600284168303afcc"
+    "17618754386e40a972"
   ]
 }

@@ -459,4 +459,94 @@ document.addEventListener('keyup', function(e) {
     keySequence = []; // Reset the sequence after activation
   }
 });
+
+function fixCartSnizeButtons() {
+  var addToCartButtons = document.querySelectorAll('.snize-add-to-cart-button');
+  addToCartButtons.forEach(button => {
+      button.addEventListener('click', function(event) {
+          var tTimer = setTimeout(function() {
+            document.querySelector('cart-drawer').refresh(true);
+          }, 1000);
+          var tTimer2 = setTimeout(function() {
+            document.querySelector('cart-drawer').open(true);
+          }, 1750);
+      });
+  });
+}
+var loadoutT = setTimeout(function() {
+  fixCartSnizeButtons();
+}, 2000);
+
+
+var featuresFixer = setTimeout(function() {
+  var featureCopy = document.getElementById('BCS-features').innerText;
+  var newString = featureCopy.replaceAll("Features_and_Benefits_", "");
+  var newString2 = newString.replaceAll("{'1': '", "");
+  var newString3 = newString2.replaceAll("', '2': '", "|");
+  var newString4 = newString3.replaceAll("', '3': '", "|");
+  var newString5 = newString4.replaceAll("', '4': '", "|");
+  var newString6 = newString5.replaceAll("', '5': '", "|");
+  var newString7 = newString6.replaceAll("', '6': '", "|");
+  var newString8 = newString7.replaceAll("', '7': '", "|");
+  var newString9 = newString8.replaceAll("', '8': '", "|");
+  var newString10 = newString9.replaceAll("', '9': '", "|");
+  var newString11 = newString10.replaceAll("', '10': '", "|");
+  var newString12 = newString11.replaceAll("'}", "");
+  var charArry = newString12.split('|');
+  let ul = document.querySelector('#BCS-inject-features');
+  charArry.forEach(liTxt => {
+    let li = document.createElement('li')
+    li.innerHTML = liTxt
+    ul.appendChild(li)
+  });
+  document.getElementById('BCS-features').remove();
+}, 750);
 </script>
+
+<style>
+#locksmith-content .cc-main-login,
+#shopify-section-main-login {
+  display: none !important;
+}
+.header__icons .header__icon {
+  transition: margin .3s ease-in-out,opacity .5s ease-in-out !important;
+ }
+ .metafields-table {
+  width: 100%;
+ }
+ .product-metafield-table h2 {
+  border-top: 1px solid #DDD;
+  padding-top: 20px;
+ }
+ .metafields-table tr td:first-child {
+  text-transform: capitalize;
+ }
+ .metafields-table tr:not(.display-link-1, .display-link-2, .accuracy,.action,.actuator-type,.adjusting-range,.air-consumption,.air-eliminator,.air-flow,.alarm-indication,.ambient-temperature,.amp-range,.amp-rating,.amps,.analyzed-gas,.ansi-class,.application,.blade-pitch,.body-style,.body-thickness,.bulb-length,.cable-length,.cable-size,.cable-type,.capacity,.capillary-length,.cfm,.check-valve,.class,.close-off-pressure,.closure-method,.coil-voltage,.communication,.communication-interface,.communication-protocol,.configuration,.connection-size,.connection-type,.contact-form,.contact-material,.contact-rating,.contact-type,.control-input,.control-output-rating,.control-range,.control-type,.cover-type,.current-rating,.depth,.devices,.dial-size,.diameter,.differential,.differential-temperature,.differential-type,.dimensions,.display,.display-type,.door-thickness,.efficiency-rating,.electrical-connection,.element-length,.enclosure-material,.enclosure-nema-rating,.enclosure-type,.end-connection,.end-fitting,.fail-safe,.finish,.fitting-size,.float,.flow-characteristic,.flow-coefficient,.flow-rate,.fluid-type,.frame-size,.gallons-per-minute,.gauge,.height,.hinge-type,.horsepower,.hp-rating,.humidity-accuracy,.humidity-range,.input-connection,.input-phase,.input-type,.input-voltage,.input-output-points,.inputs,.insertion-length,.inside-diameter,.interface-type,.length,.material,.material-type,.maximum-operating-temperature,.maximum-pressure,.measured-values,.measurement-range,.merv-rating,.mfd-rating,.motor-type,.mount-type,.mounting-type,.network,.number-of-blades,.number-of-channels,.number-of-conductors,.number-of-phases,.number-of-poles,.number-of-positions,.number-of-switches,.operator-type,.output,.output-connections,.output-pressure,.output-rating,.output-signal,.output-type,.output-voltage,.outputs,.outside-diameter,.overload-amp-range,.overload-relay-type,.pattern,.pipe-connection,.pipe-size,.platform,.point-limit,.poles,.ports,.power,.power-consumption-holding,.power-consumption-running,.power-source,.power-supply,.pressure-connection,.pressure-range,.pressure-range-high,.pressure-range-low,.pressure-rating,.pressure-regulator-setting,.pressure-tube,.primary-connection,.probe-diameter,.probe-length,.probe-material,.programmable,.protective-device,.range,.rated-amps,.rated-current,.refrigerant-type,.relay-contacts,.reset-type,.resistance,.rotation,.rpm,.running-time,.running-time-fail-safe,.scale,.secondary-connection,.selectable-range,.sensing-element,.sensing-range,.sensor-material,.sensor-type,.setpoint,.setpoint-adjustment,.setpoint-display-range,.setpoint-type,.shaft-diameter,.size,.spring-range,.stages,.stem-length,.stroke,.style,.supply-pressure,.switch-action,.temperature-range,.temperature-scale,.terminal-type,.thermostat-type,.thickness,.threshold,.timing,.torque,.trim-material,.va-rating,.valve-pattern,.valve-trim,.valve-type,.voltage,.width,.window-size,.wire-gauge,.wiring-configuration) {
+  display: none;
+ }
+ .features-and-benefits h2 {
+  margin-top: 30px;
+ }
+ #BCS-inject-features {
+  padding-left: 20px;
+ }
+ #BCS-inject-features li {
+  list-style: disc;
+  margin-bottom: 10px;
+ }
+ @media screen and (min-width: 769px) {
+  .product > #product-media,
+  .shopify-section.product-details.section > .container {
+    width: 40%;
+  }
+  .product > .product-info {
+    width: 60%;
+  }
+  .product-image.img-fit--contain, .zoom-image--contain {
+    padding: 10%;
+  }
+ }
+ #sections--20296016036080__pop_up_h7KJPT .modal__content--p-large {
+  padding: 0 !important;
+ }
+</style>
