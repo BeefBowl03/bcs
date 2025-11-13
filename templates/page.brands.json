@@ -9,87 +9,629 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "main-contact",
-      "disabled": true,
+    "custom_liquid_YVG67b": {
+      "type": "custom-liquid",
+      "name": "Inline styles",
       "settings": {
-        "show_contact_title": false,
-        "heading_align": "text-center"
-      }
-    },
-    "image-banner": {
-      "type": "image-banner",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "",
-            "heading_size": "h1",
-            "heading_h1": true
-          }
-        }
-      },
-      "block_order": [
-        "heading"
-      ],
-      "settings": {
-        "url": "",
-        "height_mode": "fixed",
-        "fixed_height_desktop": 560,
-        "fixed_height_mobile": 440,
-        "overlay_position": "justify-start items-center",
-        "overlay_text_align": "text-start",
-        "mob_center_text": true,
-        "mobile_stacked": false,
-        "color_scheme": "white",
-        "full_width": true,
-        "transparent_content_color": "#ffffff",
-        "tint_color": "#000000",
-        "tint_opacity": 40,
+        "custom_liquid": "<style>\nbody,\n.bc-container.product-breadcrumbs {\n  background: #EFF0F0;\n}\n</style>",
+        "section_height": "xsmall",
+        "full_width": false,
+        "dividers": "none",
         "prevent_animation": false
       }
     },
-    "newsletter": {
-      "type": "newsletter",
+    "main": {
+      "type": "main-contact",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "show_contact_title": false,
+        "heading_align": "text-start"
+      }
+    },
+    "custom_liquid_VctdcE": {
+      "type": "custom-liquid",
+      "name": "Breadcrumbs",
+      "settings": {
+        "custom_liquid": "<div class=\"bc-container product-breadcrumbs\">\n<div>\n  <nav class=\"breadcrumbs flex justify-between w-full\" aria-label=\"Breadcrumbs\">\n    <ol class=\"breadcrumbs-list flex has-ltr-icon\">\n      <li class=\"flex items-center\">\n        <a class=\"breadcrumbs-list__link\" href=\"/\">Home</a> <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" role=\"presentation\" class=\"icon\"><path d=\"m9.693 4.5 7.5 7.5-7.5 7.5\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"></path></svg>\n      </li><li class=\"flex items-center\">\n            <a class=\"breadcrumbs-list__link\" href=\"/pages/brands\">About Us</a> <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" role=\"presentation\" class=\"icon\"><path d=\"m9.693 4.5 7.5 7.5-7.5 7.5\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"></path></svg>\n          </li><li class=\"flex items-center\">\n          <a class=\"breadcrumbs-list__link\" href=\"/pages/brands\" aria-current=\"page\">Brands</a>\n        </li></ol></nav>\n</div>\n\n        </div>",
+        "section_height": "small",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "custom_liquid_VFBkVx": {
+      "type": "custom-liquid",
+      "name": "Headline and Banner",
+      "settings": {
+        "custom_liquid": "<h1 class=\"h2 font-bold\">Our Brands</h1>\n<div>\n<img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/banner-brands.jpg\" />\n</div>\n<p>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "rich_text_e8ENfE": {
+      "type": "rich-text",
       "blocks": {
-        "newsletter-heading-0": {
-          "type": "heading",
-          "settings": {
-            "heading": "Sign up to our Newsletter",
-            "heading_size": "h5"
-          }
-        },
-        "newsletter-text-1": {
+        "text_46Ezc6": {
           "type": "text",
           "settings": {
-            "text": "<p>Be the first to know about new collections and exclusive offers.</p>",
-            "enlarge_text": false
+            "text": "<p>As the leading distributor of energy management, building controls, and gas detection solutions in North America, we support our customers by partnering with top industry brands to provide solutions for comfortable, cost-effective, and safe building environments.</p>",
+            "enlarge_text": true
           }
-        },
-        "newsletter-form-2": {
-          "type": "form",
-          "settings": {}
         }
       },
       "block_order": [
-        "newsletter-heading-0",
-        "newsletter-text-1",
-        "newsletter-form-2"
+        "text_46Ezc6"
       ],
+      "custom_css": [
+        "p {padding-left: 40px;}"
+      ],
+      "name": "Rich text",
       "settings": {
-        "overlay_position": "justify-center",
-        "text_align": "text-center",
-        "color_scheme": "default",
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": false,
+        "wide": true,
+        "color_scheme": "none",
         "full_width": true,
-        "transparent_content_color": "#ffffff",
-        "tint_color": "#000000",
-        "tint_opacity": 20
+        "prevent_animation": false
+      }
+    },
+    "collection_list_WMmiB3": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_NjqM3B": {
+          "type": "collection",
+          "settings": {
+            "collection": "75f",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_75f.png"
+          }
+        },
+        "collection_4dpeaK": {
+          "type": "collection",
+          "settings": {
+            "collection": "aci",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_aci.png"
+          }
+        },
+        "collection_xX4hhY": {
+          "type": "collection",
+          "settings": {
+            "collection": "alerton-1",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_alerton.png"
+          }
+        },
+        "collection_py8896": {
+          "type": "collection",
+          "settings": {
+            "collection": "asco",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_asco.png"
+          }
+        },
+        "collection_M679rH": {
+          "type": "collection",
+          "settings": {
+            "collection": "asi-1",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_asi-controls.png"
+          }
+        },
+        "collection_FVxm9n": {
+          "type": "collection",
+          "settings": {
+            "collection": "bapi",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_bapi.png"
+          }
+        },
+        "collection_MpPDK8": {
+          "type": "collection",
+          "settings": {
+            "collection": "belimo",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_belimo.png"
+          }
+        },
+        "collection_nrgF6t": {
+          "type": "collection",
+          "settings": {
+            "collection": "blue-ridge-technologies",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_blue_ridge_technologies.png"
+          }
+        },
+        "collection_GpXq8T": {
+          "type": "collection",
+          "settings": {
+            "collection": "connect-air",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_connect_air.png"
+          }
+        },
+        "collection_yGef94": {
+          "type": "collection",
+          "settings": {
+            "collection": "contemporary-control-systems",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_contemporary_controls.png"
+          }
+        },
+        "collection_QRQqBq": {
+          "type": "collection",
+          "settings": {
+            "collection": "distech",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_distech_controls_f8fa79aa-1ef7-450c-a415-c913a4cbcab8.png"
+          }
+        },
+        "collection_jCkPeW": {
+          "type": "collection",
+          "settings": {
+            "collection": "dwyeromega",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_dwyer.png"
+          }
+        }
+      },
+      "block_order": [
+        "collection_NjqM3B",
+        "collection_4dpeaK",
+        "collection_xX4hhY",
+        "collection_py8896",
+        "collection_M679rH",
+        "collection_FVxm9n",
+        "collection_MpPDK8",
+        "collection_nrgF6t",
+        "collection_GpXq8T",
+        "collection_yGef94",
+        "collection_QRQqBq",
+        "collection_jCkPeW"
+      ],
+      "custom_css": [
+        "ul.grid {padding: 0 40px; row-gap: 40px;}",
+        ".img-fit {object-fit: contain;}",
+        ".card {border-radius: 8px; overflow: hidden; transition: all 0.3s ease-in-out; box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);}",
+        ".card:hover {box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.35);}",
+        ".card .card__info {display: none;}",
+        ".hover\\:grow-media:hover .media {transform: none;}"
+      ],
+      "name": "Collection list",
+      "settings": {
+        "title": "",
+        "heading_align": "text-start",
+        "button_label": "",
+        "button_link": "",
+        "layout": "grid",
+        "card_size": "small",
+        "use_product_image": false,
+        "circle_image": false,
+        "show_border": false,
+        "color_scheme": "none",
+        "full_width": true
+      }
+    },
+    "collection_list_iWt8tc": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_UL7CrM": {
+          "type": "collection",
+          "settings": {
+            "collection": "easyio",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_easyio.png"
+          }
+        },
+        "collection_PU8b6J": {
+          "type": "collection",
+          "settings": {
+            "collection": "fireye",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_fireye.png"
+          }
+        },
+        "collection_cfWDFH": {
+          "type": "collection",
+          "settings": {
+            "collection": "functional-devices",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_functional-devices.png"
+          }
+        },
+        "collection_PfBrQr": {
+          "type": "collection",
+          "settings": {
+            "collection": "heat-timer",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_heat_timer.png"
+          }
+        },
+        "collection_PB9PGL": {
+          "type": "collection",
+          "settings": {
+            "collection": "honeywell",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_honeywell.png"
+          }
+        },
+        "collection_KqUUTn": {
+          "type": "collection",
+          "settings": {
+            "collection": "idec",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_idec.png"
+          }
+        },
+        "collection_m39G79": {
+          "type": "collection",
+          "settings": {
+            "collection": "intec-controls",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_intec_controls.png"
+          }
+        },
+        "collection_p7pae4": {
+          "type": "collection",
+          "settings": {
+            "collection": "isma-controlli",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_isma_controlli.png"
+          }
+        },
+        "collection_7w3Jjh": {
+          "type": "collection",
+          "settings": {
+            "collection": "j2-innovations",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_j2_innovations.png"
+          }
+        },
+        "collection_DWiNcq": {
+          "type": "collection",
+          "settings": {
+            "collection": "johnson-controls",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_johnson_controls.png"
+          }
+        },
+        "collection_rKJtpD": {
+          "type": "collection",
+          "settings": {
+            "collection": "kander",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_kander.png"
+          }
+        },
+        "collection_j7Vf8F": {
+          "type": "collection",
+          "settings": {
+            "collection": "kantec",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_kantech_4a24dcaa-9024-4681-bef4-fc9b03376f6d.png"
+          }
+        }
+      },
+      "block_order": [
+        "collection_UL7CrM",
+        "collection_PU8b6J",
+        "collection_cfWDFH",
+        "collection_PfBrQr",
+        "collection_PB9PGL",
+        "collection_KqUUTn",
+        "collection_m39G79",
+        "collection_p7pae4",
+        "collection_7w3Jjh",
+        "collection_DWiNcq",
+        "collection_rKJtpD",
+        "collection_j7Vf8F"
+      ],
+      "custom_css": [
+        "ul.grid {padding: 0 40px; row-gap: 40px;}",
+        ".img-fit {object-fit: contain;}",
+        ".card {border-radius: 8px; overflow: hidden; transition: all 0.3s ease-in-out; box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);}",
+        ".card:hover {box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.35);}",
+        ".card .card__info {display: none;}",
+        ".hover\\:grow-media:hover .media {transform: none;}"
+      ],
+      "name": "Collection list",
+      "settings": {
+        "title": "",
+        "heading_align": "text-start",
+        "button_label": "",
+        "button_link": "",
+        "layout": "grid",
+        "card_size": "small",
+        "use_product_image": false,
+        "circle_image": false,
+        "show_border": false,
+        "color_scheme": "none",
+        "full_width": true
+      }
+    },
+    "collection_list_gxWPnW": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_MDCeKV": {
+          "type": "collection",
+          "settings": {
+            "collection": "kmc-controls",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_kmc_controls.png"
+          }
+        },
+        "collection_MYVGpk": {
+          "type": "collection",
+          "settings": {
+            "collection": "lumenradio",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_lumenradio.png"
+          }
+        },
+        "collection_nfUeLx": {
+          "type": "collection",
+          "settings": {
+            "collection": "maxitrol",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_maxitrol.png"
+          }
+        },
+        "collection_rHdfKt": {
+          "type": "collection",
+          "settings": {
+            "collection": "niagaramods",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_niagara_mods.png"
+          }
+        },
+        "collection_AXLcmK": {
+          "type": "collection",
+          "settings": {
+            "collection": "nvent-hoffman",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_nvent_hoffman.png"
+          }
+        },
+        "collection_xkFqnV": {
+          "type": "collection",
+          "settings": {
+            "collection": "phoenix-contact",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_phoenix_contact.png"
+          }
+        },
+        "collection_wYYBn8": {
+          "type": "collection",
+          "settings": {
+            "collection": "pietro-fiorentini",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_pietro_fiorentini_91142ecf-e77c-47a6-b945-6ca0e1fb1742.png"
+          }
+        },
+        "collection_8maBYL": {
+          "type": "collection",
+          "settings": {
+            "collection": "prolon-controls",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_prolon_controls.png"
+          }
+        },
+        "collection_pT89Bh": {
+          "type": "collection",
+          "settings": {
+            "collection": "resideo",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_resideo.png"
+          }
+        },
+        "collection_kJNBJm": {
+          "type": "collection",
+          "settings": {
+            "collection": "riello",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_riello_14c2facb-6d93-4a79-b1a7-2390dc8ae80d.png"
+          }
+        },
+        "collection_A3eaeK": {
+          "type": "collection",
+          "settings": {
+            "collection": "saginaw-control-and-engineering",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_saginaw_controls_engineering_d4f73b25-ff9c-45f1-8cfc-20607a23528c.png"
+          }
+        },
+        "collection_6c8ckr": {
+          "type": "collection",
+          "settings": {
+            "collection": "schneider-electric",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_schneider_electric.png"
+          }
+        }
+      },
+      "block_order": [
+        "collection_MDCeKV",
+        "collection_MYVGpk",
+        "collection_nfUeLx",
+        "collection_rHdfKt",
+        "collection_AXLcmK",
+        "collection_xkFqnV",
+        "collection_wYYBn8",
+        "collection_8maBYL",
+        "collection_pT89Bh",
+        "collection_kJNBJm",
+        "collection_A3eaeK",
+        "collection_6c8ckr"
+      ],
+      "custom_css": [
+        "ul.grid {padding: 0 40px; row-gap: 40px;}",
+        ".img-fit {object-fit: contain;}",
+        ".card {border-radius: 8px; overflow: hidden; transition: all 0.3s ease-in-out; box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);}",
+        ".card:hover {box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.35);}",
+        ".card .card__info {display: none;}",
+        ".hover\\:grow-media:hover .media {transform: none;}"
+      ],
+      "name": "Collection list",
+      "settings": {
+        "title": "",
+        "heading_align": "text-start",
+        "button_label": "",
+        "button_link": "",
+        "layout": "grid",
+        "card_size": "small",
+        "use_product_image": false,
+        "circle_image": false,
+        "show_border": false,
+        "color_scheme": "none",
+        "full_width": true
+      }
+    },
+    "collection_list_qrDgak": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_wAYqDz": {
+          "type": "collection",
+          "settings": {
+            "collection": "seitron",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_seitron.png"
+          }
+        },
+        "collection_taaXHa": {
+          "type": "collection",
+          "settings": {
+            "collection": "setra",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_setra.png"
+          }
+        },
+        "collection_8tKKzz": {
+          "type": "collection",
+          "settings": {
+            "collection": "siemens",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_siemens.png"
+          }
+        },
+        "collection_kh8738": {
+          "type": "collection",
+          "settings": {
+            "collection": "skyfoundry",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_skyfoundry.png"
+          }
+        },
+        "collection_3AVhck": {
+          "type": "collection",
+          "settings": {
+            "collection": "tosibox",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_tosibox_b9a71c15-d362-4172-ab41-fc7b1248c2ad.png"
+          }
+        },
+        "collection_hhRjX3": {
+          "type": "collection",
+          "settings": {
+            "collection": "nidec-us-motors",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_us_motors.png"
+          }
+        },
+        "collection_rKDDb7": {
+          "type": "collection",
+          "settings": {
+            "collection": "veris-industries",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_veris.png"
+          }
+        },
+        "collection_j7fJ8C": {
+          "type": "collection",
+          "settings": {
+            "collection": "vykon",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_vykon.png"
+          }
+        },
+        "collection_XAC4bF": {
+          "type": "collection",
+          "settings": {
+            "collection": "xylem",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_xylem.png"
+          }
+        },
+        "collection_kCrB7c": {
+          "type": "collection",
+          "settings": {
+            "collection": "york",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_york.png"
+          }
+        }
+      },
+      "block_order": [
+        "collection_wAYqDz",
+        "collection_taaXHa",
+        "collection_8tKKzz",
+        "collection_kh8738",
+        "collection_3AVhck",
+        "collection_hhRjX3",
+        "collection_rKDDb7",
+        "collection_j7fJ8C",
+        "collection_XAC4bF",
+        "collection_kCrB7c"
+      ],
+      "custom_css": [
+        "ul.grid {padding: 0 40px 40px; row-gap: 40px;}",
+        ".img-fit {object-fit: contain;}",
+        ".card {border-radius: 8px; overflow: hidden; transition: all 0.3s ease-in-out; box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);}",
+        ".card:hover {box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.35);}",
+        ".card .card__info {display: none;}",
+        ".hover\\:grow-media:hover .media {transform: none;}"
+      ],
+      "name": "Collection list",
+      "settings": {
+        "title": "",
+        "heading_align": "text-start",
+        "button_label": "",
+        "button_link": "",
+        "layout": "grid",
+        "card_size": "small",
+        "use_product_image": false,
+        "circle_image": false,
+        "show_border": false,
+        "color_scheme": "none",
+        "full_width": true
+      }
+    },
+    "faq_wLf7kG": {
+      "type": "faq",
+      "blocks": {
+        "category_pT6PNT": {
+          "type": "category",
+          "settings": {
+            "text": "Frequently Asked Questions"
+          }
+        },
+        "question_JPWinP": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "What countries do you ship to?",
+            "text": "<p>We currently ship to the United States, Canada, Australia and the UK. To enquire about shipping to a different destination, please contact us.</p>"
+          }
+        },
+        "question_9YBFKb": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "How long will it take to receive my order?",
+            "text": "<p>Standard shipping normally takes 3-5 days. Next day shipping is available on all domestic orders (for an additional charge). International shipping times depend on the products and destination (estimated at checkout).</p>"
+          }
+        },
+        "question_NceRGi": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "How do I return a product?",
+            "text": "<p>Items must be returned within 30 days after receiving your order. Items must be returned in the same condition in which they were received, be unworn/unused, have any tags still attached, and include all the original packaging.</p>"
+          }
+        },
+        "question_3JXt8M": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "How long will it take to receive my refund?",
+            "text": "<p>Refunds are processed within 7 days from when we receive the item(s).</p>"
+          }
+        }
+      },
+      "block_order": [
+        "category_pT6PNT",
+        "question_JPWinP",
+        "question_9YBFKb",
+        "question_NceRGi",
+        "question_3JXt8M"
+      ],
+      "disabled": true,
+      "name": "Collapsible content",
+      "settings": {
+        "heading": "",
+        "heading_align": "text-center",
+        "color_scheme": "none",
+        "full_width": true
       }
     }
   },
   "order": [
+    "custom_liquid_YVG67b",
     "main",
-    "image-banner",
-    "newsletter"
+    "custom_liquid_VctdcE",
+    "custom_liquid_VFBkVx",
+    "rich_text_e8ENfE",
+    "collection_list_WMmiB3",
+    "collection_list_iWt8tc",
+    "collection_list_gxWPnW",
+    "collection_list_qrDgak",
+    "faq_wLf7kG"
   ]
 }

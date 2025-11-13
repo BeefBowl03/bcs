@@ -129,8 +129,8 @@
     "image_quality": "1.25",
     "blur_message_delay": 4,
     "vibrate_on_atc": false,
-    "business_phone_number": "2143902201",
-    "business_phone_number_formatted": "(214) 390-2201",
+    "business_phone_number": "8886018260",
+    "business_phone_number_formatted": "(888) 601-8260",
     "heading_type_scale": "1.3",
     "business_phone_number_show_in_header": true,
     "sections": {
@@ -279,11 +279,6 @@
           "logout_behavior": "default"
         }
       },
-      "13786924369225772985": {
-        "type": "shopify://apps/c-hub-customer-accounts/blocks/accounts-everywhere/0fb3ba0b-4c65-4919-a85a-48bc2d368e9c",
-        "disabled": false,
-        "settings": {}
-      },
       "13969055170449783870": {
         "type": "shopify://apps/bss-b2b-solution/blocks/config-header/451233f2-9631-4c49-8b6f-057e4ebcde7f",
         "disabled": true,
@@ -317,6 +312,26 @@
           "table_head_date_text": "Date",
           "table_head_title_text": "Title",
           "table_head_count_text": "Item Count"
+        }
+      },
+      "13786924369225772985": {
+        "type": "shopify://apps/c-hub-customer-accounts/blocks/accounts-everywhere/0fb3ba0b-4c65-4919-a85a-48bc2d368e9c",
+        "disabled": false,
+        "settings": {}
+      },
+      "3369304065641927139": {
+        "type": "shopify://apps/b2b-order-agent/blocks/moonlight/6a0a62a4-d336-4c2a-98d9-5000b60d9626",
+        "disabled": false,
+        "settings": {
+          "color_accent": "#6a6a6a"
+        }
+      },
+      "10971383228169626963": {
+        "type": "shopify://apps/logrocket/blocks/script_initializer/be454576-0ff0-4177-8832-bfe9e6f402a8",
+        "disabled": true,
+        "settings": {
+          "app_id": "fp7mni/bcs-production",
+          "options": "{}"
         }
       }
     }

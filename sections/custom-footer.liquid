@@ -202,6 +202,18 @@
   }
 {%- endstyle -%}
 
+<script src="https://cdn.lgrckt-in.com/LogRocket.min.js" crossorigin="anonymous"></script><script>window.LogRocket && window.LogRocket.init('fp7mni/bcs-production');</script>
+
+{% if customer %}
+<script>
+  LogRocket.identify('{{ customer.id }}', {
+    name: '{{ customer.name }}',
+    email: '{{ customer.email }}',
+  });
+</script>
+{% endif %}
+
+
 <footer class="custom-footer" id="CustomFooter-{{ section.id }}">
   <div class="custom-footer__main">
     <div class="custom-footer__grid">
@@ -466,44 +478,69 @@ function fixCartSnizeButtons() {
       button.addEventListener('click', function(event) {
           var tTimer = setTimeout(function() {
             document.querySelector('cart-drawer').refresh(true);
-          }, 1000);
+          }, 750);
           var tTimer2 = setTimeout(function() {
             document.querySelector('cart-drawer').open(true);
-          }, 1750);
+          }, 1250);
+          var tTimer3 = setTimeout(function() {
+            document.querySelector('cart-drawer').refresh(true);
+          }, 2000);
+          var tTimer4 = setTimeout(function() {
+            document.querySelector('cart-drawer').open(true);
+          }, 2500);
       });
   });
 }
 var loadoutT = setTimeout(function() {
   fixCartSnizeButtons();
-}, 2000);
+}, 1750);
 
 
 var featuresFixer = setTimeout(function() {
-  var featureCopy = document.getElementById('BCS-features').innerText;
-  var newString = featureCopy.replaceAll("Features_and_Benefits_", "");
-  var newString2 = newString.replaceAll("{'1': '", "");
-  var newString3 = newString2.replaceAll("', '2': '", "|");
-  var newString4 = newString3.replaceAll("', '3': '", "|");
-  var newString5 = newString4.replaceAll("', '4': '", "|");
-  var newString6 = newString5.replaceAll("', '5': '", "|");
-  var newString7 = newString6.replaceAll("', '6': '", "|");
-  var newString8 = newString7.replaceAll("', '7': '", "|");
-  var newString9 = newString8.replaceAll("', '8': '", "|");
-  var newString10 = newString9.replaceAll("', '9': '", "|");
-  var newString11 = newString10.replaceAll("', '10': '", "|");
-  var newString12 = newString11.replaceAll("'}", "");
-  var charArry = newString12.split('|');
-  let ul = document.querySelector('#BCS-inject-features');
-  charArry.forEach(liTxt => {
-    let li = document.createElement('li')
-    li.innerHTML = liTxt
-    ul.appendChild(li)
-  });
-  document.getElementById('BCS-features').remove();
+  if (document.getElementById('BCS-features')) {
+    var featureCopy = document.getElementById('BCS-features').innerText;
+    var newString = featureCopy.replaceAll("Features_and_Benefits_", "");
+    var newString2 = newString.replaceAll("{'1': '", "");
+    var newString3 = newString2.replaceAll("', '2': '", "|");
+    var newString4 = newString3.replaceAll("', '3': '", "|");
+    var newString5 = newString4.replaceAll("', '4': '", "|");
+    var newString6 = newString5.replaceAll("', '5': '", "|");
+    var newString7 = newString6.replaceAll("', '6': '", "|");
+    var newString8 = newString7.replaceAll("', '7': '", "|");
+    var newString9 = newString8.replaceAll("', '8': '", "|");
+    var newString10 = newString9.replaceAll("', '9': '", "|");
+    var newString11 = newString10.replaceAll("', '10': '", "|");
+    var newString12 = newString11.replaceAll("'}", "");
+    var charArry = newString12.split('|');
+    let ul = document.querySelector('#BCS-inject-features');
+    charArry.forEach(liTxt => {
+      let li = document.createElement('li')
+      li.innerHTML = liTxt
+      ul.appendChild(li)
+    });
+    document.getElementById('BCS-features').remove();
+  }
 }, 750);
+
+  var navFirstItem = document.querySelectorAll('.main-nav li:first-child');
+  navFirstItem.forEach(element => {
+    element.addEventListener('mouseover', () => {
+      document.getElementById('BCS-megaWrapper').style.display = 'block'; 
+    });
+  });
+
+  var wrapperOut = document.getElementById('BCS-megaWrapper');
+  wrapperOut.addEventListener('mouseover', () => {
+    document.getElementById('BCS-megaWrapper').style.display = 'block'; 
+  });
+  wrapperOut.addEventListener('mouseout', () => {
+    document.getElementById('BCS-megaWrapper').style.display = 'none'; 
+  });
 </script>
 
 <style>
+.cf:before, .cf:after {content:""; display:table;}
+.cf:after {clear:both;}
 #locksmith-content .cc-main-login,
 #shopify-section-main-login {
   display: none !important;
@@ -533,6 +570,121 @@ var featuresFixer = setTimeout(function() {
  #BCS-inject-features li {
   list-style: disc;
   margin-bottom: 10px;
+ }
+ .header li:not(:first-child) .main-nav__item--primary {
+  background: none;
+ }
+ .product-info .product-policies {
+  display: none;
+ }
+ #zipcode-modal-entry-dialog {
+  position: fixed;
+  overflow: auto;
+ }
+ #zipcode-modal-entry-input {
+  background: #FFF;
+  outline: none;
+ }
+ #zipcode-modal-entry-input:focus {
+  border-color: #2478CC;
+ }
+ .product-info__add-button {
+  max-width: none;
+ }
+ .product-info__dynamic-checkout-button {
+  min-width: 200px;
+ }
+ #BCS-megaWrapper {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: #F5F5F5;
+  box-shadow: 0px 2px 3px rgba(0, 0, 0, .15);
+ }
+ #BCS-megaMenu {
+  padding: 25px;
+  max-width: 1400px;
+  margin: 0 auto;
+ }
+ #BCS-megaMenu a {
+   float: left;
+   width: 21%;
+   margin: 0 2%;
+   padding: 3px 0;
+ }
+ #BCS-megaMenu a:hover {
+  text-decoration: underline;
+ }
+ .snize-results-page .reading-width h1 {
+  display: none !important;
+ }
+ .hover\:grow-media:hover .media {
+  transform: none !important;
+ }
+ .header header {
+  padding-bottom: 0 !important;
+ }
+ #shopify-section-template--20827916861680__rich_text_e8ENfE .max-w-text-large {
+  max-width: none;
+  padding-right: 40px;
+ }
+ #shopify-section-template--21038628045040__faq_AcVnHk .reading-width {
+  padding-top: 40px;
+ }
+ #shopify-section-template--21038628045040__faq_AcVnHk .reading-width,
+ .section__block.reading-width--inline,
+ .max-w-text-large,
+ .max-w-text-overlay {
+  max-width: none !important;
+ }
+ @media (min-width: 1020px) {
+  #shopify-section-template--21085971448048__multi_column_fwKAMJ li:last-child .card {
+  margin: 0;
+  max-width: 24%;
+ }
+ }
+ @media (min-width: 835px) {
+  .main-menu__content .secondary-nav-container .secondary-nav__cta {
+    padding: 7px 15px !important;
+  }
+}
+ @media screen and (max-width: 1080px) {
+  #BCS-megaMenu a {
+    float: left;
+    width: 46%;
+  }
+ }
+ @media screen and (max-width: 768px) {
+  #BCS-megaWrapper {
+    position: static;
+    background: transparent;
+  }
+  #BCS-megaMenu {
+    padding: 0 25px 30px 25px;
+  }
+  #BCS-megaMenu a {
+    display: block;
+    float: none;
+    width: 100%;
+    margin: 0;
+    color: #FFF;
+  }
+  .cc-featured-blog .media.block {
+    padding-top: 0 !important;
+  }
+  .cc-featured-blog .media.block img {
+    position: static !important;
+  }
+  #snize_results.snize-mobile-design.snize-new-version #snize-search-results-grid-mode span.snize-overhidden {
+    padding: 5px 5px 15px 15px;
+  }
+  #snize-instant-search-results.snize-ac-results-mobile {
+    top: 123px !important;
+  }
+  #snize_results.snize-mobile-design.snize-new-version div.snize-main-panel-controls {
+    display: none;
+  }
  }
  @media screen and (min-width: 769px) {
   .product > #product-media,

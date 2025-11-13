@@ -50,10 +50,10 @@
                     {% if modal_context == 'checkout' %}
                         Enter your ZIP code to ensure proper shipping and connect with your local branch.
                     {% else %}
-                        Enter your ZIP code to connect with your nearest branch location for personalized service.
+                        Enter your ZIP code to show local inventory.
                     {% endif %}
                     <br>
-                    <a href="/pages/locations" style="text-decoration: underline;">View All Branch Locations</a>
+                    <a href="/pages/locations" style="text-decoration: underline;">View Map</a>
                 </p>
             </div>
 
@@ -65,7 +65,7 @@
                             ZIP Code
                         </label>
                         <input
-                                type="text"
+                                type="tel"
                                 id="{{ modal_id }}-input"
                                 name="zipCode"
                                 class="brand-input"
@@ -100,11 +100,114 @@
                     Continue
                 </button>
             </div>
+
+
+            <div id="BCS-locations-list">
+                <div class="bcs-location"><h3>Austin</h3><p>9705 Burnet Road, Suite 312<br>Austin, TX 78758<br><a href="tel:(512) 612-9233">(512) 612-9233</a><br><a href="#" data-zip="78758" class="btn btn--primary">Set As My Branch</a></p></div><div class="bcs-location"><h3>Boston</h3><p>30 Vineland St<br>Brighton, MA 02135<br><a href="tel:(617) 206-3737">(617) 206-3737</a><br><a href="#" data-zip="02135" class="btn btn--primary">Set As My Branch</a></p></div><div class="bcs-location"><h3>Charlotte</h3><p>9800 Southern Pine Blvd. Suite N.<br>Charlotte, NC 28273<br><a href="tel:(980) 397-0455">(980) 397-0455</a><br><a href="#" data-zip="28273" class="btn btn--primary">Set As My Branch</a></p></div><div class="bcs-location"><h3>Dallas</h3><p>2241 Valwood Parkway, Suite 200<br>Farmers Branch, TX 75234<br><a href="tel:(214) 390-2201">(214) 390-2201</a><br><a href="#" data-zip="75234" class="btn btn--primary">Set As My Branch</a></p></div><div class="bcs-location"><h3>Houston</h3><p>1434 W Sam Houston Pkwy N, #190<br>Houston, TX 77043<br><a href="tel:(281) 744-4356">(281) 744-4356</a><br><a href="#" data-zip="77043" class="btn btn--primary">Set As My Branch</a></p></div><div class="bcs-location"><h3>Milwaukee</h3><p>11250 West Lapham St<br>West Allis, WI 53214<br><a href="tel:(414) 455-0562">(414) 455-0562</a><br><a href="#" data-zip="53214" class="btn btn--primary">Set As My Branch</a></p></div><div class="bcs-location"><h3>Minneapolis</h3><p>3340 Gorham Ave<br>Minneapolis, MN 55426<br><a href="tel:(952) 388-2221">(952) 388-2221</a><br><a href="#" data-zip="55426" class="btn btn--primary">Set As My Branch</a></p></div><div class="bcs-location"><h3>Nashville</h3><p>820 Fesslers Parkway<br>Nashville, TN 37210<br><a href="tel:(615) 258-7474">(615) 258-7474</a><br><a href="#" data-zip="37210" class="btn btn--primary">Set As My Branch</a></p></div><div class="bcs-location"><h3>New Jersey</h3><p>1095 Cranbury South River Rd STE 1<br>Jamesburg, NJ 08831<br><a href="tel:(201) 377-2333">(201) 377-2333</a><br><a href="#" data-zip="08831" class="btn btn--primary">Set As My Branch</a></p></div><div class="bcs-location"><h3>New Orleans</h3><p>5401 Jefferson Hwy, Suite G<br>Harahan, LA 70123<br><a href="tel:(504) 576-0556">(504) 576-0556</a><br><a href="#" data-zip="70123" class="btn btn--primary">Set As My Branch</a></p></div><div class="bcs-location"><h3>New York</h3><p>233 West 29th Street<br>New York, NY 10001<br><a href="tel:(212) 488-0229">(212) 488-0229</a><br><a href="#" data-zip="10001" class="btn btn--primary">Set As My Branch</a></p></div><div class="bcs-location"><h3>Phoenix</h3><p>1555 W University Dr Ste 106<br>Tempe, AZ 85281<br><a href="tel:(480) 682-5966">(480) 682-5966</a><br><a href="#" data-zip="85281" class="btn btn--primary">Set As My Branch</a></p></div><div class="bcs-location"><h3>Salt Lake City</h3><p>3186 South Washington Street<br>Salt Lake City, UT 84115<br><a href="tel:(385) 355-6659">(385) 355-6659</a><br><a href="#" data-zip="84115" class="btn btn--primary">Set As My Branch</a></p></div><div class="bcs-location"><h3>San Antonio</h3><p>11906 Warfield<br>San Antonio, TX 78216<br><a href="tel:(210) 874-7202">(210) 874-7202</a><br><a href="#" data-zip="78216" class="btn btn--primary">Set As My Branch</a></p></div><div class="bcs-location"><h3>San Diego</h3><p>12700 Stowe Drive, Suite 100<br>Poway, CA 92064<br><a href="tel:(858) 263-0523">(858) 263-0523</a><br><a href="#" data-zip="92064" class="btn btn--primary">Set As My Branch</a></p></div>
+            </div>
+
         </div>
     </dialog>
 
+    <script>
+    var elementsWithDataAttribute = document.querySelectorAll('[data-zip]');
+
+    elementsWithDataAttribute.forEach(element => {
+    element.addEventListener('click', function(event) {
+        var dataValue = element.dataset.zip;
+        console.log('Set Branch by Zip:', dataValue);
+        document.getElementById('zipcode-modal-entry-input').value = dataValue;
+        document.querySelector('[data-submit-zipcode]').click();
+        // var upT = setTimeout(function() {
+        //   window.location.href = '/';
+        // }, 500);
+        event.preventDefault();
+    });
+    });
+    </script>
+
     <!-- Required Styles -->
     <style>
+        #zipcode-modal-entry-input {
+            color: #000;
+            border: 2px solid #EEE;
+            background: #FFF;
+            border-radius: 8px;
+        }
+        .bcs-location {
+            border: 2px solid #EEE;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            transition: background .3s ease-in-out;
+            background: #F9F9F9;
+            float: left;
+            width: 23%;
+            margin: 1%;
+            min-height: 260px;
+            transition: all .3s ease-in-out;
+        }
+        .bcs-location:hover {
+            background: #F5F5F5;
+            box-shadow: 2px 3px 4px rgba(0,0,0, .15);
+        }
+        @media screen and (max-width: 980px) {
+            .bcs-location {
+                width: 48%;
+            }
+        }
+        @media screen and (max-width: 600px) {
+            .bcs-location {
+                width: 98%;
+            }
+        }
+        .bcs-location h3 {
+            margin: 0 0 20px 0;
+            font-weight: bold;
+            font-size: 21px;
+        }
+        .bcs-location p {
+            margin-bottom: 0;
+        }
+        .bcs-location .btn {
+            text-decoration: none;
+            margin-top: 30px;
+        }
+
+        #BCS-locations-list .bcs-location {
+            width: 94%;
+            margin: 15px 3%;
+            color: #666;
+            min-height: 0;
+            float: none;
+            position: relative;
+            padding-right: 190px;
+        }
+
+
+        #BCS-locations-list .bcs-location h3 {
+            margin-bottom: 5px;
+        }
+
+        #BCS-locations-list .bcs-location .btn {
+            margin: 0;
+            position: absolute;
+            top: 50px;
+            right: 20px;
+        }
+
+        @media screen and (max-width: 500px) {
+            #BCS-locations-list .bcs-location {
+                padding-right: 25px;
+            }
+            #BCS-locations-list .bcs-location .btn {
+                position: static;
+                top: auto;
+                right: auto;
+                margin-top: 10px;
+            }
+        }
+
         /* Dialog animations and styling */
         dialog {
             margin: auto;

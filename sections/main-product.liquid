@@ -471,8 +471,18 @@
                       {%- endif -%}
                     </div>
                   <div class="fulfillment-card__content">
-                    <p class="fulfillment-card__availability">Usually ships next day</p>
-                    <div class="fulfillment-card__cost">Calculated at checkout</div>
+                    {%- if inventory_level == 'very_low' -%}
+                      <p class="fulfillment-card__availability">Usually ships next day</p>
+                      {%- elsif inventory_level == 'low' -%}
+                      <p class="fulfillment-card__availability">Usually ships next day</p>
+                      {%- elsif inventory_level == 'backordered' -%}
+                        
+                      {%- elsif inventory_level == 'none' -%}
+                        
+                      {%- else -%}
+                      <p class="fulfillment-card__availability">Usually ships next day</p>
+                      {%- endif -%}
+                    <div class="fulfillment-card__cost">Shipping calculated at checkout</div>
                   </div>
                 </div>
               </div>
