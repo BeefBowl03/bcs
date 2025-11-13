@@ -289,11 +289,6 @@
         "disabled": false,
         "settings": {}
       },
-      "16212576608872179499": {
-        "type": "shopify://apps/sa-request-a-quote/blocks/app-embed-block/56d84fcb-37c7-4592-bb51-641b7ec5eef0",
-        "disabled": false,
-        "settings": {}
-      },
       "11391643856454973168": {
         "type": "shopify://apps/pluralcart/blocks/tools/6d5574dc-9fb8-484c-96e4-d6123e2934d8",
         "disabled": false,
