@@ -1,0 +1,288 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rich_text_Wjpyc6": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_j9G4eX": {
+          "type": "heading",
+          "settings": {
+            "heading": "breadcrumbs",
+            "heading_size": "h6",
+            "heading_h1": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_j9G4eX"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "rich_text_wa3H48": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_Xmhz9J": {
+          "type": "heading",
+          "settings": {
+            "heading": "Welcome to our CITY Branch",
+            "heading_size": "h3",
+            "heading_h1": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_Xmhz9J"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "image_banner_ijgmQx": {
+      "type": "image-banner",
+      "name": "Image banner",
+      "settings": {
+        "url": "",
+        "height_mode": "fixed",
+        "fixed_height_desktop": 400,
+        "fixed_height_mobile": 250,
+        "overlay_position": "justify-center items-center",
+        "overlay_text_align": "text-center",
+        "mob_center_text": false,
+        "mobile_stacked": false,
+        "color_scheme": "white",
+        "full_width": true,
+        "transparent_content_color": "#ffffff",
+        "tint_color": "#000000",
+        "tint_opacity": 40,
+        "prevent_animation": false
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_page_title": true,
+        "heading_align": "text-center"
+      }
+    },
+    "media_with_text_8aix4j": {
+      "type": "media-with-text",
+      "blocks": {
+        "text_xnEdaz": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>",
+            "enlarge_text": false
+          }
+        },
+        "heading_7fYUQd": {
+          "type": "heading",
+          "settings": {
+            "heading": "Media with text",
+            "heading_size": "h3",
+            "heading_h1": false
+          }
+        }
+      },
+      "block_order": [
+        "text_xnEdaz",
+        "heading_7fYUQd"
+      ],
+      "name": "Media with text",
+      "settings": {
+        "video_external": "",
+        "video_description": "",
+        "video_autoplay": false,
+        "layout": "right",
+        "image_fit": "contain",
+        "media_width": 50,
+        "media_scale": 100,
+        "text_align": "text-start",
+        "color_scheme": "none",
+        "only_content_color_scheme": false
+      }
+    },
+    "icons_with_text_mLxNez": {
+      "type": "icons-with-text",
+      "name": "Icons with text",
+      "settings": {
+        "heading": "",
+        "heading_align": "text-start",
+        "icon_size": 48,
+        "title_type_scale": "medium",
+        "text_type_scale": "medium",
+        "icon_position": "beside",
+        "mobile_stack": false,
+        "section_height": "medium",
+        "color_scheme": "1",
+        "full_width": true,
+        "dividers": "border-top border-bottom",
+        "prevent_animation": false
+      }
+    },
+    "custom_liquid_jY9La6": {
+      "type": "custom-liquid",
+      "name": "Custom HTML/Liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"gallery grid sm:grid-cols-1 lg:grid-cols-3 no-gap\"><div class=\"hover-slide-block\"><a href=\"#\" class=\"\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero1.png\"><span><strong>Local Expertise <small>▼</small></strong><ul><li>Inventory</li><li>Technical Support</li><li>Technical Solutions</li><li>Training &amp; Events</li><li>Returns</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero2.png\"><span><strong>Showroom & Warehouse <small>▼</small></strong><ul><li>15 US Locations</li><li>Inventory In Stock</li><li>Large Distribution Network</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero3.png\"><span><strong>Onsite Training <small>▼</small></strong><ul><li>Job Walks</li><li>Take Offs</li><li>Estimating</li><li>Programming</li><li>Panel Fabrication</li></ul></span></a></div></div>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "featured_collection_btRDcj": {
+      "type": "featured-collection",
+      "custom_css": [],
+      "name": "Featured collection",
+      "settings": {
+        "title": "Featured Brands",
+        "heading_align": "text-start",
+        "show_view_all": true,
+        "collection": "",
+        "layout": "carousel",
+        "card_size_mobile": "small",
+        "card_size": "small",
+        "products_to_show": 8,
+        "show_highlight_products": true,
+        "show_promo_info": false,
+        "image_ratio": "fill",
+        "promo_title": "A headline to grab attention",
+        "content": "<p>Use this card with an image to highlight your collections or introduce a promotion.</p>",
+        "link_url": "",
+        "button_label": "Button",
+        "color_scheme": "2",
+        "button_style": "btn btn--primary"
+      }
+    },
+    "rich_text_RqMRG3": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_6fgRxj": {
+          "type": "heading",
+          "settings": {
+            "heading": "Upcoming Training and Events",
+            "heading_size": "h4",
+            "heading_h1": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_6fgRxj"
+      ],
+      "custom_css": [
+        "h2 {font-size: 32px; font-weight: bold;}"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "faq_AcVnHk": {
+      "type": "faq",
+      "blocks": {
+        "category_bk7m3C": {
+          "type": "category",
+          "settings": {
+            "text": "Shipping"
+          }
+        },
+        "question_D6bbhx": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "What countries do you ship to?",
+            "text": "<p>We currently ship to the United States, Canada, Australia and the UK. To enquire about shipping to a different destination, please contact us.</p>"
+          }
+        },
+        "question_MVk7KN": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "How long will it take to receive my order?",
+            "text": "<p>Standard shipping normally takes 3-5 days. Next day shipping is available on all domestic orders (for an additional charge). International shipping times depend on the products and destination (estimated at checkout).</p>"
+          }
+        },
+        "category_zAJBwY": {
+          "type": "category",
+          "settings": {
+            "text": "Returns and Refunds"
+          }
+        },
+        "question_JPWkG7": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "How do I return a product?",
+            "text": "<p>Items must be returned within 30 days after receiving your order. Items must be returned in the same condition in which they were received, be unworn/unused, have any tags still attached, and include all the original packaging.</p>"
+          }
+        },
+        "question_M7XYqJ": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "How long will it take to receive my refund?",
+            "text": "<p>Refunds are processed within 7 days from when we receive the item(s).</p>"
+          }
+        }
+      },
+      "block_order": [
+        "category_bk7m3C",
+        "question_D6bbhx",
+        "question_MVk7KN",
+        "category_zAJBwY",
+        "question_JPWkG7",
+        "question_M7XYqJ"
+      ],
+      "name": "Collapsible content",
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "heading_align": "text-start",
+        "color_scheme": "1",
+        "full_width": true
+      }
+    }
+  },
+  "order": [
+    "rich_text_Wjpyc6",
+    "rich_text_wa3H48",
+    "image_banner_ijgmQx",
+    "main",
+    "media_with_text_8aix4j",
+    "icons_with_text_mLxNez",
+    "custom_liquid_jY9La6",
+    "featured_collection_btRDcj",
+    "rich_text_RqMRG3",
+    "faq_AcVnHk"
+  ]
+}

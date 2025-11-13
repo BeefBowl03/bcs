@@ -1,0 +1,385 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "custom_liquid_YVG67b": {
+      "type": "custom-liquid",
+      "name": "Inline styles",
+      "settings": {
+        "custom_liquid": "<style>\nbody,\n.bc-container.product-breadcrumbs {\n  background: #EFF0F0;\n}\n</style>",
+        "section_height": "xsmall",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "main": {
+      "type": "main-contact",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "show_contact_title": false,
+        "heading_align": "text-start"
+      }
+    },
+    "custom_liquid_VctdcE": {
+      "type": "custom-liquid",
+      "name": "Breadcrumbs",
+      "settings": {
+        "custom_liquid": "<div class=\"bc-container product-breadcrumbs\">\n<div>\n  <nav class=\"breadcrumbs flex justify-between w-full\" aria-label=\"Breadcrumbs\">\n    <ol class=\"breadcrumbs-list flex has-ltr-icon\">\n      <li class=\"flex items-center\">\n        <a class=\"breadcrumbs-list__link\" href=\"/\">Home</a> <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" role=\"presentation\" class=\"icon\"><path d=\"m9.693 4.5 7.5 7.5-7.5 7.5\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"></path></svg>\n      </li><li class=\"flex items-center\">\n            <a class=\"breadcrumbs-list__link\" href=\"/pages/brands\">About Us</a> <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" role=\"presentation\" class=\"icon\"><path d=\"m9.693 4.5 7.5 7.5-7.5 7.5\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"></path></svg>\n          </li><li class=\"flex items-center\">\n          <a class=\"breadcrumbs-list__link\" href=\"/pages/team\" aria-current=\"page\">Meet the Team</a>\n        </li></ol></nav>\n</div>\n\n        </div>",
+        "section_height": "small",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "custom_liquid_VFBkVx": {
+      "type": "custom-liquid",
+      "name": "Headline and Banner",
+      "settings": {
+        "custom_liquid": "<h1 class=\"h2 font-bold\">Meet Our Team</h1>\n<div>\n<img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Meet_Our_Team_Header_1.png\" />\n</div>\n<p>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "rich_text_xbxGFd": {
+      "type": "rich-text",
+      "blocks": {
+        "text_V33XYY": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>At <strong>Building Controls & Solutions</strong>, our people are the foundation of everything we do. Every member of our team is committed to helping customers design smarter systems, optimize performance, and create sustainable, efficient buildings. With deep technical expertise and a shared passion for innovation, we work collaboratively to deliver solutions that make buildings work better for people and the planet.</h2>",
+            "enlarge_text": true
+          }
+        }
+      },
+      "block_order": [
+        "text_V33XYY"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-center",
+        "text_align": "text-center",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "multi_column_fwKAMJ": {
+      "type": "multi-column",
+      "blocks": {
+        "column_dD6jg8": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/team-eric.png",
+            "media_scale": 85,
+            "heading": "Erik Chernik",
+            "text": "<p>Chief Executive Officer</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/ericchernik/"
+          }
+        },
+        "column_CPMGVN": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/team-galen.png",
+            "media_scale": 85,
+            "heading": "Galen Riddle",
+            "text": "<p>Chief Financial Officer</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/galenjriddle/"
+          }
+        },
+        "column_YAPP3j": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/team-john.png",
+            "media_scale": 85,
+            "heading": "John Strawn",
+            "text": "<p>Chief Marketing & Technology Officer</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/johnstrawn1/"
+          }
+        },
+        "column_qrfnzr": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/team-chris.png",
+            "media_scale": 85,
+            "heading": "Christopher Wenaas",
+            "text": "<p>Chief Operating Officer</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/wenaas/"
+          }
+        },
+        "column_cVHd67": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/team-rob.png",
+            "media_scale": 85,
+            "heading": "Rob Johnson",
+            "text": "<p>Vice President of Sales</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/robejohnson12/"
+          }
+        },
+        "column_qhhU8g": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/team-brian.png",
+            "media_scale": 85,
+            "heading": "Brian Ackerman",
+            "text": "<p>Regional Director - Central Region</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/brian-ackerman-1453609a/"
+          }
+        },
+        "column_G7CBCk": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/team-gavin.png",
+            "media_scale": 85,
+            "heading": "Gavin Barrett",
+            "text": "<p>Regional Director - Canada</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/gavin-barrett-12539827/"
+          }
+        },
+        "column_JaDCg9": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/team-katie.png",
+            "media_scale": 85,
+            "heading": "Katie Budd",
+            "text": "<p>General Manager - INTEC Controls</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/katiebudd/"
+          }
+        },
+        "column_fnR9Nh": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/team-gerry.png",
+            "media_scale": 85,
+            "heading": "Gerry Cellucci",
+            "text": "<p>Regional Director - Canada</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/gerry-cellucci-60716117/"
+          }
+        },
+        "column_Ug6CxT": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/team-johndaniels.png",
+            "media_scale": 85,
+            "heading": "John Daniels",
+            "text": "<p>Regional Director - Midwest Region</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/john-e-daniels-c-p-m-p-c-q-i-a5b30127/"
+          }
+        },
+        "column_XUFMJW": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/team-michael.png",
+            "media_scale": 85,
+            "heading": "Michael Flath",
+            "text": "<p>Regional Director - East Region</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/michael-flath-09555a63/"
+          }
+        },
+        "column_w6M8bH": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/team-jeff.png",
+            "media_scale": 85,
+            "heading": "Jeff Hurwitz",
+            "text": "<p>Regional Director - Northeast Region</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/jeff-hurwitz-6374a91/"
+          }
+        },
+        "column_3hkT3f": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/team-kelsey.png",
+            "media_scale": 85,
+            "heading": "Kelsey Le",
+            "text": "<p>Regional Director - West Region</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/kelsey-le-50b81625/"
+          }
+        },
+        "column_HR6CcR": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/team-jack.png",
+            "media_scale": 85,
+            "heading": "Jack Floyd",
+            "text": "<p>Director of Technical Solutions</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/jrfloyd3/"
+          }
+        },
+        "column_CWG9Tk": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "media_scale": 85,
+            "heading": "Jose Garcia",
+            "text": "<p>Director of Supply Chain & Procurement</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/josegarcia15/"
+          }
+        },
+        "column_LgMCKW": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "media_scale": 85,
+            "heading": "Will Howell",
+            "text": "<p>Director of eCommerce</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/will-howell/"
+          }
+        },
+        "column_xLBmzj": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "media_scale": 85,
+            "heading": "Rick Jones",
+            "text": "<p>Director of Business Strategy & Development</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/rick-jones-50997115/"
+          }
+        },
+        "column_3cizBz": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "media_scale": 85,
+            "heading": "Marcus Ludwig",
+            "text": "<p>Director of Human Resources</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/marcus-ludwig1/"
+          }
+        },
+        "column_F46TNk": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/Meet-Our-Team-Headshots-Kristine-Reeder-500x500.png",
+            "media_scale": 85,
+            "heading": "Kristine Reeder",
+            "text": "<p>Director of Marketing</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/kristinereeder/"
+          }
+        },
+        "column_RKBFRh": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/Meet-Our-Team-Headshots-Dan-Robertson-500x500.png",
+            "media_scale": 85,
+            "heading": "Dan Robertson",
+            "text": "<p>Director of Operations</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/dan-robertson-352b2514/"
+          }
+        },
+        "column_fhJet9": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/Meet-Our-Team-Headshots-Ethan-Wood-500x500.png",
+            "media_scale": 85,
+            "heading": "Ethan Wood",
+            "text": "<p>Controller</p>",
+            "button_label": "",
+            "button_link": "https://www.linkedin.com/in/ethanwood10/"
+          }
+        }
+      },
+      "block_order": [
+        "column_dD6jg8",
+        "column_CPMGVN",
+        "column_YAPP3j",
+        "column_qrfnzr",
+        "column_cVHd67",
+        "column_qhhU8g",
+        "column_G7CBCk",
+        "column_JaDCg9",
+        "column_fnR9Nh",
+        "column_Ug6CxT",
+        "column_XUFMJW",
+        "column_w6M8bH",
+        "column_3hkT3f",
+        "column_HR6CcR",
+        "column_CWG9Tk",
+        "column_LgMCKW",
+        "column_xLBmzj",
+        "column_3cizBz",
+        "column_F46TNk",
+        "column_RKBFRh",
+        "column_fhJet9"
+      ],
+      "custom_css": [
+        ".card {background: #fff; border-radius: 8px; box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.1);}",
+        ".card h3 {font-size: 17px; font-weight: bold;}",
+        ".container > ul {padding-left: 40px; padding-right: 40px;}",
+        ".card.color-scheme .card__info {padding-top: 0;}",
+        ".btn--icon.btn--lg {border-radius: 8px; background: #0066c8 url(https://cdn.shopify.com/s/files/1/0777/5118/9744/files/linked-in.png?v=1762801090) no-repeat center center; padding: 4px; background-size: 21px; color: transparent;}"
+      ],
+      "name": "Multi-column",
+      "settings": {
+        "title": "",
+        "heading_align": "text-start",
+        "button_label": "",
+        "button_link": "",
+        "layout": "grid",
+        "column_size": "small",
+        "column_align": "left",
+        "media_align": "text-center",
+        "image_ratio": "1",
+        "color_scheme": "1",
+        "button_style": "link"
+      }
+    }
+  },
+  "order": [
+    "custom_liquid_YVG67b",
+    "main",
+    "custom_liquid_VctdcE",
+    "custom_liquid_VFBkVx",
+    "rich_text_xbxGFd",
+    "multi_column_fwKAMJ"
+  ]
+}

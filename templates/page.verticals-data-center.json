@@ -1,0 +1,362 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "custom_liquid_kiHqJr": {
+      "type": "custom-liquid",
+      "name": "Custom HTML/Liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"bc-container product-breadcrumbs\">\n<div>\n  <nav class=\"breadcrumbs flex justify-between w-full\" aria-label=\"Breadcrumbs\">\n    <ol class=\"breadcrumbs-list flex has-ltr-icon\">\n      <li class=\"flex items-center\">\n        <a class=\"breadcrumbs-list__link\" href=\"/\">Home</a> <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" role=\"presentation\" class=\"icon\"><path d=\"m9.693 4.5 7.5 7.5-7.5 7.5\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"></path></svg>\n      </li><li class=\"flex items-center\">\n            <a class=\"breadcrumbs-list__link\" href=\"/pages/verticals-data-center</a> <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" role=\"presentation\" class=\"icon\"><path d=\"m9.693 4.5 7.5 7.5-7.5 7.5\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"></path></svg>\n          </li><li class=\"flex items-center\">\n          <a class=\"breadcrumbs-list__link\" href=\"/pages/verticals-data-center\" aria-current=\"page\">Verticals-Data-Center</a>\n        </li></ol></nav>\n</div>\n\n        </div>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "rich_text_wa3H48": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_Xmhz9J": {
+          "type": "heading",
+          "settings": {
+            "heading": "Data Center Solutions",
+            "heading_size": "h3",
+            "heading_h1": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_Xmhz9J"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "image_banner_ijgmQx": {
+      "type": "image-banner",
+      "name": "Image banner",
+      "settings": {
+        "image_desktop": "shopify://shop_images/DataCenterHeader.jpg",
+        "url": "",
+        "height_mode": "fixed",
+        "fixed_height_desktop": 400,
+        "fixed_height_mobile": 250,
+        "overlay_position": "justify-center items-center",
+        "overlay_text_align": "text-center",
+        "mob_center_text": false,
+        "mobile_stacked": false,
+        "color_scheme": "white",
+        "full_width": true,
+        "transparent_content_color": "#ffffff",
+        "tint_color": "#000000",
+        "tint_opacity": 40,
+        "prevent_animation": false
+      }
+    },
+    "rich_text_9yhCmB": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-center",
+        "text_align": "text-center",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "rich_text_rnzabG": {
+      "type": "rich-text",
+      "blocks": {
+        "text_34Fhqx": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>With the growing demand for artificial intelligence, data centers have become increasingly complex, making the selection of the right building partner more important than ever for the success of your data center building management system. </h2><h2>At Building Controls & Solutions, we can provide for all the intricacies of a data center BMS project.</h2>",
+            "enlarge_text": true
+          }
+        }
+      },
+      "block_order": [
+        "text_34Fhqx"
+      ],
+      "custom_css": [],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "media_with_text_hYnz37": {
+      "type": "media-with-text",
+      "blocks": {
+        "heading_3Ujnak": {
+          "type": "heading",
+          "settings": {
+            "heading": "Why BCS?",
+            "heading_size": "h3",
+            "heading_h1": false
+          }
+        },
+        "text_UVttbJ": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Sourcing parts for a data center BMS project can be complex and time-consuming. With over 1 million products from leading brands like Belimo, JCI, and Functional Devices, we simplify your process by offering everything you need in one place. Shop in-store or online and enjoy quick, direct shipping—helping you finish your project efficiently and hassle-free.</p>",
+            "enlarge_text": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_3Ujnak",
+        "text_UVttbJ"
+      ],
+      "name": "Media with text",
+      "settings": {
+        "image": "shopify://shop_images/WhyBCS.jpg",
+        "video_external": "",
+        "video_description": "",
+        "video_autoplay": false,
+        "layout": "left",
+        "image_fit": "contain",
+        "media_width": 50,
+        "media_scale": 100,
+        "text_align": "text-start",
+        "color_scheme": "none",
+        "only_content_color_scheme": false
+      }
+    },
+    "featured_collection_btRDcj": {
+      "type": "featured-collection",
+      "custom_css": [],
+      "name": "Featured collection",
+      "settings": {
+        "title": "Featured Products",
+        "heading_align": "text-start",
+        "show_view_all": true,
+        "collection": "data-centers",
+        "layout": "carousel",
+        "card_size_mobile": "small",
+        "card_size": "small",
+        "products_to_show": 8,
+        "show_highlight_products": true,
+        "show_promo_info": false,
+        "image_ratio": "fill",
+        "promo_title": "FREE SHIPPING!",
+        "content": "<p>For a limited time, enjoy free shipping on your online order.</p>",
+        "link_url": "",
+        "button_label": "Button",
+        "color_scheme": "2",
+        "button_style": "btn btn--primary"
+      }
+    },
+    "rich_text_mJ9nRh": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_HtXR9A": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our Expertise",
+            "heading_size": "h3",
+            "heading_h1": false
+          }
+        },
+        "text_AECcNQ": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The use of artificial intelligence in consumer and business applications continues to grow, making data centers more complex to design effectively. Even minor inefficiencies can significantly impact security, energy efficiency, and overall costs. </p><p>The experts at Building Controls & Solutions bring real-world experience and deep industry knowledge to support your data center BMS project. We assist with product selection, cost-saving solutions, data center design, initial setup and installation, energy-efficient designs, security and risk management for data protection, ongoing maintenance, optimizing existing data centers, and future-proofing to minimize costly upgrades.  </p><p>Our team provides comprehensive consultation throughout each project phase, ensuring that your data center infrastructure aligns with your strategic goals. We stay updated on industry trends and emerging technologies, enabling us to recommend the latest solutions for improved operational reliability and sustainability. From feasibility studies and detailed planning to post-installation support and continuous optimization, we are committed to maximizing your return on investment and delivering lasting value to your organization. </p>",
+            "enlarge_text": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_HtXR9A",
+        "text_AECcNQ"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "rich_text_RXPgDR": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_page_title": true,
+        "heading_align": "text-center"
+      }
+    },
+    "icons_with_text_mLxNez": {
+      "type": "icons-with-text",
+      "name": "Icons with text",
+      "settings": {
+        "heading": "",
+        "heading_align": "text-start",
+        "icon_size": 48,
+        "title_type_scale": "medium",
+        "text_type_scale": "medium",
+        "icon_position": "beside",
+        "mobile_stack": false,
+        "section_height": "medium",
+        "color_scheme": "1",
+        "full_width": true,
+        "dividers": "border-top border-bottom",
+        "prevent_animation": false
+      }
+    },
+    "rich_text_jRdTCr": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_QYCBxL": {
+          "type": "heading",
+          "settings": {
+            "heading": "More Resources",
+            "heading_size": "h3",
+            "heading_h1": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_QYCBxL"
+      ],
+      "disabled": true,
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-center",
+        "text_align": "text-center",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "custom_liquid_GcjYBb": {
+      "type": "custom-liquid",
+      "name": "Custom HTML/Liquid",
+      "settings": {
+        "custom_liquid": "<script src=\"https://js.hsforms.net/forms/embed/5332139.js\" defer></script>\n<div class=\"hs-form-frame\" data-region=\"na1\" data-form-id=\"392e727c-fd8a-4eda-a74e-d812d7966dd1\" data-portal-id=\"5332139\"></div>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "custom_liquid_jY9La6": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "Custom HTML/Liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"gallery grid sm:grid-cols-1 lg:grid-cols-3 no-gap\"><div class=\"hover-slide-block\"><a href=\"#\" class=\"\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero1.png\"><span><strong>Local Expertise <small>▼</small></strong><ul><li>Inventory</li><li>Technical Support</li><li>Technical Solutions</li><li>Training &amp; Events</li><li>Returns</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero2.png\"><span><strong>Showroom & Warehouse <small>▼</small></strong><ul><li>15 US Locations</li><li>Inventory In Stock</li><li>Large Distribution Network</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero3.png\"><span><strong>Technical Solutions <small>▼</small></strong><ul><li>Job Walks</li><li>Take Offs</li><li>Estimating</li><li>Programming</li><li>Panel Fabrication</li></ul></span></a></div></div>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "faq_AcVnHk": {
+      "type": "faq",
+      "blocks": {
+        "question_M7XYqJ": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "What is the benefit of a data center BMS?",
+            "text": "<p>In addition to occupant comfort, a data center BMS platform also needs to optimize various operations to maintain server uptime. The ever-growing dependence on online data can put a strain on the physical demands needed to maintain uptime. A building management system for data centers can easily meet the strict criteria, all while providing numerous financial and sustainability benefits to stakeholders.</p>"
+          }
+        },
+        "question_JPWkG7": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "Is a BMS system for a data center a risk for cybersecurity attacks?",
+            "text": "<p>A data center BMS setup doesn’t connect to the data center itself, so bad actors might not use it as a means of accessing the sensitive data stored within the servers. However, the BMS does use various forms of network communication to monitor and respond to changes in building temperature, water flow, and even personnel access. Ensure that security measures are in place to prevent hackers from taking advantage of this weak point.</p>"
+          }
+        },
+        "question_D6bbhx": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "Does a data center BMS affect its tier rating?",
+            "text": "<p>The scale and redundancies built into a BMS system can have an effect on a data center’s tier rating. A Tier 1 data center runs the risk of outages or power failures due to a basic BMS system in place that is meant to automate basic processes. However, a Tier 4 data center, used by financial institutions, energy suppliers, and high-end tech companies, has multiple redundancies across various parts of the system, including cooling, power, and network parts that meet strict requirements.</p>"
+          }
+        },
+        "question_MVk7KN": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "Is a data center BMS the same thing as a DCIM?",
+            "text": "<p>A BMS is separate from a DCIM. The former is a system designed to monitor and control the structure that houses the data center. It deals with <a href=\"https://www.building-controls.com/product-type/hvac-products\"><span style=\"text-decoration:underline\">HVAC</span></a>, lighting, access, and other building-related systems. A DCIM, or data center infrastructure management system, is focused on monitoring and operating the data center itself. It looks at various metrics, including power usage, server uptime, and overall data capacity, to find ways to optimize data center performance.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_M7XYqJ",
+        "question_JPWkG7",
+        "question_D6bbhx",
+        "question_MVk7KN"
+      ],
+      "name": "Collapsible content",
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "heading_align": "text-start",
+        "color_scheme": "1",
+        "full_width": true
+      }
+    }
+  },
+  "order": [
+    "custom_liquid_kiHqJr",
+    "rich_text_wa3H48",
+    "image_banner_ijgmQx",
+    "rich_text_9yhCmB",
+    "rich_text_rnzabG",
+    "media_with_text_hYnz37",
+    "featured_collection_btRDcj",
+    "rich_text_mJ9nRh",
+    "rich_text_RXPgDR",
+    "main",
+    "icons_with_text_mLxNez",
+    "rich_text_jRdTCr",
+    "custom_liquid_GcjYBb",
+    "custom_liquid_jY9La6",
+    "faq_AcVnHk"
+  ]
+}

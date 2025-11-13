@@ -1,0 +1,265 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "custom_liquid_YVG67b": {
+      "type": "custom-liquid",
+      "name": "Inline styles",
+      "settings": {
+        "custom_liquid": "<style>\nbody,\n.bc-container.product-breadcrumbs {\n  background: #EFF0F0;\n}\n</style>",
+        "section_height": "xsmall",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "main": {
+      "type": "main-contact",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "show_contact_title": false,
+        "heading_align": "text-start"
+      }
+    },
+    "custom_liquid_VctdcE": {
+      "type": "custom-liquid",
+      "name": "Breadcrumbs",
+      "settings": {
+        "custom_liquid": "<div class=\"bc-container product-breadcrumbs\">\n<div>\n  <nav class=\"breadcrumbs flex justify-between w-full\" aria-label=\"Breadcrumbs\">\n    <ol class=\"breadcrumbs-list flex has-ltr-icon\">\n      <li class=\"flex items-center\">\n        <a class=\"breadcrumbs-list__link\" href=\"/\">Home</a> <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" role=\"presentation\" class=\"icon\"><path d=\"m9.693 4.5 7.5 7.5-7.5 7.5\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"></path></svg>\n      </li><li class=\"flex items-center\">\n            <a class=\"breadcrumbs-list__link\" href=\"/pages/locations\">Locations</a> <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" role=\"presentation\" class=\"icon\"><path d=\"m9.693 4.5 7.5 7.5-7.5 7.5\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"></path></svg>\n          </li><li class=\"flex items-center\">\n          <a class=\"breadcrumbs-list__link\" href=\"/pages/austin-tx\" aria-current=\"page\">Austin</a>\n        </li></ol></nav>\n</div>\n\n        </div>",
+        "section_height": "small",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "custom_liquid_VFBkVx": {
+      "type": "custom-liquid",
+      "name": "Headline and Banner",
+      "settings": {
+        "custom_liquid": "<h1 class=\"h2 font-bold\">Welcome to our Austin Branch</h1>\n<div>\n<img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/banner-houston.png\" style=\"display:block;width:100%;height:auto;\" />\n</div>\n<p>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "custom_liquid_77bHKq": {
+      "type": "custom-liquid",
+      "name": "Map Embed",
+      "settings": {
+        "custom_liquid": "<script src=\"https://maps.googleapis.com/maps/api/js?key=AIzaSyASat8hvJYJMcHnoPeG-g8ZP-PjqHKDHoU&amp;v=weekly&amp;libraries=marker\"></script>\n<script>\nvar BC_BRANCHES;\nvar BC_LOCATION = 'Austin';\nvar BC_CENTER_LAT = 30.380637;\nvar BC_CENTER_LNG = -97.723891;\nvar BC_ZOOM_LEVEL = 10;\n\n// firebase\nvar fbscript=document.createElement(\"script\");\nfbscript.type=\"text/javascript\";\nfbscript.id =\"fbscript\";\nfbscript.src=\"https://www.gstatic.com/firebasejs/3.6.4/firebase.js\";\ndocument.head.appendChild(fbscript);\n\n// bind firebase to globals\ndocument.getElementById('fbscript').addEventListener('load', function() {\n  var config = {\n      apiKey: \"AIzaSyANOaraezwEfQLm0whv8Mnf7Hzwpg-Y6HM\",\n      authDomain: \"building-controls-solutions.firebaseapp.com\",\n      databaseURL: \"https://building-controls-solutions-default-rtdb.firebaseio.com\",\n      projectId: \"building-controls-solutions\",\n      storageBucket: \"building-controls-solutions.firebasestorage.app\",\n      messagingSenderId: \"772277939166\",\n      appId: \"1:772277939166:web:ecec24cac0a16bb48bcb4f\"\n    };\n  firebase.initializeApp(config);\n\n  var locationsData = firebase.database().ref('/locations/');\n  locationsData.once('value', function(snap) {\n    var fullData = snap.val();\n\n    BC_BRANCHES = fullData;\n    BC_BRANCHES.sort((a, b) => a.Name.localeCompare(b.Name));\n\n    for (const val of BC_BRANCHES) {\n      // console.log('LOCATION:')\n      // console.log(val)\n      if (val.Name == BC_LOCATION) {\n        document.getElementById('BCS-locations-inject').innerHTML += '<div class=\"bcs-location\"><h3>'+val.Name+'</h3><p>'+val.Address+'<br>'+val.City+', '+val.State+' '+val.Zip+'<br><br>Store Hours: '+val.Hours+' CT<br>Monday-Friday</a><br><a href=\"#\" data-zip=\"'+val.Zip+'\" class=\"btn btn--primary\">Set As My Branch</a></p></div><div class=\"bcs-location store-manager\"><img src=\"'+val.Headshot+'\" /><p><strong>To place an order or for help, call '+val.Manager+' your '+val.Name+' Branch Manager.</strong><a href=\"tel:'+val.Phone+'\" class=\"btn bg-brand-yellow\"><svg class=\"icon icon--phone\" width=\"17\" height=\"17\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\" role=\"presentation\"><path stroke=\"currentColor\" d=\"M11,8.92l-2.75.53A6.82,6.82,0,0,1,4.61,5.79L5.12,3,4.15.46H1.65A1.2,1.2,0,0,0,.42,1.82,13.93,13.93,0,0,0,3.94,9.45a17.1,17.1,0,0,0,8.2,4.08,1.22,1.22,0,0,0,1.47-1.23V9.91Z\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1\" transform=\"translate(1.5 1.5)\"></path></svg> '+val.Phone+'</a></p></div>';\n      }\n    }\n\n    var elementsWithDataAttribute = document.querySelectorAll('[data-zip]');\n\n    elementsWithDataAttribute.forEach(element => {\n      element.addEventListener('click', function(event) {\n        var dataValue = element.dataset.zip;\n        console.log('Set Branch by Zip:', dataValue);\n        document.getElementById('zipcode-modal-entry-input').value = dataValue;\n        document.querySelector('[data-submit-zipcode]').click();\n        var upT = setTimeout(function() {\n          window.location.href = '/';\n        }, 500);\n        event.preventDefault();\n      });\n    });\n\n\n    async function initMap() {\n      const { Map, InfoWindow } = await google.maps.importLibrary(\"maps\");\n      const { AdvancedMarkerElement, PinElement } = await google.maps.importLibrary(\"marker\");\n\n      var zoomLevel = BC_ZOOM_LEVEL;\n      const map = new Map(document.getElementById('BCS-map'), {\n        zoom: zoomLevel,\n        center: new google.maps.LatLng(BC_CENTER_LAT, BC_CENTER_LNG),\n        streetViewControl: false,\n        mapId: 'BCS-map'\n      });\n\n      for (const val of BC_BRANCHES) {\n        // console.log(val)\n        if (val.Name == BC_LOCATION) {\n          var infoContent = '<div style=\"text-align:center;\"><strong style=\"font-weight:bold;font-size:16px;\">'+val.Name+'</strong><br>'+val.Address+'<br>'+val.City+', '+val.State+' '+val.Zip+'<br><a href=\"tel:'+val.Phone+'\" style=\"text-decoration:none;\">'+val.Phone+'</a><br><img style=\"max-width:80px;margin:10px auto 0;border-radius:100px;padding:0;\" src=\"'+val.Headshot+'\" /><br><strong>Store Manager: </strong>'+val.Manager+'<br><a href=\"#\" data-zipper=\"'+val.Zip+'\" class=\"btn btn--primary\" style=\"text-decoration:none;margin-top:10px;\">Set As My Branch</a></div>';\n          const infoWindow = new InfoWindow();\n          const pinBackground = new PinElement({\n            background: '#008C26',\n            borderColor: '#008C26',\n            glyphSrc: 'https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Google-Map-Icon-300x300-white.png',\n          });\n          const marker = new AdvancedMarkerElement({\n            map,\n            position: { lat: val.Latitude, lng: val.Longitude },\n            gmpClickable: true,\n            content: pinBackground.element,\n            title: infoContent,\n          });\n          marker.addListener('click', ({ domEvent, latLng }) => {\n            const { target } = domEvent;\n            infoWindow.close();\n            infoWindow.setContent(marker.title);\n            infoWindow.open(marker.map, marker);\n\n            var timerTest = setTimeout(function() {\n              var mapElementsWithDataAttribute = document.querySelectorAll('[data-zipper]');\n              mapElementsWithDataAttribute.forEach(element => {\n                element.addEventListener('click', function(event) {\n                  var dataValue = element.dataset.zipper;\n                  console.log('Set Map Branch by Zip:', dataValue);\n                  document.getElementById('zipcode-modal-entry-input').value = dataValue;\n                  document.querySelector('[data-submit-zipcode]').click();\n                  var upT = setTimeout(function() {\n                    window.location.href = '/';\n                  }, 500);\n                  event.preventDefault();\n                });\n              });\n            }, 500);\n\n          });\n        }\n      }\n    \n    }\n    initMap();\n\n\n  });\n\n});\n</script>\n\n<style>\n  #BCS-locations-inject .bcs-location {\n    border: 2px solid #DDD;\n    border-radius: 0;\n    padding: 25px;\n    margin-bottom: 30px;\n    transition: background .3s ease-in-out;\n    background: #FFF;\n    float: none;\n    width: 100%;\n    margin: 0;\n    min-height: 0;\n    text-align: center;\n  }\n  #BCS-locations-inject .bcs-location.store-manager {\n    background: #DDD;\n    padding-left: 135px;\n    position: relative;\n    text-align: left;\n  }\n  #BCS-locations-inject .bcs-location.store-manager .btn {\n    margin-top: 10px;\n  }\n  #BCS-locations-inject .bcs-location.store-manager img {\n    position: absolute;\n    top: 20px;\n    left: 20px;\n    width: 100px;\n    height: auto;\n    display: block;\n  }\n  .bcs-location h3 {\n    margin: 0 0 20px 0;\n    font-weight: bold;\n    font-size: 21px;\n  }\n  .bcs-location p {\n    margin-bottom: 0;\n  }\n  .bcs-location .btn {\n    text-decoration: none;\n    margin-top: 30px;\n  }\n  h1.page__title {\n    display: none !important;\n  }\n  #BCS-map {\n    height: 400px;\n    margin-bottom: 0;\n    float: right;\n    width: 70%;\n  }\n  .page__content.reading-width {\n     max-width: none !important;\n    margin-top: 0 !important;\n  }\n  .section--template,\n  .container > .reading-width {\n    margin: 0 !important;\n  }\n  #BCS-locations-inject {\n    margin-bottom: 0;\n    float:left;\n    width: 29%;\n  }\n  #BCS-locations-inject:before, #BCS-locations-inject:after {content:\"\"; display:table;}\n  #BCS-locations-inject:after {clear:both;}\n  @media screen and (max-width: 600px) {\n    #BCS-map,\n    #BCS-locations-inject {\n      float: none;\n      width: 100%;\n      display: block;\n    }\n  }\n</style>\n<div class=\"location-map cf\">\n  <div id=\"BCS-map\"></div>\n  <div id=\"BCS-locations-inject\"></div>\n</div>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "custom_liquid_CrrwUY": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "custom_css": [
+        ".store-information {border: 2px solid #ddd; padding: 20px; background: #fff;}",
+        ".store-information h2 {font-weight: bold; font-size: 16px; margin-bottom: 0;}"
+      ],
+      "name": "Store Info",
+      "settings": {
+        "custom_liquid": "<div class=\"store-information\">\n<h2 class=\"h6\">Branch and Warehouse Hours</h4>\n<p>Monday - Friday 9AM - 5PM</p>\n<br>\n<h2 class=\"h6\">Branch Features</h4>\n<p>Showroom<br>Training Facility</p>\n</div>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "custom_liquid_mA74eV": {
+      "type": "custom-liquid",
+      "name": "Slide Blocks",
+      "settings": {
+        "custom_liquid": "<div class=\"gallery grid sm:grid-cols-1 lg:grid-cols-3 no-gap\"><div class=\"hover-slide-block\"><a><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero1.png\"><span><strong>Local Expertise <small>▼</small></strong><ul><li>Inventory & Returns</li><li>Product Technical Support</li><li>Job-specific Technical Solutions</li><li>Training &amp; Events</li></ul></span></a></div><div class=\"hover-slide-block\"><a><img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/warehouse.jpg\"><span><strong>Showroom & Warehouse <small>▼</small></strong><ul><li>In-Stock Inventory</li><li>Will Call or Walk-In</li><li>Large Distribution Network</li><li>Store-to-Site Shipping</li></ul></span></a></div><div class=\"hover-slide-block\"><a><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero3.png\"><span><strong>Onsite Training <small>▼</small></strong><ul><li>New Product Introduction</li><li>Technical & Product Certification</li><li>Beginner to Pro Levels</li><li>Product Programming Training</li></ul></span></a></div></div>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "collection_list_WMmiB3": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_MpPDK8": {
+          "type": "collection",
+          "settings": {
+            "collection": "belimo",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_belimo.png"
+          }
+        },
+        "collection_NjqM3B": {
+          "type": "collection",
+          "settings": {
+            "collection": "dwyeromega",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_dwyer.png"
+          }
+        },
+        "collection_py8896": {
+          "type": "collection",
+          "settings": {
+            "collection": "functional-devices",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_functional-devices.png"
+          }
+        },
+        "collection_xnjy8B": {
+          "type": "collection",
+          "settings": {
+            "collection": "honeywell",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_honeywell.png"
+          }
+        },
+        "collection_xX4hhY": {
+          "type": "collection",
+          "settings": {
+            "collection": "johnson-controls",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_johnson_controls.png"
+          }
+        },
+        "collection_M679rH": {
+          "type": "collection",
+          "settings": {
+            "collection": "vykon",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_vykon.png"
+          }
+        },
+        "collection_bYezmV": {
+          "type": "collection",
+          "settings": {
+            "collection": "belimo",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_belimo.png"
+          }
+        },
+        "collection_FVxm9n": {
+          "type": "collection",
+          "settings": {
+            "collection": "bapi",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_bapi.png"
+          }
+        },
+        "collection_PXey8x": {
+          "type": "collection",
+          "settings": {
+            "collection": "asi-1",
+            "image": "shopify://shop_images/Brand_pages_vendor_logo_asi-controls.png"
+          }
+        }
+      },
+      "block_order": [
+        "collection_MpPDK8",
+        "collection_NjqM3B",
+        "collection_py8896",
+        "collection_xnjy8B",
+        "collection_xX4hhY",
+        "collection_M679rH",
+        "collection_bYezmV",
+        "collection_FVxm9n",
+        "collection_PXey8x"
+      ],
+      "custom_css": [
+        "ul.grid {padding: 0px; row-gap: 40px;}",
+        ".img-fit {object-fit: contain;}",
+        ".card {border-radius: 8px; overflow: hidden; transition: all 0.3s ease-in-out; box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.05);}",
+        ".card:hover {box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.15);}",
+        ".card .card__info {display: none;}",
+        ".hover\\:grow-media:hover .media {transform: none;}"
+      ],
+      "name": "Collection list",
+      "settings": {
+        "title": "Featured Brands",
+        "heading_align": "text-start",
+        "button_label": "",
+        "button_link": "",
+        "layout": "carousel",
+        "card_size": "small",
+        "use_product_image": false,
+        "circle_image": false,
+        "show_border": false,
+        "color_scheme": "none",
+        "full_width": true
+      }
+    },
+    "faq_wLf7kG": {
+      "type": "faq",
+      "blocks": {
+        "category_pT6PNT": {
+          "type": "category",
+          "settings": {
+            "text": "Frequently Asked Questions"
+          }
+        },
+        "question_JPWinP": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "What services are offered at the Austin location?",
+            "text": "<p>In addition to providing building automation and building control parts, our Houston location also hosts numerous events throughout the year, from product spotlights to full-day training sessions on the latest advancements in building automation. Our locations also feature local experts who provide not only advice and suggestions for your project needs, but also solutions tailored to your constraints and criteria.</p>"
+          }
+        },
+        "question_9YBFKb": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "What events are available at this location?",
+            "text": "<p>The events at our Houston location, as well as at our other 14 locations in the U.S., can range from industry-wide showcases to in-depth training on specific procedures such as cloud networking and CCTs. We also offer virtual training sessions for specific certification courses. To see the full schedule, check out our updated <a href=\"https://www.building-controls.com/event-calendar\"><span style=\"text-decoration:underline\">event calendar</span></a>.</p>"
+          }
+        },
+        "question_NceRGi": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "How do I return a product?",
+            "text": "<p>Items must be returned within 30 days after receiving your order. Items must be returned in the same condition in which they were received, be unworn/unused, have any tags still attached, and include all the original packaging.</p>"
+          }
+        },
+        "question_3JXt8M": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "Do you offer bulk orders?",
+            "text": "<p>We can easily fulfill bulk orders thanks to our massive catalog of parts from over 300 suppliers. To that end, we offer free shipping on any order over $495. To start your bulk order process, fill out our <a href=\"https://www.building-controls.com/quote-request\"><span style=\"text-decoration:underline\">quote request form</span></a> with your contact information and the specific part and quantity. We will work with you to provide everything you need to create a powerful, efficient building automation system.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "category_pT6PNT",
+        "question_JPWinP",
+        "question_9YBFKb",
+        "question_NceRGi",
+        "question_3JXt8M"
+      ],
+      "custom_css": [
+        ".reading-width {max-width: none;}"
+      ],
+      "name": "Collapsible content",
+      "settings": {
+        "heading": "",
+        "heading_align": "text-start",
+        "color_scheme": "none",
+        "full_width": true
+      }
+    }
+  },
+  "order": [
+    "custom_liquid_YVG67b",
+    "main",
+    "custom_liquid_VctdcE",
+    "custom_liquid_VFBkVx",
+    "custom_liquid_77bHKq",
+    "custom_liquid_CrrwUY",
+    "custom_liquid_mA74eV",
+    "collection_list_WMmiB3",
+    "faq_wLf7kG"
+  ]
+}

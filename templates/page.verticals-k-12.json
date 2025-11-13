@@ -1,0 +1,417 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rich_text_Wjpyc6": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_j9G4eX": {
+          "type": "heading",
+          "settings": {
+            "heading": "breadcrumbs",
+            "heading_size": "h6",
+            "heading_h1": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_j9G4eX"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "rich_text_wa3H48": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_Xmhz9J": {
+          "type": "heading",
+          "settings": {
+            "heading": "K-12 Solutions",
+            "heading_size": "h3",
+            "heading_h1": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_Xmhz9J"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "image_banner_ijgmQx": {
+      "type": "image-banner",
+      "name": "Image banner",
+      "settings": {
+        "image_desktop": "shopify://shop_images/K12Header.jpg",
+        "url": "",
+        "height_mode": "fixed",
+        "fixed_height_desktop": 400,
+        "fixed_height_mobile": 250,
+        "overlay_position": "justify-center items-center",
+        "overlay_text_align": "text-center",
+        "mob_center_text": false,
+        "mobile_stacked": false,
+        "color_scheme": "white",
+        "full_width": true,
+        "transparent_content_color": "#ffffff",
+        "tint_color": "#000000",
+        "tint_opacity": 40,
+        "prevent_animation": false
+      }
+    },
+    "rich_text_9yhCmB": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-center",
+        "text_align": "text-center",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "rich_text_rnzabG": {
+      "type": "rich-text",
+      "blocks": {
+        "text_34Fhqx": {
+          "type": "text",
+          "settings": {
+            "text": "<p>With K-12 campuses often spanning multiple floors or buildings, a seamless building management system is essential. Manual systems waste valuable time, effort, and money when they require monitoring, upgrades, or repairs. Additionally, finding a reliable and knowledgeable partner who can recommend the best products, solutions, and address design inefficiencies can be challenging, as large projects typically need parts and expertise from various manufacturers. </p><p>By partnering with Building Controls & Solutions, you can easily transform outdated systems into efficient, modern setups. Our extensive inventory of industry-leading products and nationwide network of experts allow us to support K-12 projects of all sizes, ensuring the best solutions for new systems, upgrades, or ongoing optimization. </p>",
+            "enlarge_text": false
+          }
+        }
+      },
+      "block_order": [
+        "text_34Fhqx"
+      ],
+      "custom_css": [],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-center",
+        "text_align": "text-center",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "media_with_text_hYnz37": {
+      "type": "media-with-text",
+      "blocks": {
+        "heading_3Ujnak": {
+          "type": "heading",
+          "settings": {
+            "heading": "Why BCS?",
+            "heading_size": "h3",
+            "heading_h1": false
+          }
+        },
+        "text_UVttbJ": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Large K-12 campuses can complicate building management, hindering timely system oversight and maintenance.  </p><p>Offering the largest in-stock selection of sensors, valves, relays, pneumatics, building automation, analytics, and IoT from top brands like Belimo, Honeywell, and Johnson Controls, we also provide nationwide expert support to help you select the best products for your needs—cost, durability, or advanced technology. </p>",
+            "enlarge_text": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_3Ujnak",
+        "text_UVttbJ"
+      ],
+      "name": "Media with text",
+      "settings": {
+        "image": "shopify://shop_images/WhyBCS.jpg",
+        "video_external": "",
+        "video_description": "",
+        "video_autoplay": false,
+        "layout": "left",
+        "image_fit": "contain",
+        "media_width": 50,
+        "media_scale": 100,
+        "text_align": "text-start",
+        "color_scheme": "none",
+        "only_content_color_scheme": false
+      }
+    },
+    "featured_collection_btRDcj": {
+      "type": "featured-collection",
+      "custom_css": [],
+      "name": "Featured collection",
+      "settings": {
+        "title": "Featured Products",
+        "heading_align": "text-start",
+        "show_view_all": true,
+        "collection": "",
+        "layout": "carousel",
+        "card_size_mobile": "small",
+        "card_size": "small",
+        "products_to_show": 8,
+        "show_highlight_products": true,
+        "show_promo_info": false,
+        "image_ratio": "fill",
+        "promo_title": "A headline to grab attention",
+        "content": "<p>Use this card with an image to highlight your collections or introduce a promotion.</p>",
+        "link_url": "",
+        "button_label": "Button",
+        "color_scheme": "2",
+        "button_style": "btn btn--primary"
+      }
+    },
+    "rich_text_qF33xe": {
+      "type": "rich-text",
+      "blocks": {
+        "button_HEi74F": {
+          "type": "button",
+          "settings": {
+            "button_1_label": "SHOP NOW",
+            "button_1_link": "",
+            "button_1_style": "btn--primary",
+            "button_2_label": "",
+            "button_2_link": "",
+            "button_2_style": "btn btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "button_HEi74F"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-center",
+        "text_align": "text-center",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "rich_text_mJ9nRh": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_HtXR9A": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our Expertise",
+            "heading_size": "h3",
+            "heading_h1": false
+          }
+        },
+        "text_AECcNQ": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Inefficiencies in building systems can cause issues for students and teachers, such as uncomfortable temperatures, poor airflow, loss of online learning access, and security vulnerabilities. Each of these problems can disrupt routines, delay lessons, impact the health of those on campus, and lead to long-term learning difficulties. Beyond these immediate effects, ongoing facility issues can reduce overall morale, increase maintenance costs, and limit opportunities for extracurricular activities. In the long term, schools struggling with poor infrastructure may find it harder to attract and retain qualified staff and may see declines in student performance, engagement, and satisfaction. </p><p>The experts at Building Controls & Solutions apply real-world experience and in-depth knowledge for K-12 campus projects. We assist with selecting suitable products, providing cost-effective solutions, initial setup and installation, enhancing security and student safety, ongoing maintenance, and optimizing existing school building management systems. </p><p>Our team offers comprehensive consultation at every stage, making sure your system infrastructure supports your goals. We stay up to date with new technologies in building management systems, allowing us to recommend state-of-the-art solutions for better reliability and sustainability.  </p>",
+            "enlarge_text": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_HtXR9A",
+        "text_AECcNQ"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-center",
+        "text_align": "text-center",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "rich_text_RXPgDR": {
+      "type": "rich-text",
+      "blocks": {
+        "text_e74Keb": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Building Controls & Solutions supllies crucial parts for efficient, budget-friendly K-12 automation systems. With 15 U.S. locations, our experts provide can expert advice and on-site support</p>",
+            "enlarge_text": true
+          }
+        },
+        "button_c9wPfH": {
+          "type": "button",
+          "settings": {
+            "button_1_label": "Deisgn Your Project",
+            "button_1_link": "",
+            "button_1_style": "btn--primary",
+            "button_2_label": "",
+            "button_2_link": "",
+            "button_2_style": "btn btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "text_e74Keb",
+        "button_c9wPfH"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-center",
+        "text_align": "text-center",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_page_title": true,
+        "heading_align": "text-center"
+      }
+    },
+    "icons_with_text_mLxNez": {
+      "type": "icons-with-text",
+      "name": "Icons with text",
+      "settings": {
+        "heading": "",
+        "heading_align": "text-start",
+        "icon_size": 48,
+        "title_type_scale": "medium",
+        "text_type_scale": "medium",
+        "icon_position": "beside",
+        "mobile_stack": false,
+        "section_height": "medium",
+        "color_scheme": "1",
+        "full_width": true,
+        "dividers": "border-top border-bottom",
+        "prevent_animation": false
+      }
+    },
+    "rich_text_jRdTCr": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_QYCBxL": {
+          "type": "heading",
+          "settings": {
+            "heading": "More Resources",
+            "heading_size": "h3",
+            "heading_h1": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_QYCBxL"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-center",
+        "text_align": "text-center",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "custom_liquid_jY9La6": {
+      "type": "custom-liquid",
+      "name": "Custom HTML/Liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"gallery grid sm:grid-cols-1 lg:grid-cols-3 no-gap\"><div class=\"hover-slide-block\"><a href=\"#\" class=\"\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero1.png\"><span><strong>Local Expertise <small>▼</small></strong><ul><li>Inventory</li><li>Technical Support</li><li>Technical Solutions</li><li>Training &amp; Events</li><li>Returns</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero2.png\"><span><strong>Showroom & Warehouse <small>▼</small></strong><ul><li>15 US Locations</li><li>Inventory In Stock</li><li>Large Distribution Network</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero3.png\"><span><strong>Technical Solutions <small>▼</small></strong><ul><li>Job Walks</li><li>Take Offs</li><li>Estimating</li><li>Programming</li><li>Panel Fabrication</li></ul></span></a></div></div>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "faq_AcVnHk": {
+      "type": "faq",
+      "blocks": {
+        "question_M7XYqJ": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "What is the benefit of a building automation systems for a school?",
+            "text": "<p>Upgrading and automating valuable infrastructure, including HVAC, water, and electrical systems, provides more than an aesthetic facelift; it also paves the way for long-term savings and efficiency that reduces costs without sacrificing comfort and performance.</p>"
+          }
+        },
+        "question_JPWkG7": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "How much does a building automation system cost?",
+            "text": "<p>The actual price is hard to determine due to numerous factors when planning a <a href=\"https://www.building-controls.com/\"><span style=\"text-decoration:underline\">building automation system</span></a> for schools. Larger institutions with complex networks and varying demands for the system can be a more expensive option due to the intricacies needed within the automation system. However, smaller schools with fewer rooms and simpler needs can have a more affordable option due to fewer requirements for standard operation.</p>"
+          }
+        },
+        "question_D6bbhx": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "What is the average lifespan of a building automation system?",
+            "text": "<p>Most BAS setups in schools can last between seven and ten years. This is due to general wear and tear on parts as well as the nature of the internal networking becoming obsolete after some time. With each passing year, make a note of the current state of the system and create a plan for replacements and repairs that can keep the system going at a low cost.</p>"
+          }
+        },
+        "question_MVk7KN": {
+          "type": "question",
+          "settings": {
+            "icon": "none",
+            "heading": "How can we ensure a smooth process when installing building automation systems for schools?",
+            "text": "<p>Multiple factors go into a smooth and stress-free process when installing and maintaining building automation systems. Before the first pieces are installed, discuss planning and design with experts to ensure the size of the space fits the demands placed on the system. During installation, ensure accurate calibration and well-placed sensors to give the system the best chances of optimizing performance all year round. Once it’s up and running, schedule routine maintenance checks so that you can spot problems in the system before they become long-term issues that can have a negative impact on the entire school.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_M7XYqJ",
+        "question_JPWkG7",
+        "question_D6bbhx",
+        "question_MVk7KN"
+      ],
+      "name": "Collapsible content",
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "heading_align": "text-start",
+        "color_scheme": "1",
+        "full_width": true
+      }
+    }
+  },
+  "order": [
+    "rich_text_Wjpyc6",
+    "rich_text_wa3H48",
+    "image_banner_ijgmQx",
+    "rich_text_9yhCmB",
+    "rich_text_rnzabG",
+    "media_with_text_hYnz37",
+    "featured_collection_btRDcj",
+    "rich_text_qF33xe",
+    "rich_text_mJ9nRh",
+    "rich_text_RXPgDR",
+    "main",
+    "icons_with_text_mLxNez",
+    "rich_text_jRdTCr",
+    "custom_liquid_jY9La6",
+    "faq_AcVnHk"
+  ]
+}
