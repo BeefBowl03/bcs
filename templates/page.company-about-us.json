@@ -9,42 +9,14 @@
  */
 {
   "sections": {
-    "rich_text_Wjpyc6": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_j9G4eX": {
-          "type": "heading",
-          "settings": {
-            "heading": "breadcrumbs",
-            "heading_size": "h6",
-            "heading_h1": false
-          }
-        }
-      },
-      "block_order": [
-        "heading_j9G4eX"
-      ],
-      "name": "Rich text",
+    "custom_liquid_Piiziy": {
+      "type": "custom-liquid",
+      "name": "Breadcrumbs",
       "settings": {
-        "text_position": "justify-start",
-        "text_align": "text-start",
-        "mob_center_text": true,
-        "wide": false,
-        "color_scheme": "none",
-        "full_width": true,
-        "prevent_animation": false
-      }
-    },
-    "rich_text_wa3H48": {
-      "type": "rich-text",
-      "name": "Rich text",
-      "settings": {
-        "text_position": "justify-start",
-        "text_align": "text-start",
-        "mob_center_text": true,
-        "wide": false,
-        "color_scheme": "none",
-        "full_width": true,
+        "custom_liquid": "<div class=\"bc-container product-breadcrumbs\">\n<div>\n  <nav class=\"breadcrumbs flex justify-between w-full\" aria-label=\"Breadcrumbs\">\n    <ol class=\"breadcrumbs-list flex has-ltr-icon\">\n      <li class=\"flex items-center\">\n        <a class=\"breadcrumbs-list__link\" href=\"/\">Home</a> <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" role=\"presentation\" class=\"icon\"><path d=\"m9.693 4.5 7.5 7.5-7.5 7.5\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"></path></svg>\n      </li><li class=\"flex items-center\">\n          <a class=\"breadcrumbs-list__link\" href=\"/pages/about-us\" aria-current=\"page\">About Us</a>\n        </li></ol></nav>\n</div>\n\n        </div>",
+        "section_height": "small",
+        "full_width": false,
+        "dividers": "none",
         "prevent_animation": false
       }
     },
@@ -56,13 +28,70 @@
         "heading_align": "text-center"
       }
     },
+    "image_banner_Y9Kj9r": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_tJUfFy": {
+          "type": "heading",
+          "settings": {
+            "heading": "Who We Are",
+            "heading_size": "h3",
+            "heading_h1": true
+          }
+        },
+        "text_cmMjiR": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Building Controls & Solutions is a strategic partner and leading distributor of parts for  building automation and management projects. With over 1 million parts in stock from best-in-class manufacturers and a nationwide network of industry experts, we support you every step of the way.</p>",
+            "enlarge_text": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_tJUfFy",
+        "text_cmMjiR"
+      ],
+      "custom_css": [
+        "p {max-width: 90%; font-size: 1.15em;}"
+      ],
+      "name": "Image banner",
+      "settings": {
+        "image_desktop": "shopify://shop_images/About-Us-Header-Map-Image-1520x750_-_Oct2025.png",
+        "image_mobile": "shopify://shop_images/Screenshot_2026-02-25_at_9.12.56_AM.png",
+        "url": "",
+        "height_mode": "auto",
+        "fixed_height_desktop": 600,
+        "fixed_height_mobile": 350,
+        "overlay_position": "justify-start items-center",
+        "overlay_text_align": "text-start",
+        "mob_center_text": false,
+        "mobile_stacked": false,
+        "color_scheme": "white",
+        "full_width": true,
+        "transparent_content_color": "#ffffff",
+        "tint_color": "#000000",
+        "tint_opacity": 0,
+        "prevent_animation": false
+      }
+    },
+    "custom_liquid_rV9jVW": {
+      "type": "custom-liquid",
+      "name": "New Interactive Timeline",
+      "settings": {
+        "custom_liquid": "<style>\n\n        .timeline-container {\n            max-width: 1200px;\n            margin: 0 auto;\n            padding: 60px 20px;\n            min-height: 700px;\n        }\n\n        .timeline-title {\n            margin-bottom: 60px;\n            text-align: left;\n        }\n\n        .timeline-wrapper {\n            position: relative;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            gap: 0px;\n            margin-bottom: 60px;\n        }\n\n        .timeline-line {\n            position: relative;\n            flex: 1;\n            height: 2px;\n            background: #ccc;\n            display: flex;\n            align-items: center;\n            justify-content: space-around;\n        }\n\n        .timeline-dot {\n            width: 40px;\n            height: 40px;\n            border-radius: 50%;\n            background: white;\n            border: 2px solid #ccc;\n            position: relative;\n            cursor: pointer;\n            transition: all 0.3s ease;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            font-size: 12px;\n            color: #AAA;\n        }\n\n        .timeline-dot.active {\n            width: 120px;\n            height: 120px;\n            background: #4a8f6a;\n            border-color: #4a8f6a;\n            font-size: 40px;\n            font-weight: bold;\n            color: white;\n            z-index: 10;\n        }\n\n        .arrow-btn {\n            width: 50px;\n            height: 50px;\n            background: #4a8f6a;\n            border: none;\n            cursor: pointer;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            transition: background 0.3s ease;\n            flex-shrink: 0;\n        }\n\n        .arrow-btn:hover {\n            background: #3d7558;\n        }\n\n        .arrow-btn svg {\n            width: 24px;\n            height: 24px;\n            fill: white;\n        }\n\n        .timeline-content {\n            text-align: center;\n            min-height: 200px;\n            background: #FFF !important;\n        }\n\n        .content-logo {\n            margin-bottom: 0;\n        }\n\n        .content-logo img {\n            max-width: 260px;\n            height: auto;\n            margin: 0 auto;\n        }\n\n        .content-text {\n            font-size: 18px;\n            color: #333;\n            max-width: 600px;\n            margin: 0 auto;\n        }\n\n        .content-item {\n            display: none;\n            opacity: 0;\n            transition: opacity 0.3s ease;\n        }\n\n        .content-item.active {\n            display: block;\n            opacity: 1;\n        }\n\n@media (max-width: 900px) {\n      .timeline-dot {\n         color: transparent;\n         width: 20px;\n         height: 20px;\n      }\n      .timeline-dot.active {\n          font-size: 30px;\n      }\n}\n\n        @media (max-width: 768px) {\n            .timeline-title {\n                font-size: 32px;\n                margin-bottom: 40px;\n            }\n\n            .timeline-dot {\n                width: 20px;\n                height: 20px;\n                font-size: 12px;\n            background: none;\n            border: none;\n            }\n\n            .timeline-dot.active {\n                width: 80px;\n                height: 80px;\n                font-size: 26px;\n            }\n\n            .arrow-btn {\n                width: 40px;\n                height: 40px;\n            }\n\n            .content-text {\n                font-size: 16px;\n            }\n        }\n    </style>\n<div class=\"timeline-container\">\n        <h3 class=\"timeline-title\">Our History</h3>\n        \n        <div class=\"timeline-wrapper\">\n            <button class=\"arrow-btn\" id=\"prevBtn\">\n                <svg viewBox=\"0 0 24 24\">\n                    <path d=\"M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z\"/>\n                </svg>\n            </button>\n\n            <div class=\"timeline-line\" id=\"timelineLine\"></div>\n\n            <button class=\"arrow-btn\" id=\"nextBtn\">\n                <svg viewBox=\"0 0 24 24\">\n                    <path d=\"M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z\"/>\n                </svg>\n            </button>\n        </div>\n\n        <div class=\"timeline-content\" id=\"timelineContent\"></div>\n    </div>\n\n    <script>\n        // Timeline data - customize this with your company's history\n        const timelineData = [\n            {\n                year: 2019,\n                content: {\n                    logo: '<img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Timeline-Logos-800x800-Relevant-Oct2025.png\">',\n                    text: \"Separated from Relevant\"\n                }\n            },\n            {\n                year: 2019,\n                content: {\n                    logo: '<img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Timeline-Logos-800x800-Amcon-Controls-Oct2025.png\">',\n                    text: \"Acquired San Antonio-Based Amcon Controls\"\n                }\n            },\n            {\n                year: 2020,\n                content: {\n                    logo: '<img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Timeline-Logos-800x800-Control-Products-Oct2025.png\">',\n                    text: \"Acquired Houston-Based Control Products\"\n                }\n            },\n            {\n                year: 2021,\n                content: {\n                    logo: '<img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Timeline-Logos-800x800-Interstate-Oct2025.png\">',\n                    text: \"Acquired Boston-Based Interstate HVAC Controls\"\n                }\n            },\n            {\n                year: 2022,\n                content: {\n                    logo: '<img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Timeline-Logos-800x800-Active-Logix-Oct2025.png\">',\n                    text: \"Acquired Charlotte-Based Activelogix\"\n                }\n            },\n            {\n                year: 2022,\n                content: {\n                    text: \"Opened Phoenix, AZ branch\"\n                }\n            },\n            {\n                year: 2022,\n                content: {\n                    logo: '<img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Timeline-Logos-800x800-ICD-Building-Automation-Oct2025.png\">',\n                    text: \"Acquired Houston-Based ICD Building Automation with locations in NC, NY, NJ, and WI\"\n                }\n            },\n            {\n                year: 2023,\n                content: {\n                    logo: '<img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Timeline-Logos-800x800-Minvalco-Oct2025.png\">',\n                    text: \"Acquired Minneapolis-Based Minvalco\"\n                }\n            },\n            {\n                year: 2023,\n                content: {\n                    text: \"Opened Nashville, TN branch\"\n                }\n            },\n            {\n                year: 2024,\n                content: {\n                    logo: '<img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Timeline-Logos-800x800-Yorkland-Controls-Oct2025.png\">',\n                    text: \"Acquired Toronto-Based Yorkland Controls + Environmental Solutions\"\n                }\n            },\n            {\n                year: 2025,\n                content: {\n                    logo: '<img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Timeline-Logos-800x800-Controlstop-Oct2025.png\">',\n                    text: \"Acquired Charlotte-Based Controlstop\"\n                }\n            }\n        ];\n\n        let currentIndex = 0; // Start at 2019 (index 4)\n\n        function initTimeline() {\n            const timelineLine = document.getElementById('timelineLine');\n            const timelineContent = document.getElementById('timelineContent');\n\n            // Create timeline dots\n            timelineData.forEach((item, index) => {\n                const dot = document.createElement('div');\n                dot.className = 'timeline-dot';\n                dot.textContent = item.year;\n                dot.dataset.index = index;\n                dot.addEventListener('click', () => goToYear(index));\n                timelineLine.appendChild(dot);\n            });\n\n            // Create content items\n            timelineData.forEach((item, index) => {\n                const contentItem = document.createElement('div');\n                contentItem.className = 'content-item';\n                \n                if (item.content.logo) {\n                    contentItem.innerHTML = `\n                        <div class=\"content-text\">${item.content.text}</div>\n                        <div class=\"content-logo\">\n                            <div style=\"font-size: 24px; font-weight: bold; color: #0066cc;\">${item.content.logo}</div>\n                        </div>\n                    `;\n                } else {\n                    contentItem.innerHTML = `\n                        <div class=\"content-text\">${item.content.text}</div>\n                    `;\n                }\n                \n                timelineContent.appendChild(contentItem);\n            });\n\n            updateTimeline();\n        }\n\n        function updateTimeline() {\n            const dots = document.querySelectorAll('.timeline-dot');\n            const contentItems = document.querySelectorAll('.content-item');\n\n            dots.forEach((dot, index) => {\n                if (index === currentIndex) {\n                    dot.classList.add('active');\n                } else {\n                    dot.classList.remove('active');\n                }\n            });\n\n            contentItems.forEach((item, index) => {\n                if (index === currentIndex) {\n                    item.classList.add('active');\n                } else {\n                    item.classList.remove('active');\n                }\n            });\n        }\n\n        function goToYear(index) {\n            currentIndex = index;\n            updateTimeline();\n        }\n\n        function nextYear() {\n            currentIndex = (currentIndex + 1) % timelineData.length;\n            updateTimeline();\n        }\n\n        function prevYear() {\n            currentIndex = (currentIndex - 1 + timelineData.length) % timelineData.length;\n            updateTimeline();\n        }\n\n        document.getElementById('nextBtn').addEventListener('click', nextYear);\n        document.getElementById('prevBtn').addEventListener('click', prevYear);\n\n        // Initialize timeline on page load\n        initTimeline();\n    </script>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
     "media_with_text_8aix4j": {
       "type": "media-with-text",
       "blocks": {
         "heading_7fYUQd": {
           "type": "heading",
           "settings": {
-            "heading": "Media with text",
+            "heading": "What We Do",
             "heading_size": "h3",
             "heading_h1": false
           }
@@ -70,7 +99,7 @@
         "text_xnEdaz": {
           "type": "text",
           "settings": {
-            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>",
+            "text": "<p>As technology evolves, builders, designers, and engineers must adapt. Buildings need to be dependable, environmentally friendly, and ergonomic. </p><p>Building Controls & Solutions has the expertise and inventory to support your building automation project from start to finish. Whether you're starting from the ground up, refurbishing, or updating, strategic approach to product selection, customized solutions, and technical knowledge give you peace of mind and ensure comfort, efficiency, and safety for your building tenants & technology. </p>",
             "enlarge_text": false
           }
         }
@@ -79,8 +108,13 @@
         "heading_7fYUQd",
         "text_xnEdaz"
       ],
+      "custom_css": [
+        "div,h2 {background: #034058; color: #fff !important;}",
+        "p {font-size: 1.15em;}"
+      ],
       "name": "Media with text",
       "settings": {
+        "image": "shopify://shop_images/About-Us-What-We-Do-Image-800x800-Oct2025.png",
         "video_external": "",
         "video_description": "",
         "video_autoplay": false,
@@ -93,61 +127,55 @@
         "only_content_color_scheme": false
       }
     },
-    "custom_liquid_M6mV6Q": {
-      "type": "custom-liquid",
-      "name": "Custom HTML/Liquid",
-      "settings": {
-        "custom_liquid": "Add HTML or Liquid code to create advanced customizations.",
-        "section_height": "default",
-        "full_width": false,
-        "dividers": "none",
-        "prevent_animation": false
-      }
-    },
-    "media_with_text_AnJVQB": {
-      "type": "media-with-text",
+    "rich_text_PBYbA9": {
+      "type": "rich-text",
       "blocks": {
-        "heading_gPV3zY": {
+        "heading_wVBKrQ": {
           "type": "heading",
           "settings": {
-            "heading": "Media with text",
-            "heading_size": "h3",
+            "heading": "Our Partners",
+            "heading_size": "h4",
             "heading_h1": false
-          }
-        },
-        "text_JCqxY7": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.</p>",
-            "enlarge_text": false
-          }
-        },
-        "button_RPmeHA": {
-          "type": "button",
-          "settings": {
-            "button_label": "Optional button",
-            "button_link": "",
-            "button_style": "btn btn--primary"
           }
         }
       },
       "block_order": [
-        "heading_gPV3zY",
-        "text_JCqxY7",
-        "button_RPmeHA"
+        "heading_wVBKrQ"
       ],
-      "name": "Media with text",
+      "custom_css": [
+        "h2 {font-weight: bold; padding-top: 40px; margin-bottom: 0; padding-bottom: 0;}",
+        ".color-scheme--transparent {margin-bottom: 0;}"
+      ],
+      "name": "Rich text",
       "settings": {
-        "video_external": "",
-        "video_description": "",
-        "video_autoplay": false,
-        "layout": "left",
-        "image_fit": "contain",
-        "media_width": 50,
-        "media_scale": 100,
+        "text_position": "justify-start",
         "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
         "color_scheme": "none",
-        "only_content_color_scheme": false
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "image_banner_XagLni": {
+      "type": "image-banner",
+      "name": "Image banner",
+      "settings": {
+        "image_desktop": "shopify://shop_images/About-Us-Partner-Logos.png",
+        "url": "https://www.building-controls.com/pages/brands",
+        "height_mode": "auto",
+        "fixed_height_desktop": 600,
+        "fixed_height_mobile": 350,
+        "overlay_position": "justify-center items-center",
+        "overlay_text_align": "text-center",
+        "mob_center_text": false,
+        "mobile_stacked": false,
+        "color_scheme": "white",
+        "full_width": true,
+        "transparent_content_color": "#ffffff",
+        "tint_color": "#000000",
+        "tint_opacity": 0,
+        "prevent_animation": false
       }
     },
     "icons_with_text_mLxNez": {
@@ -173,10 +201,10 @@
       "custom_css": [],
       "name": "Featured collection",
       "settings": {
-        "title": "Featured Brands",
+        "title": "Our Products",
         "heading_align": "text-start",
         "show_view_all": true,
-        "collection": "",
+        "collection": "frontpage",
         "layout": "carousel",
         "card_size_mobile": "small",
         "card_size": "small",
@@ -198,7 +226,7 @@
         "heading_6fgRxj": {
           "type": "heading",
           "settings": {
-            "heading": "Upcoming Training and Events",
+            "heading": "Explore More",
             "heading_size": "h4",
             "heading_h1": false
           }
@@ -225,86 +253,23 @@
       "type": "custom-liquid",
       "name": "Custom HTML/Liquid",
       "settings": {
-        "custom_liquid": "<div class=\"gallery grid sm:grid-cols-1 lg:grid-cols-3 no-gap\"><div class=\"hover-slide-block\"><a href=\"#\" class=\"\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero1.png\"><span><strong>Local Expertise <small>▼</small></strong><ul><li>Inventory</li><li>Technical Support</li><li>Technical Solutions</li><li>Training &amp; Events</li><li>Returns</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero2.png\"><span><strong>Showroom & Warehouse <small>▼</small></strong><ul><li>15 US Locations</li><li>Inventory In Stock</li><li>Large Distribution Network</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero3.png\"><span><strong>Onsite Training <small>▼</small></strong><ul><li>Job Walks</li><li>Take Offs</li><li>Estimating</li><li>Programming</li><li>Panel Fabrication</li></ul></span></a></div></div>",
+        "custom_liquid": "<div class=\"gallery grid sm:grid-cols-1 lg:grid-cols-3 no-gap\"><div class=\"hover-slide-block\"><a href=\"/pages/team\" style=\"cursor:pointer;\"><img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/About-Us-Explore-More-Meet-The-Team-500x500.png?v=1765300336\"><span style=\"height:55px !important;\"><strong>Meet The Team</strong></span></a></div><div class=\"hover-slide-block\"><a href=\"/pages/training-and-events\" style=\"cursor:pointer;\"><img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/About_Us-Explore-More-Technical-Solutions-500x500.png?v=1765300336\"><span style=\"height:55px !important;\"><strong>Training & Events</strong></span></a></div><div class=\"hover-slide-block\"><a href=\"/blogs/news\" style=\"cursor:pointer;\"><img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/About-Us-Explore-More-News-_-Resources-500x500.png?v=1765300336\"><span style=\"height:55px !important;\"><strong>News & Resources</strong></span></a></div></div>",
         "section_height": "default",
         "full_width": false,
         "dividers": "none",
         "prevent_animation": false
       }
-    },
-    "collection_list_FcGJqf": {
-      "type": "collection-list",
-      "blocks": {
-        "collection_MMfeTW": {
-          "type": "collection",
-          "settings": {
-            "collection": ""
-          }
-        },
-        "collection_mzJFHe": {
-          "type": "collection",
-          "settings": {
-            "collection": ""
-          }
-        },
-        "collection_db3Chh": {
-          "type": "collection",
-          "settings": {
-            "collection": ""
-          }
-        },
-        "collection_86Jz4w": {
-          "type": "collection",
-          "settings": {
-            "collection": ""
-          }
-        },
-        "collection_zLLYMA": {
-          "type": "collection",
-          "settings": {
-            "collection": ""
-          }
-        },
-        "collection_rDAdQT": {
-          "type": "collection",
-          "settings": {
-            "collection": ""
-          }
-        }
-      },
-      "block_order": [
-        "collection_MMfeTW",
-        "collection_mzJFHe",
-        "collection_db3Chh",
-        "collection_86Jz4w",
-        "collection_zLLYMA",
-        "collection_rDAdQT"
-      ],
-      "name": "Collection list",
-      "settings": {
-        "title": "Collections",
-        "heading_align": "text-start",
-        "button_label": "",
-        "button_link": "",
-        "layout": "carousel",
-        "card_size": "small",
-        "use_product_image": false,
-        "circle_image": true,
-        "show_border": true,
-        "color_scheme": "none",
-        "full_width": true
-      }
     }
   },
   "order": [
-    "rich_text_Wjpyc6",
-    "rich_text_wa3H48",
+    "custom_liquid_Piiziy",
     "main",
+    "image_banner_Y9Kj9r",
+    "custom_liquid_rV9jVW",
     "media_with_text_8aix4j",
-    "custom_liquid_M6mV6Q",
-    "media_with_text_AnJVQB",
+    "rich_text_PBYbA9",
+    "image_banner_XagLni",
     "icons_with_text_mLxNez",
-    "collection_list_FcGJqf",
     "featured_collection_btRDcj",
     "rich_text_RqMRG3",
     "custom_liquid_jY9La6"

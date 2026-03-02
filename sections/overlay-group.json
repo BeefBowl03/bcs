@@ -184,6 +184,7 @@
       "block_order": [
         "image_9HyQgW"
       ],
+      "disabled": true,
       "name": "Pop-up",
       "settings": {
         "trigger": "delay",

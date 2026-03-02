@@ -3,6 +3,8 @@
 {{ 'product.css' | asset_url | stylesheet_tag }}
 {{ 'product-page.css' | asset_url | stylesheet_tag }}
 
+{% capture var %}{% render 'locksmith-variables', variable: 'access_granted', scope: 'subject', subject: product %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_access_granted = true %}{% else %}{% assign locksmith_access_granted = false %}{% endif %}
+
 {%- assign messages = section.blocks | where: 'type', 'message' -%}
 {%- if messages -%}
   <script src="{{ 'product-message.js' | asset_url }}" defer="defer"></script>
@@ -256,7 +258,7 @@
           {%- when 'title' -%}
             <div class="my-6 first:mt-0 last:mb-0 -mt-1" {{ block.shopify_attributes }}>
               <h1 class="product-title h5">
-                {{ product.title | escape }}
+                {{ product.title | escape }} | {{ product.vendor }} | {{ product.metafields.custom.product-category }}
 
                 {% if block.settings.show_weight %}
                   <span
@@ -461,10 +463,10 @@
                       <span class="stock-status-text">In stock ({{ total }} units)</span>
                       {%- elsif inventory_level == 'backordered' -%}
                         <span class="w-2 h-2 bg-gray-500 rounded-full"></span>
-                        <span class="stock-status-text">Out of stock</span>
+                        <span class="stock-status-text no-stock">Out of stock</span>
                       {%- elsif inventory_level == 'none' -%}
                         <span class="w-2 h-2 bg-gray-500 rounded-full"></span>
-                        <span class="stock-status-text">Out of stock</span>
+                        <span class="stock-status-text no-stock">Out of stock</span>
                       {%- else -%}
                       <span class="stock-dot stock-dot--normal"></span>
                       <span class="stock-status-text">In stock ({{ total }} units)</span>
@@ -482,7 +484,7 @@
                       {%- else -%}
                       <p class="fulfillment-card__availability">Usually ships next day</p>
                       {%- endif -%}
-                    <div class="fulfillment-card__cost">Shipping calculated at checkout</div>
+                    <div class="fulfillment-card__cost">FREE SHIPPING</div>
                   </div>
                 </div>
               </div>
@@ -490,6 +492,8 @@
 
           {%- when 'buy-buttons' -%}
             <div class="product-info__block" {{ block.shopify_attributes }}>
+              
+              {% if locksmith_access_granted %}
               <product-form>
                 {%- form 'product', product, class: 'js-product-form js-product-form-main', id: product_form_id -%}
                   {%- liquid
@@ -563,6 +567,16 @@
                   </div>
                 {%- endform -%}
               </product-form>
+              {% else %}
+              <p>This item is part of a restricted product line and is only available for purchase by authorized accounts. Please log in with your customer account to continue.</p>
+              <script>
+              var tTt = setTimeout(function() {
+                document.querySelectorAll('.aasaved-cart-wrapper').forEach(function(el) {
+                  el.style.display = 'none';
+                });
+              }, 750);              
+              </script>
+              {% endif %}
 
               {%- if block.settings.show_pickup_availability -%}
                 {% render 'pickup-availability', current_variant: current_variant %}

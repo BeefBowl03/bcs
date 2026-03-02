@@ -11,12 +11,44 @@
   "type": "footer",
   "name": "Footer Group",
   "sections": {
+    "custom_liquid_Pjt38c": {
+      "type": "custom-liquid",
+      "name": "Snize JS Check",
+      "settings": {
+        "custom_liquid": "<script>(function () {\n  var check = setInterval(function () {\n    var snize = document.getElementById('snize_results');\n    if (snize && snize.innerHTML.trim().length > 0) {\n      document.body.classList.add('searchanize-loaded');\n      clearInterval(check);\n    }\n  }, 100);\n})();</script>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
     "custom-footer": {
       "type": "custom-footer",
-      "settings": {}
+      "settings": {
+        "company_heading": "The Smart Choice in Building Automation Products & Solutions",
+        "company_description": "In the future, buildings will all be smarter - designed, engineered, and constructed to be exceptionally dependable, environmentally efficient, and ergonomically friendly work environments.",
+        "support_heading": "Support",
+        "support_link1": "Request Literature",
+        "support_link2": "Customer Application",
+        "support_link3": "Contact Us",
+        "resources_heading": "Resources",
+        "resources_link1": "News & Resources",
+        "resources_link2": "Line Card",
+        "resources_link3": "Training & Event Calendar",
+        "account_heading": "My Account",
+        "account_link1": "Track My Order",
+        "account_link2": "Existing Order",
+        "account_link3": "Online Payment Portal",
+        "company_links_heading": "Company",
+        "company_link1": "About BCS",
+        "company_link2": "Meet the Team",
+        "company_link3": "Careers",
+        "company_link4": "Locations"
+      }
     }
   },
   "order": [
+    "custom_liquid_Pjt38c",
     "custom-footer"
   ]
 }

@@ -44,7 +44,7 @@
       "type": "custom-liquid",
       "name": "Headline and Banner",
       "settings": {
-        "custom_liquid": "<h1 class=\"h2 font-bold\">Our Brands</h1>\n<div>\n<img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/banner-brands.jpg\" />\n</div>\n<p>",
+        "custom_liquid": "<h1 class=\"h2 font-bold\">Our Brands</h1>\n<div>\n<img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/banner-brands.png?v=1763409683\">\n</div>\n<p>",
         "section_height": "default",
         "full_width": false,
         "dividers": "none",
@@ -127,7 +127,7 @@
         "collection_MpPDK8": {
           "type": "collection",
           "settings": {
-            "collection": "belimo",
+            "collection": "belimo-products",
             "image": "shopify://shop_images/Brand_pages_vendor_logo_belimo.png"
           }
         },
@@ -576,32 +576,24 @@
           "type": "question",
           "settings": {
             "icon": "none",
-            "heading": "What countries do you ship to?",
-            "text": "<p>We currently ship to the United States, Canada, Australia and the UK. To enquire about shipping to a different destination, please contact us.</p>"
+            "heading": "How do I determine the best building automation brands for my system?",
+            "text": "<p>Numerous factors will help you determine the right brand for your BAS system, including compatibility with existing features, pricing, and lifespan. The local experts at each <a href=\"https://www.building-controls.com/locations\"><span style=\"text-decoration:underline\">BCS location</span></a> can also walk you through the process. With years of real-world industry experience under the belt, our staff can easily assist you with the shopping process, allowing you to focus on designing and installing the system itself.</p>"
           }
         },
         "question_9YBFKb": {
           "type": "question",
           "settings": {
             "icon": "none",
-            "heading": "How long will it take to receive my order?",
-            "text": "<p>Standard shipping normally takes 3-5 days. Next day shipping is available on all domestic orders (for an additional charge). International shipping times depend on the products and destination (estimated at checkout).</p>"
+            "heading": "Is it possible to use multiple BAS parts from different manufacturers in the same system?",
+            "text": "<p>Most modern BAS setups can work with parts from multiple manufacturers. However, the main issue is compatibility with existing HVAC products, which can have different communication protocols depending on the manufacturer. To save time and money in the long run, look for universal devices or open-source communication methods that ensure compatibility with future upgrades.</p>"
           }
         },
         "question_NceRGi": {
           "type": "question",
           "settings": {
             "icon": "none",
-            "heading": "How do I return a product?",
-            "text": "<p>Items must be returned within 30 days after receiving your order. Items must be returned in the same condition in which they were received, be unworn/unused, have any tags still attached, and include all the original packaging.</p>"
-          }
-        },
-        "question_3JXt8M": {
-          "type": "question",
-          "settings": {
-            "icon": "none",
-            "heading": "How long will it take to receive my refund?",
-            "text": "<p>Refunds are processed within 7 days from when we receive the item(s).</p>"
+            "heading": "Are certain parts only available online?",
+            "text": "<p>All of the BAS parts available at BCS are in our warehouse or at one of 15 locations throughout the United States. If you prefer to pick up at a local branch near you, we also offer branch-to-branch delivery on your parts, so you can order with ease without having to jump through additional logistical or financial hurdles to get started on your BAS setup.</p>"
           }
         }
       },
@@ -609,10 +601,8 @@
         "category_pT6PNT",
         "question_JPWinP",
         "question_9YBFKb",
-        "question_NceRGi",
-        "question_3JXt8M"
+        "question_NceRGi"
       ],
-      "disabled": true,
       "name": "Collapsible content",
       "settings": {
         "heading": "",

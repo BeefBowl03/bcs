@@ -57,7 +57,7 @@
         "text_V33XYY": {
           "type": "text",
           "settings": {
-            "text": "<h2>At <strong>Building Controls & Solutions</strong>, our people are the foundation of everything we do. Every member of our team is committed to helping customers design smarter systems, optimize performance, and create sustainable, efficient buildings. With deep technical expertise and a shared passion for innovation, we work collaboratively to deliver solutions that make buildings work better for people and the planet.</h2>",
+            "text": "<h4>At <strong>Building Controls & Solutions</strong>, our people are the foundation of everything we do. Every member of our team is committed to helping customers design smarter systems, optimize performance, and create sustainable, efficient buildings. With deep technical expertise and a shared passion for innovation, we work collaboratively to deliver solutions that make buildings work better for people and the planet.</h4>",
             "enlarge_text": true
           }
         }
@@ -251,6 +251,7 @@
           "type": "column",
           "settings": {
             "enable_media": true,
+            "image": "shopify://shop_images/Meet-Our-Team-Headshots-Jose-Garcia.png",
             "media_scale": 85,
             "heading": "Jose Garcia",
             "text": "<p>Director of Supply Chain & Procurement</p>",
@@ -262,6 +263,7 @@
           "type": "column",
           "settings": {
             "enable_media": true,
+            "image": "shopify://shop_images/Meet-Our-Team-Headshots-Will-Howell-500x500.png",
             "media_scale": 85,
             "heading": "Will Howell",
             "text": "<p>Director of eCommerce</p>",
@@ -273,6 +275,7 @@
           "type": "column",
           "settings": {
             "enable_media": true,
+            "image": "shopify://shop_images/Meet-Our-Team-Headshots-Rick-Jones.png",
             "media_scale": 85,
             "heading": "Rick Jones",
             "text": "<p>Director of Business Strategy & Development</p>",
@@ -284,6 +287,7 @@
           "type": "column",
           "settings": {
             "enable_media": true,
+            "image": "shopify://shop_images/Meet-Our-Team-Headshots-Marcus-Ludwig.png",
             "media_scale": 85,
             "heading": "Marcus Ludwig",
             "text": "<p>Director of Human Resources</p>",

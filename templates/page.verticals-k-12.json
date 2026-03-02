@@ -9,29 +9,14 @@
  */
 {
   "sections": {
-    "rich_text_Wjpyc6": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_j9G4eX": {
-          "type": "heading",
-          "settings": {
-            "heading": "breadcrumbs",
-            "heading_size": "h6",
-            "heading_h1": false
-          }
-        }
-      },
-      "block_order": [
-        "heading_j9G4eX"
-      ],
-      "name": "Rich text",
+    "custom_liquid_89rENh": {
+      "type": "custom-liquid",
+      "name": "Custom HTML/Liquid",
       "settings": {
-        "text_position": "justify-start",
-        "text_align": "text-start",
-        "mob_center_text": true,
-        "wide": false,
-        "color_scheme": "none",
-        "full_width": true,
+        "custom_liquid": "<div class=\"bc-container product-breadcrumbs\">\n<div>\n  <nav class=\"breadcrumbs flex justify-between w-full\" aria-label=\"Breadcrumbs\">\n    <ol class=\"breadcrumbs-list flex has-ltr-icon\">\n      <li class=\"flex items-center\">\n        <a class=\"breadcrumbs-list__link\" href=\"/\">Home</a> <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" role=\"presentation\" class=\"icon\"><path d=\"m9.693 4.5 7.5 7.5-7.5 7.5\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"></path></svg>\n      </li><li class=\"flex items-center\">\n          <a class=\"breadcrumbs-list__link\" href=\"/pages/k-12\" aria-current=\"page\">K-12 Solutions</a>\n        </li></ol></nav>\n</div>\n\n        </div>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
         "prevent_animation": false
       }
     },
@@ -101,7 +86,7 @@
         "text_34Fhqx": {
           "type": "text",
           "settings": {
-            "text": "<p>With K-12 campuses often spanning multiple floors or buildings, a seamless building management system is essential. Manual systems waste valuable time, effort, and money when they require monitoring, upgrades, or repairs. Additionally, finding a reliable and knowledgeable partner who can recommend the best products, solutions, and address design inefficiencies can be challenging, as large projects typically need parts and expertise from various manufacturers. </p><p>By partnering with Building Controls & Solutions, you can easily transform outdated systems into efficient, modern setups. Our extensive inventory of industry-leading products and nationwide network of experts allow us to support K-12 projects of all sizes, ensuring the best solutions for new systems, upgrades, or ongoing optimization. </p>",
+            "text": "<h4>With K-12 campuses often spanning multiple floors or buildings, a seamless building management system is essential. Manual systems waste valuable time, effort, and money when they require monitoring, upgrades, or repairs. Additionally, finding a reliable and knowledgeable partner who can recommend the best products, solutions, and address design inefficiencies can be challenging, as large projects typically need parts and expertise from various manufacturers. </h4><h4>By partnering with Building Controls & Solutions, you can easily transform outdated systems into efficient, modern setups. Our extensive inventory of industry-leading products and nationwide network of experts allow us to support K-12 projects of all sizes, ensuring the best solutions for new systems, upgrades, or ongoing optimization. </h4>",
             "enlarge_text": false
           }
         }
@@ -146,7 +131,7 @@
       ],
       "name": "Media with text",
       "settings": {
-        "image": "shopify://shop_images/WhyBCS.jpg",
+        "image": "shopify://shop_images/K-12_middle_image.jpg",
         "video_external": "",
         "video_description": "",
         "video_autoplay": false,
@@ -167,7 +152,7 @@
         "title": "Featured Products",
         "heading_align": "text-start",
         "show_view_all": true,
-        "collection": "",
+        "collection": "isd-products",
         "layout": "carousel",
         "card_size_mobile": "small",
         "card_size": "small",
@@ -185,22 +170,6 @@
     },
     "rich_text_qF33xe": {
       "type": "rich-text",
-      "blocks": {
-        "button_HEi74F": {
-          "type": "button",
-          "settings": {
-            "button_1_label": "SHOP NOW",
-            "button_1_link": "",
-            "button_1_style": "btn--primary",
-            "button_2_label": "",
-            "button_2_link": "",
-            "button_2_style": "btn btn--primary"
-          }
-        }
-      },
-      "block_order": [
-        "button_HEi74F"
-      ],
       "name": "Rich text",
       "settings": {
         "text_position": "justify-center",
@@ -258,6 +227,7 @@
         },
         "button_c9wPfH": {
           "type": "button",
+          "disabled": true,
           "settings": {
             "button_1_label": "Deisgn Your Project",
             "button_1_link": "",
@@ -314,6 +284,7 @@
       "blocks": {
         "heading_QYCBxL": {
           "type": "heading",
+          "disabled": true,
           "settings": {
             "heading": "More Resources",
             "heading_size": "h3",
@@ -337,6 +308,7 @@
     },
     "custom_liquid_jY9La6": {
       "type": "custom-liquid",
+      "disabled": true,
       "name": "Custom HTML/Liquid",
       "settings": {
         "custom_liquid": "<div class=\"gallery grid sm:grid-cols-1 lg:grid-cols-3 no-gap\"><div class=\"hover-slide-block\"><a href=\"#\" class=\"\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero1.png\"><span><strong>Local Expertise <small>▼</small></strong><ul><li>Inventory</li><li>Technical Support</li><li>Technical Solutions</li><li>Training &amp; Events</li><li>Returns</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero2.png\"><span><strong>Showroom & Warehouse <small>▼</small></strong><ul><li>15 US Locations</li><li>Inventory In Stock</li><li>Large Distribution Network</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero3.png\"><span><strong>Technical Solutions <small>▼</small></strong><ul><li>Job Walks</li><li>Take Offs</li><li>Estimating</li><li>Programming</li><li>Panel Fabrication</li></ul></span></a></div></div>",
@@ -398,7 +370,7 @@
     }
   },
   "order": [
-    "rich_text_Wjpyc6",
+    "custom_liquid_89rENh",
     "rich_text_wa3H48",
     "image_banner_ijgmQx",
     "rich_text_9yhCmB",

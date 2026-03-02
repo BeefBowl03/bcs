@@ -26,13 +26,14 @@
                 </div>
             </div>
             <div class="fulfillment-card__content">
-                <p class="fulfillment-card__availability">
+                <p class="fulfillment-card__availability instore-available">
+                    <span class="stock-dot stock-dot--normal"></span>
                     <span data-quantity-available>0</span>
                     available today at <span data-location-name>DEFAULT</span> location
                 </p>
 
                 <a href="#" class="fulfillment-card__change-link" data-location-change-trigger>Change Store</a>
-                <div class="fulfillment-card__cost">No Cost</div>
+                <div class="fulfillment-card__cost">FREE</div>
             </div>
         </div>
 
@@ -40,7 +41,8 @@
     <template data-slot="unavailable">
         <div class="fulfillment-card">
             <div class="fulfillment-card__content">
-                <p>None are available today at <span data-location-name>DEFAULT</span> location for instore pickup.</p>
+             <h4 class="fulfillment-card__title">In Store Pick Up</h4>
+                <p>None are available today at <span data-location-name>DEFAULT</span> location for in store pickup.</p>
                 <a href="#" class="fulfillment-card__change-link" data-location-change-trigger>Change Store</a>
             </div>
         </div>

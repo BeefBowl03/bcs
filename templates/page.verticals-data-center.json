@@ -13,7 +13,7 @@
       "type": "custom-liquid",
       "name": "Custom HTML/Liquid",
       "settings": {
-        "custom_liquid": "<div class=\"bc-container product-breadcrumbs\">\n<div>\n  <nav class=\"breadcrumbs flex justify-between w-full\" aria-label=\"Breadcrumbs\">\n    <ol class=\"breadcrumbs-list flex has-ltr-icon\">\n      <li class=\"flex items-center\">\n        <a class=\"breadcrumbs-list__link\" href=\"/\">Home</a> <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" role=\"presentation\" class=\"icon\"><path d=\"m9.693 4.5 7.5 7.5-7.5 7.5\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"></path></svg>\n      </li><li class=\"flex items-center\">\n            <a class=\"breadcrumbs-list__link\" href=\"/pages/verticals-data-center</a> <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" role=\"presentation\" class=\"icon\"><path d=\"m9.693 4.5 7.5 7.5-7.5 7.5\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"></path></svg>\n          </li><li class=\"flex items-center\">\n          <a class=\"breadcrumbs-list__link\" href=\"/pages/verticals-data-center\" aria-current=\"page\">Verticals-Data-Center</a>\n        </li></ol></nav>\n</div>\n\n        </div>",
+        "custom_liquid": "<div class=\"bc-container product-breadcrumbs\">\n<div>\n  <nav class=\"breadcrumbs flex justify-between w-full\" aria-label=\"Breadcrumbs\">\n    <ol class=\"breadcrumbs-list flex has-ltr-icon\">\n      <li class=\"flex items-center\">\n        <a class=\"breadcrumbs-list__link\" href=\"/\">Home</a> <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" role=\"presentation\" class=\"icon\"><path d=\"m9.693 4.5 7.5 7.5-7.5 7.5\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"></path></svg>\n      </li><li class=\"flex items-center\">\n          <a class=\"breadcrumbs-list__link\" href=\"/pages/data-centers\" aria-current=\"page\">Data Center Solutions</a>\n        </li></ol></nav>\n</div>\n\n        </div>",
         "section_height": "default",
         "full_width": false,
         "dividers": "none",
@@ -50,7 +50,7 @@
       "type": "image-banner",
       "name": "Image banner",
       "settings": {
-        "image_desktop": "shopify://shop_images/DataCenterHeader.jpg",
+        "image_desktop": "shopify://shop_images/Data_Center_Page_Header-Feb2026.png",
         "url": "",
         "height_mode": "fixed",
         "fixed_height_desktop": 400,
@@ -63,7 +63,7 @@
         "full_width": true,
         "transparent_content_color": "#ffffff",
         "tint_color": "#000000",
-        "tint_opacity": 40,
+        "tint_opacity": 0,
         "prevent_animation": false
       }
     },
@@ -86,8 +86,8 @@
         "text_34Fhqx": {
           "type": "text",
           "settings": {
-            "text": "<h2>With the growing demand for artificial intelligence, data centers have become increasingly complex, making the selection of the right building partner more important than ever for the success of your data center building management system. </h2><h2>At Building Controls & Solutions, we can provide for all the intricacies of a data center BMS project.</h2>",
-            "enlarge_text": true
+            "text": "<p>With the growing demand for artificial intelligence, data centers have become increasingly complex, making the selection of the right building partner more important than ever for the success of your data center building management system. Building Controls & Solutions has proven expertise in providing building automation solutions for all the intricacies of a data center BMS project.</p>",
+            "enlarge_text": false
           }
         }
       },
@@ -112,7 +112,7 @@
         "heading_3Ujnak": {
           "type": "heading",
           "settings": {
-            "heading": "Why BCS?",
+            "heading": "The Largest North American Distributor for Data Center Products",
             "heading_size": "h3",
             "heading_h1": false
           }
@@ -120,7 +120,7 @@
         "text_UVttbJ": {
           "type": "text",
           "settings": {
-            "text": "<p>Sourcing parts for a data center BMS project can be complex and time-consuming. With over 1 million products from leading brands like Belimo, JCI, and Functional Devices, we simplify your process by offering everything you need in one place. Shop in-store or online and enjoy quick, direct shipping—helping you finish your project efficiently and hassle-free.</p>",
+            "text": "<p>Sourcing parts for a data center BMS project can be complex and time-consuming. With the most North American locations, largest amount of inventory and access to over 1 million products from leading brands like <strong>Belimo</strong>, <strong>Honeywell</strong>, <strong>Johnson Controls</strong>, and <strong>Functional Devices</strong>, we simplify your process by offering everything you need in one place. Shop in-store or online and enjoy quick, direct shipping—helping you finish your project efficiently and hassle-free.</p><p></p><p>To learn more about how we help customers find the right solutions for their data center projects, read our <a href=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/BCS_Abilene_Data_Center_Nov2025.pdf?v=1763743030\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/BCS_Abilene_Data_Center_Nov2025.pdf?v=1763743030\"><em><strong>Abilene Data Center Case Study.</strong></em></a></p>",
             "enlarge_text": false
           }
         }
@@ -152,7 +152,7 @@
         "title": "Featured Products",
         "heading_align": "text-start",
         "show_view_all": true,
-        "collection": "data-centers",
+        "collection": "data-center-products",
         "layout": "carousel",
         "card_size_mobile": "small",
         "card_size": "small",
@@ -174,7 +174,7 @@
         "heading_HtXR9A": {
           "type": "heading",
           "settings": {
-            "heading": "Our Expertise",
+            "heading": "Expert solutions with unmatched vendor partnerships to make your Data Center projects a success",
             "heading_size": "h3",
             "heading_h1": false
           }
@@ -182,7 +182,7 @@
         "text_AECcNQ": {
           "type": "text",
           "settings": {
-            "text": "<p>The use of artificial intelligence in consumer and business applications continues to grow, making data centers more complex to design effectively. Even minor inefficiencies can significantly impact security, energy efficiency, and overall costs. </p><p>The experts at Building Controls & Solutions bring real-world experience and deep industry knowledge to support your data center BMS project. We assist with product selection, cost-saving solutions, data center design, initial setup and installation, energy-efficient designs, security and risk management for data protection, ongoing maintenance, optimizing existing data centers, and future-proofing to minimize costly upgrades.  </p><p>Our team provides comprehensive consultation throughout each project phase, ensuring that your data center infrastructure aligns with your strategic goals. We stay updated on industry trends and emerging technologies, enabling us to recommend the latest solutions for improved operational reliability and sustainability. From feasibility studies and detailed planning to post-installation support and continuous optimization, we are committed to maximizing your return on investment and delivering lasting value to your organization. </p>",
+            "text": "<p>The use of artificial intelligence in consumer and business applications continues to grow, making data centers more complex to design effectively. Even minor inefficiencies can significantly impact security, energy efficiency, and overall costs. Our team provides comprehensive consultation throughout each project phase, ensuring that your data center infrastructure aligns with your strategic goals. We stay updated on industry trends and emerging technologies, enabling us to recommend the latest solutions for improved operational reliability and sustainability. From feasibility studies and detailed planning to post-installation support and continuous optimization, we are committed to maximizing your return on investment and delivering lasting value to your organization. </p>",
             "enlarge_text": false
           }
         }
@@ -203,6 +203,56 @@
       }
     },
     "rich_text_RXPgDR": {
+      "type": "rich-text",
+      "blocks": {
+        "text_TKRq8f": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Our Building Controls & Solutions expert staff bring real-world experience and deep industry knowledge to support your data center BMS project. We assist with product selection, cost-saving solutions, data center design, initial setup and installation, energy-efficient designs, security and risk management for data protection, ongoing maintenance, optimizing existing data centers, and future-proofing to minimize costly upgrades.  </p>",
+            "enlarge_text": false
+          }
+        }
+      },
+      "block_order": [
+        "text_TKRq8f"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "rich_text_fnAtfz": {
+      "type": "rich-text",
+      "blocks": {
+        "text_67bVVk": {
+          "type": "text",
+          "settings": {
+            "text": "<h6><strong>Want more information about our products and services? Download our </strong><a href=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/BCS_Data_Center_Final_Nov2025.pdf?v=1763488284\" target=\"_blank\" title=\"BCS Data Center One Pager 2025\"><em><strong>Data Center one-pager</strong></em></a><em><strong>!</strong></em></h6>",
+            "enlarge_text": false
+          }
+        }
+      },
+      "block_order": [
+        "text_67bVVk"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "rich_text_gbm7h9": {
       "type": "rich-text",
       "name": "Rich text",
       "settings": {
@@ -239,6 +289,39 @@
         "full_width": true,
         "dividers": "border-top border-bottom",
         "prevent_animation": false
+      }
+    },
+    "testimonials_KPFMWK": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_rzCNxB": {
+          "type": "testimonial",
+          "settings": {
+            "testimonial": "<p><em>Building Controls & Solutions has been exemplary in their role</em></p><p><em>as a project partner. Their dedication to providing solutions,</em></p><p><em>expert guidance regarding the wide range of manufacturers</em></p><p><em>they represent, and willingness to go to the lengths required to</em></p><p><em>be successful all helped ensure trust, execution, and schedule.</em></p>",
+            "author": "Sam Knesel",
+            "author_info": "Project Manager, BW Design Group",
+            "show_star_rating": true,
+            "star_rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_rzCNxB"
+      ],
+      "name": "Testimonials",
+      "settings": {
+        "heading": "Testimonials",
+        "show_quotes": true,
+        "testimonial_size": "h3",
+        "text_position": "justify-center",
+        "text_align": "text-center justify-center",
+        "nav_style": "slideshow_nav_lines",
+        "transition": "slide-fade",
+        "autoplay": false,
+        "slider_pause": false,
+        "autoplay_speed": 5,
+        "color_scheme": "default",
+        "full_width": true
       }
     },
     "rich_text_jRdTCr": {
@@ -352,8 +435,11 @@
     "featured_collection_btRDcj",
     "rich_text_mJ9nRh",
     "rich_text_RXPgDR",
+    "rich_text_fnAtfz",
+    "rich_text_gbm7h9",
     "main",
     "icons_with_text_mLxNez",
+    "testimonials_KPFMWK",
     "rich_text_jRdTCr",
     "custom_liquid_GcjYBb",
     "custom_liquid_jY9La6",

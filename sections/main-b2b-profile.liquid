@@ -1,0 +1,70 @@
+{{ 'customer.css' | asset_url | stylesheet_tag }}
+
+<div class="container">
+  {%- if customer -%}
+    <bcs-b2b-profile-form>
+      <div class="section__header text-center">
+        <h1 class="h2">{{ section.settings.heading }}</h1>
+        {%- if section.settings.description != blank -%}
+          <p class="reading-width mx-auto">{{ section.settings.description }}</p>
+        {%- endif -%}
+      </div>
+
+      <form class="form form-width mx-auto" data-b2b-profile-form novalidate>
+        {%- comment -%} Hidden customer info for future API integration {%- endcomment -%}
+        <input type="hidden" name="customer_id" value="{{ customer.id }}">
+        <input type="hidden" name="customer_email" value="{{ customer.email }}">
+        <input type="hidden" name="customer_name" value="{{ customer.name }}">
+
+        <div class="form__field required">
+          <label class="label" for="p21-account-number">P21 Account Number</label>
+          <input type="text"
+                 class="input w-full"
+                 id="p21-account-number"
+                 name="p21_account_number"
+                 data-b2b-account-number
+                 autocomplete="off"
+                 aria-required="true"
+                 required>
+        </div>
+
+        {%- comment -%} Placeholder for future lookup fields (company name, address, etc.) {%- endcomment -%}
+        <div data-b2b-profile-fields></div>
+
+        <div class="mt-6">
+          <button type="submit" class="btn btn--primary w-full" data-b2b-submit>Link Account</button>
+        </div>
+
+        {%- comment -%} Success/error message area {%- endcomment -%}
+        <div class="mt-6 hidden" data-b2b-message></div>
+      </form>
+    </bcs-b2b-profile-form>
+  {%- else -%}
+    <div class="section__header text-center">
+      <h1 class="h2">{{ section.settings.heading }}</h1>
+      <p class="reading-width mx-auto">You must be logged in to link your account.</p>
+      <a class="btn btn--primary" href="{{ routes.account_login_url }}">Log in</a>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "B2B Profile",
+  "class": "cc-main-b2b-profile section section--template",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Link Your Account"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Enter your P21 account number to link your Shopify account with your company profile."
+    }
+  ]
+}
+{% endschema %}

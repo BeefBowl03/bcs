@@ -239,11 +239,12 @@
       
       <!-- Resources Column -->
       <div class="custom-footer__column">
-        <h3>{{ section.settings.resources_heading | default: 'Resources' }}</h3>
+        <h3>Quick Links</h3>
         <ul>
-          <li><a href="/blogs/news">{{ section.settings.resources_link1 | default: 'News & Resources' }}</a></li>
-          <li><a href="https://cdn.shopify.com/s/files/1/0777/5118/9744/files/2025_BCS_Linecard_Digital.pdf" target="_blank">{{ section.settings.resources_link2 | default: 'Line Card' }}</a></li>
-          <li><a href="/pages/training-and-events">{{ section.settings.resources_link3 | default: 'Training & Event Calendar' }}</a></li>
+          <li><a href="https://cdn.shopify.com/s/files/1/0777/5118/9744/files/BCS-DigitalLinecard-FEB2026.pdf?v=1771976251" target="_blank">{{ section.settings.resources_link2 | default: 'Line Card' }}</a></li>
+          <li><a href="/pages/brands">Our Brands</a></li>
+          <li><a href="/collections">Our Products</a></li>
+          <li><a href="/pages/training-and-events">Training & Events</a></li>
         </ul>
       </div>
       
@@ -253,17 +254,17 @@
         <ul>
           <li><a href="/account/">{{ section.settings.account_link1 | default: 'Track My Order' }}</a></li>
           <li><a href="/account/">{{ section.settings.account_link2 | default: 'Existing Order' }}</a></li>
-          <li><a href="https://www.convergepay.com/hosted-payments?ssl_txn_auth_token=Z36gpmzRSaWXy8RM%2F8XDbAAAAY7yU6fD" target="_blank">{{ section.settings.account_link3 | default: 'Online Payment Portal' }}</a></li>
         </ul>
       </div>
       
       <!-- Company Column -->
-      <div class="custom-footer__column" style="display:none;">
+      <div class="custom-footer__column">
         <h3>{{ section.settings.company_links_heading | default: 'Company' }}</h3>
         <ul>
-          <li><a href="/pages/about-us">{{ section.settings.company_link1 | default: 'About BCS' }}</a></li>
+          <li><a href="/blogs/news">News & Resources</a></li>
+          <li><a href="/pages/about-us" style="display:none;">{{ section.settings.company_link1 | default: 'About BCS' }}</a></li>
           <li><a href="/pages/team">{{ section.settings.company_link2 | default: 'Meet the Team' }}</a></li>
-          <li><a href="/pages/careers">{{ section.settings.company_link3 | default: 'Careers' }}</a></li>
+          <li><a href="/pages/careers" style="display:none;">{{ section.settings.company_link3 | default: 'Careers' }}</a></li>
           <li><a href="/pages/locations">{{ section.settings.company_link4 | default: 'Locations' }}</a></li>
         </ul>
       </div>
@@ -440,38 +441,6 @@
 {% endschema %} 
 
 <script>
-  const konamiCode = [
-  'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
-  'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
-  'b', 'a'
-];
-
-let keySequence = [];
-let konamiCodeIndex = 0;
-
-document.addEventListener('keyup', function(e) {
-  const pressedKey = e.key;
-  keySequence.push(pressedKey);
-
-  if (keySequence.length > konamiCode.length) {
-    keySequence.shift(); // Remove the oldest key
-  }
-
-  if (
-    keySequence.length === konamiCode.length &&
-    keySequence.every((key, index) => key === konamiCode[index])
-  ) {
-    console.log('Konami Code activated!');
-    
-    //var s = document.createElement('script');
-    //s.type='text/javascript';
-    //document.body.appendChild(s);
-    //s.src='//hi.kickassapp.com/kickass.js';
-    
-    keySequence = []; // Reset the sequence after activation
-  }
-});
-
 function fixCartSnizeButtons() {
   var addToCartButtons = document.querySelectorAll('.snize-add-to-cart-button');
   addToCartButtons.forEach(button => {
@@ -494,7 +463,6 @@ function fixCartSnizeButtons() {
 var loadoutT = setTimeout(function() {
   fixCartSnizeButtons();
 }, 1750);
-
 
 var featuresFixer = setTimeout(function() {
   if (document.getElementById('BCS-features')) {
@@ -536,11 +504,124 @@ var featuresFixer = setTimeout(function() {
   wrapperOut.addEventListener('mouseout', () => {
     document.getElementById('BCS-megaWrapper').style.display = 'none'; 
   });
+
+  if (window.location.pathname === '/collections') {
+    document.querySelectorAll('.card-link.text-current').forEach((removeMe) => {
+        if (removeMe.innerText !== 'Actuator Accessories' &&
+            removeMe.innerText !== 'Alarms & Indication' && 
+            removeMe.innerText !== 'Ball Valves' && 
+            removeMe.innerText !== 'BAS Accessories' && 
+            removeMe.innerText !== 'BAS Controllers' && 
+            removeMe.innerText !== 'Boiler Trim Kits' && 
+            removeMe.innerText !== 'Burner/Boiler Controls' && 
+            removeMe.innerText !== 'Butterfly Valves' && 
+            removeMe.innerText !== 'Characterized Valves' && 
+            removeMe.innerText !== 'Chiller Parts' && 
+            removeMe.innerText !== 'Circuit Protection' && 
+            removeMe.innerText !== 'Circuit Protection Accessories' && 
+            removeMe.innerText !== 'Combustion & Flame Safety' && 
+            removeMe.innerText !== 'Combustion Accessories' && 
+            removeMe.innerText !== 'Configurable Controllers' && 
+            removeMe.innerText !== 'Connectors' && 
+            removeMe.innerText !== 'Control Dampers' && 
+            removeMe.innerText !== 'Control Valves & Actuators' && 
+            removeMe.innerText !== 'Current Switches' && 
+            removeMe.innerText !== 'Current Transducers' && 
+            removeMe.innerText !== 'Damper & Actuator Accessories' && 
+            removeMe.innerText !== 'Damper & Actuator Assemblies' && 
+            removeMe.innerText !== 'Dampers & Actuators' && 
+            removeMe.innerText !== 'Electrical & Wiring' && 
+            removeMe.innerText !== 'Electronic Fail Safe Damper Actuators' && 
+            removeMe.innerText !== 'Electronic Fail Safe Valve Actuators' && 
+            removeMe.innerText !== 'Electronic Fail Safe Valve Assemblies' && 
+            removeMe.innerText !== 'Emergency Stations' && 
+            removeMe.innerText !== 'Enclosures, Panels, & Fabrication' && 
+            removeMe.innerText !== 'Energy Valve' && 
+            removeMe.innerText !== 'Expansion Tanks' && 
+            removeMe.innerText !== 'Fire & Smoke Actuators' && 
+            removeMe.innerText !== 'Flanged Valves' && 
+            removeMe.innerText !== 'Flow' && 
+            removeMe.innerText !== 'Gas & Specialty Sensors' && 
+            removeMe.innerText !== 'Gas Regulators' && 
+            removeMe.innerText !== 'Gas Valves & Actuators' && 
+            removeMe.innerText !== 'Globe Valves' && 
+            removeMe.innerText !== 'Humidity' && 
+            removeMe.innerText !== 'HVAC Equipment & Supplies' && 
+            removeMe.innerText !== 'I/O Modules' && 
+            removeMe.innerText !== 'Ignitors & Flame Sensors' && 
+            removeMe.innerText !== 'Indicator Lights' && 
+            removeMe.innerText !== 'Leak Detection' && 
+            removeMe.innerText !== 'Level' && 
+            removeMe.innerText !== 'Lighting' && 
+            removeMe.innerText !== 'Network & Wireless' && 
+            removeMe.innerText !== 'Non-Spring Return Damper Actuators' && 
+            removeMe.innerText !== 'Non-Spring Return Valve Actuators' && 
+            removeMe.innerText !== 'Non-Spring Return Valve Assemblies' && 
+            removeMe.innerText !== 'PLCs' && 
+            removeMe.innerText !== 'Pnuematic Damper Actuators' && 
+            removeMe.innerText !== 'Pneumatic Valve Actuators' && 
+            removeMe.innerText !== 'Pnuematic Valve Assemblies' && 
+            removeMe.innerText !== 'Pneumatics & Fittings' && 
+            removeMe.innerText !== 'Pontentiometers' && 
+            removeMe.innerText !== 'Power Monitoring & Protection' && 
+            removeMe.innerText !== 'Power Supplies' && 
+            removeMe.innerText !== 'Prebuilt Control Panels' && 
+            removeMe.innerText !== 'Pressure' && 
+            removeMe.innerText !== 'Pressure Independent Valves' && 
+            removeMe.innerText !== 'Pressure Regulating Valves' && 
+            removeMe.innerText !== 'Programmable Controllers' && 
+            removeMe.innerText !== 'Relays & Contactors' && 
+            removeMe.innerText !== 'Software & Licenses' && 
+            removeMe.innerText !== 'Solenoid Valves' && 
+            removeMe.innerText !== 'Spring Return Damper Actuators' && 
+            removeMe.innerText !== 'Spring Return Valve Actuators' && 
+            removeMe.innerText !== 'Spring Return Valve Assemblies' && 
+            removeMe.innerText !== 'Steam, Vacuum, & Hydronic Valves' && 
+            removeMe.innerText !== 'Strobes & Horns' && 
+            removeMe.innerText !== 'Supervisory Controllers' && 
+            removeMe.innerText !== 'Temperature Sensors & Transmitters' && 
+            removeMe.innerText !== 'Thermostats & Controllers' && 
+            removeMe.innerText !== 'Tools & Test Equipment' && 
+            removeMe.innerText !== 'Unitary Controllers' && 
+            removeMe.innerText !== 'Valve Accessories' && 
+            removeMe.innerText !== 'VAV Controllers' && 
+            removeMe.innerText !== 'VAV Terminal Boxes' && 
+            removeMe.innerText !== 'VFD & Starters' && 
+            removeMe.innerText !== 'Wire & Cable Accessories' && 
+            removeMe.innerText !== 'Wire & Cable' && 
+            removeMe.innerText !== 'Wire Duct' && 
+            removeMe.innerText !== 'Zone Valves' 
+        ) {
+          removeMe.parentNode.parentNode.parentNode.parentNode.remove();
+        }
+    });
+  }
+
+  function getUrlParam(name) {
+	var results = new RegExp('[\\?&]' + name + '=([^&#]*)').exec(window.location.href);
+	if (!results) {
+		return 0;
+	}
+	return results[1] || 0;
+  }
+
+  if (getUrlParam('template') == 'old') {
+    document.body.classList.add('old-collections');
+  }
 </script>
 
 <style>
 .cf:before, .cf:after {content:""; display:table;}
 .cf:after {clear:both;}
+
+body:not(.old-collections).searchanize-loaded .shopify-section.cc-collection-products  {
+  display: none !important;
+}
+
+body.old-collections.searchanize-loaded .shopify-section #snize_results  {
+  display: none !important;
+}
+
 #locksmith-content .cc-main-login,
 #shopify-section-main-login {
   display: none !important;
@@ -638,6 +719,135 @@ var featuresFixer = setTimeout(function() {
  .max-w-text-overlay {
   max-width: none !important;
  }
+ #snize_results.snize-search-results #snize-search-results-grid-mode .snize-product .snize-buttons.snize-buttons-bottom {
+  padding: 10px 0;
+ }
+ .collection-banner .collection-banner__media {
+  width: 170%;
+ }
+ .collection-banner__count {
+  display: none !important;
+ }
+ .fulfillment-options {
+  max-width: none;
+ }
+ .fulfillment-section .fulfillment-card__title,
+ .fulfillment-section .fulfillment-card__content p,
+ .fulfillment-section .stock-status-text,
+ .fulfillment-section .fulfillment-card__cost {
+  font-size: 15px;
+ }
+ .fulfillment-section .fulfillment-card__availability {
+  color: #222;
+ }
+ .text-success,
+ .fulfillment-card__availability.instore-available,
+ .fulfillment-section .stock-status-text {
+  color: #26A731;
+  font-weight: 600;
+ }
+ .fulfillment-section .stock-status-text.no-stock {
+  color: #666;
+ }
+ .fulfillment-section .fulfillment-card {
+  min-height: 130px;
+ }
+ .section--template.cc-collection-banner {
+  padding: 0;
+ }
+ .fulfillment-card__change-link {
+  padding: 5px 0;
+ }
+ .collection-banner__heading {
+  display: inline-block;
+  margin-bottom: 20px;
+ }
+ .timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  background-color: #ccc;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -3px;
+}
+.timeline-event {
+  padding: 10px 40px;
+  position: relative;
+  width: 50%;
+}
+.timeline-event h2 {
+  font-size: 28px;
+  font-weight: bold;
+}
+.timeline-event.left {
+  left: 0;
+}
+.timeline-event.right {
+  left: 50%;
+}
+.timeline-event::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  right: -17px;
+  background-color: white;
+  border: 4px solid #39AF59;
+  top: 15px;
+  border-radius: 50%;
+  z-index: 1;
+}
+.timeline-event.left::after {
+  left: unset;
+  right: -12px;
+}
+.timeline-event.right::after {
+  left: -12px;
+  right: unset;
+}
+.timeline-content {
+  padding: 20px 30px;
+  background-color: #081B28;
+  color: #FFF;
+  position: relative;
+  border-radius: 6px;
+}
+.timeline-content h2 {
+  color: #FFF;
+}
+.timeline-content p {
+  font-size: 1.25em;
+  padding-top: 10px;
+}
+ @media (min-width: 769px) {
+  .main-nav__child {
+    display: block !important;
+    background: #F5F5F5 !important;
+   }
+   .main-nav__child a {
+    color: #2a2b2a;
+   }
+   .main-nav__child a:hover {
+    color: #2a2b2a;
+    text-decoration: underline;
+   }
+   .main-nav__item--toggle .icon {
+    background: url(https://cdn.shopify.com/s/files/1/0777/5118/9744/files/arrow-down.png) no-repeat 100% 2px;
+    background-size: 20px;
+    color: transparent;
+    width: 20px;
+    margin-left: 7px;
+   }
+  }
  @media (min-width: 1020px) {
   #shopify-section-template--21085971448048__multi_column_fwKAMJ li:last-child .card {
   margin: 0;
@@ -656,6 +866,9 @@ var featuresFixer = setTimeout(function() {
   }
  }
  @media screen and (max-width: 768px) {
+  .collection-banner .collection-banner__media {
+    width: 100%;
+  }
   #BCS-megaWrapper {
     position: static;
     background: transparent;

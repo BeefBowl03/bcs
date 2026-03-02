@@ -235,9 +235,10 @@
     },
     "custom_liquid_C4FBTB": {
       "type": "custom-liquid",
+      "disabled": true,
       "name": "Schema Code",
       "settings": {
-        "custom_liquid": "<script type=\"application/ld+json\"> \n  { \n    \"@context\": \"Schema.org - Schema.org \", \n    \"@type\": \"Product\", \n    \"name\": \"{{ product.title | escape }}\",\n    \"image\": [\n        {% for image in product.images %}\n          \"{{ image | img_url: '1024x1024' }}\"{% unless forloop.last %},{% endunless %}\n        {% endfor %}\n      ],\n    \"description\": \"{{ product.description }}\", \n    \"brand\": { \n    \"@type\": \"Brand\", \n    \"name\": \"{{ product.vendor }}\" \n    }, \n    \"sku\": \"{{ product.metafields.custom.supplier-part-number }}\" \n  } \n  </script>",
+        "custom_liquid": "<script type=\"application/ld+json\"> \n  { \n    \"@context\": \"https://schema.org/\", \n    \"@type\": \"Product\", \n    \"name\": \"{{ product.title | escape }}\",\n    \"image\": [\n        {% for image in product.images %}\n          \"{{ image | img_url: '1024x1024' }}\"{% unless forloop.last %},{% endunless %}\n        {% endfor %}\n      ],\n    \"description\": \"{{ product.description }}\", \n    \"brand\": { \n    \"@type\": \"Brand\", \n    \"name\": \"{{ product.vendor }}\" \n    }, \n    \"offers\": {\n      \"@type\": \"Offer\",\n      \"url\": \"{{ shop.url }}{{ product.url }}\",\n      \"priceCurrency\": \"{{ shop.currency }}\",\n      \"price\": \"{{ product.selected_or_first_available_variant.price | money_without_currency | remove: ',' }}\",\n      \"itemCondition\": \"https://schema.org/NewCondition\",\n      \"availability\": \"{% if product.selected_or_first_available_variant.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}\",\n      \"seller\": {\n        \"@type\": \"Organization\",\n        \"name\": \"{{ shop.name | escape }}\"\n      }\n    },\n    \"sku\": \"{{ product.metafields.custom.supplier-part-number }}\" \n  } \n  </script>",
         "section_height": "default",
         "full_width": false,
         "dividers": "none",

@@ -1,0 +1,303 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "custom_liquid_kiHqJr": {
+      "type": "custom-liquid",
+      "name": "Custom HTML/Liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"bc-container product-breadcrumbs\">\n<div>\n  <nav class=\"breadcrumbs flex justify-between w-full\" aria-label=\"Breadcrumbs\">\n    <ol class=\"breadcrumbs-list flex has-ltr-icon\">\n      <li class=\"flex items-center\">\n        <a class=\"breadcrumbs-list__link\" href=\"/\">Home</a> <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" role=\"presentation\" class=\"icon\"><path d=\"m9.693 4.5 7.5 7.5-7.5 7.5\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"></path></svg>\n      </li><li class=\"flex items-center\">\n            <a class=\"breadcrumbs-list__link\" href=\"/pages/verticals-data-center</a> <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" role=\"presentation\" class=\"icon\"><path d=\"m9.693 4.5 7.5 7.5-7.5 7.5\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"></path></svg>\n          </li><li class=\"flex items-center\">\n          <a class=\"breadcrumbs-list__link\" href=\"/pages/verticals-data-center\" aria-current=\"page\">Verticals-Data-Center</a>\n        </li></ol></nav>\n</div>\n\n        </div>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "rich_text_wa3H48": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_Xmhz9J": {
+          "type": "heading",
+          "settings": {
+            "heading": "Distech Controls",
+            "heading_size": "h3",
+            "heading_h1": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_Xmhz9J"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "image_banner_ijgmQx": {
+      "type": "image-banner",
+      "name": "Image banner",
+      "settings": {
+        "image_desktop": "shopify://shop_images/Banner-DistechCampaign-2.png",
+        "url": "",
+        "height_mode": "fixed",
+        "fixed_height_desktop": 400,
+        "fixed_height_mobile": 250,
+        "overlay_position": "justify-center items-center",
+        "overlay_text_align": "text-center",
+        "mob_center_text": false,
+        "mobile_stacked": false,
+        "color_scheme": "white",
+        "full_width": true,
+        "transparent_content_color": "#ffffff",
+        "tint_color": "#000000",
+        "tint_opacity": 40,
+        "prevent_animation": false
+      }
+    },
+    "rich_text_9yhCmB": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-center",
+        "text_align": "text-center",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "rich_text_rnzabG": {
+      "type": "rich-text",
+      "blocks": {
+        "text_34Fhqx": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Building Controls & Solutions is proud to offer an expansive selection of products from Distech Controls, a leading manufacturer of intelligent building solutions and services. Distech products are manufactured with a commitment to innovation, quality, and sustainability, driving strong client partnerships and prociding solutions that enhance occupant health, create comfortable spaces, and promote cost efficiency</p>",
+            "enlarge_text": false
+          }
+        }
+      },
+      "block_order": [
+        "text_34Fhqx"
+      ],
+      "custom_css": [],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "featured_collection_btRDcj": {
+      "type": "featured-collection",
+      "custom_css": [],
+      "name": "Featured collection",
+      "settings": {
+        "title": "Featured Products",
+        "heading_align": "text-start",
+        "show_view_all": true,
+        "collection": "distech",
+        "layout": "carousel",
+        "card_size_mobile": "small",
+        "card_size": "small",
+        "products_to_show": 8,
+        "show_highlight_products": true,
+        "show_promo_info": false,
+        "image_ratio": "fill",
+        "promo_title": "FREE SHIPPING!",
+        "content": "<p>For a limited time, enjoy free shipping on your online order.</p>",
+        "link_url": "",
+        "button_label": "Button",
+        "color_scheme": "2",
+        "button_style": "btn btn--primary"
+      }
+    },
+    "rich_text_mJ9nRh": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "rich_text_RXPgDR": {
+      "type": "rich-text",
+      "blocks": {
+        "text_TKRq8f": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The building automation experts at Building Controls & Solutions are ready to support you at every stage of a project, from product selection to engineering. Whether you need a long-lasting or high-tech solution, our team will provide options to meet your project needs.</p>",
+            "enlarge_text": false
+          }
+        }
+      },
+      "block_order": [
+        "text_TKRq8f"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "rich_text_fnAtfz": {
+      "type": "rich-text",
+      "blocks": {
+        "text_67bVVk": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Reach out to learn how you can become an authorized Distech Systems Integrator and receive your personalized offer!</strong></p><p><strong>Already authorized? </strong><a href=\"https://www.building-controls.com/pages/login\" title=\"https://www.building-controls.com/pages/login\"><strong>Log in to your BCS account </strong></a><strong>to start shopping Distech Controls products now. </strong></p>",
+            "enlarge_text": false
+          }
+        }
+      },
+      "block_order": [
+        "text_67bVVk"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "rich_text_gbm7h9": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-start",
+        "text_align": "text-start",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_page_title": true,
+        "heading_align": "text-center"
+      }
+    },
+    "icons_with_text_mLxNez": {
+      "type": "icons-with-text",
+      "name": "Icons with text",
+      "settings": {
+        "heading": "",
+        "heading_align": "text-start",
+        "icon_size": 48,
+        "title_type_scale": "medium",
+        "text_type_scale": "medium",
+        "icon_position": "beside",
+        "mobile_stack": false,
+        "section_height": "medium",
+        "color_scheme": "1",
+        "full_width": true,
+        "dividers": "border-top border-bottom",
+        "prevent_animation": false
+      }
+    },
+    "rich_text_jRdTCr": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_QYCBxL": {
+          "type": "heading",
+          "settings": {
+            "heading": "More Resources",
+            "heading_size": "h3",
+            "heading_h1": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_QYCBxL"
+      ],
+      "disabled": true,
+      "name": "Rich text",
+      "settings": {
+        "text_position": "justify-center",
+        "text_align": "text-center",
+        "mob_center_text": true,
+        "wide": false,
+        "color_scheme": "none",
+        "full_width": true,
+        "prevent_animation": false
+      }
+    },
+    "custom_liquid_GcjYBb": {
+      "type": "custom-liquid",
+      "name": "Custom HTML/Liquid",
+      "settings": {
+        "custom_liquid": "<script src=\"https://js.hsforms.net/forms/embed/5332139.js\" defer></script>\n<div class=\"hs-form-frame\" data-region=\"na1\" data-form-id=\"a416335d-9df9-4504-a8d2-a077bdeccfe1\" data-portal-id=\"5332139\"></div>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    },
+    "custom_liquid_jY9La6": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "Custom HTML/Liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"gallery grid sm:grid-cols-1 lg:grid-cols-3 no-gap\"><div class=\"hover-slide-block\"><a href=\"#\" class=\"\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero1.png\"><span><strong>Local Expertise <small>▼</small></strong><ul><li>Inventory</li><li>Technical Support</li><li>Technical Solutions</li><li>Training &amp; Events</li><li>Returns</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero2.png\"><span><strong>Showroom & Warehouse <small>▼</small></strong><ul><li>15 US Locations</li><li>Inventory In Stock</li><li>Large Distribution Network</li></ul></span></a></div><div class=\"hover-slide-block\"><a href=\"#\"><img src=\"https://bcs-patch.s3.us-east-2.amazonaws.com/images/hero3.png\"><span><strong>Technical Solutions <small>▼</small></strong><ul><li>Job Walks</li><li>Take Offs</li><li>Estimating</li><li>Programming</li><li>Panel Fabrication</li></ul></span></a></div></div>",
+        "section_height": "default",
+        "full_width": false,
+        "dividers": "none",
+        "prevent_animation": false
+      }
+    }
+  },
+  "order": [
+    "custom_liquid_kiHqJr",
+    "rich_text_wa3H48",
+    "image_banner_ijgmQx",
+    "rich_text_9yhCmB",
+    "rich_text_rnzabG",
+    "featured_collection_btRDcj",
+    "rich_text_mJ9nRh",
+    "rich_text_RXPgDR",
+    "rich_text_fnAtfz",
+    "rich_text_gbm7h9",
+    "main",
+    "icons_with_text_mLxNez",
+    "rich_text_jRdTCr",
+    "custom_liquid_GcjYBb",
+    "custom_liquid_jY9La6"
+  ]
+}

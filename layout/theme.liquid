@@ -328,6 +328,40 @@
         {{- settings.custom_html_head -}}
         <!-- CC Custom Head End -->
     {%- endif -%}
+
+    {% if template.name == 'product' %}
+    <!-- Schema on PDP in Head -->
+      <script type="application/ld+json"> 
+        { 
+            "@context": "https://schema.org/", 
+            "@type": "Product", 
+            "name": "{{ product.title | escape }}",
+            "image": [
+                {% for image in product.images %}
+                "{{ image | img_url: '1024x1024' }}"{% unless forloop.last %},{% endunless %}
+                {% endfor %}
+            ],
+            "description": "{{ product.description }}", 
+            "brand": { 
+            "@type": "Brand", 
+            "name": "{{ product.vendor }}" 
+            }, 
+            "offers": {
+            "@type": "Offer",
+            "url": "{{ shop.url }}{{ product.url }}",
+            "priceCurrency": "{{ shop.currency }}",
+            "price": "{{ product.selected_or_first_available_variant.price | money_without_currency | remove: ',' }}",
+            "itemCondition": "https://schema.org/NewCondition",
+            "availability": "{% if product.selected_or_first_available_variant.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+            "seller": {
+                "@type": "Organization",
+                "name": "{{ shop.name | escape }}"
+            }
+            },
+            "sku": "{{ product.metafields.custom.supplier-part-number }}" 
+        } 
+        </script>
+    {% endif %}
 </head>
 
 <body{% if settings.animations_enabled != "disabled" %} class="cc-animate-enabled"{% endif %}>

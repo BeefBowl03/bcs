@@ -57,7 +57,8 @@
     "show_breadcrumbs_collection_list": false,
     "show_breadcrumbs_article": false,
     "show_breadcrumbs_blog": false,
-    "pagination_style": "modern",
+    "pagination_style": "traditional",
+    "coll_text_align": "text-center",
     "coll_bg_color": "#ffffff",
     "coll_border_color": "#ffffff",
     "prod_card_image_ratio": "1",
@@ -240,11 +241,6 @@
           "greeting_message": "Hello - we're happy you're here! How can we help you find what you're looking for today?"
         }
       },
-      "5017882195547572635": {
-        "type": "shopify://apps/sc-easy-redirects/blocks/app/be3f8dbd-5d43-46b4-ba43-2d65046054c2",
-        "disabled": false,
-        "settings": {}
-      },
       "9776720720251544092": {
         "type": "shopify://apps/helium-customer-fields/blocks/app-embed/bab58598-3e6a-4377-aaaa-97189b15f131",
         "disabled": false,
@@ -271,19 +267,6 @@
           "clear_after_logout": false
         }
       },
-      "9305901301634205573": {
-        "type": "shopify://apps/firecart/blocks/firecart/0602273e-dcaf-4351-87e2-9b7ab0328598",
-        "disabled": false,
-        "settings": {
-          "reload_on_sync": true,
-          "logout_behavior": "default"
-        }
-      },
-      "13969055170449783870": {
-        "type": "shopify://apps/bss-b2b-solution/blocks/config-header/451233f2-9631-4c49-8b6f-057e4ebcde7f",
-        "disabled": true,
-        "settings": {}
-      },
       "14082181514032464150": {
         "type": "shopify://apps/o-request-a-quote/blocks/omgrfq_script/5f4ac0e6-8a57-4f3d-853e-0194eab86273",
         "disabled": false,
@@ -309,25 +292,30 @@
           "table_head_count_text": "Item Count"
         }
       },
+      "3369304065641927139": {
+        "type": "shopify://apps/b2b-order-agent/blocks/moonlight/6a0a62a4-d336-4c2a-98d9-5000b60d9626",
+        "disabled": false,
+        "settings": {}
+      },
       "13786924369225772985": {
         "type": "shopify://apps/c-hub-customer-accounts/blocks/accounts-everywhere/0fb3ba0b-4c65-4919-a85a-48bc2d368e9c",
         "disabled": false,
         "settings": {}
       },
-      "3369304065641927139": {
-        "type": "shopify://apps/b2b-order-agent/blocks/moonlight/6a0a62a4-d336-4c2a-98d9-5000b60d9626",
-        "disabled": false,
-        "settings": {
-          "color_accent": "#6a6a6a"
-        }
-      },
-      "10971383228169626963": {
-        "type": "shopify://apps/logrocket/blocks/script_initializer/be454576-0ff0-4177-8832-bfe9e6f402a8",
+      "5017882195547572635": {
+        "type": "shopify://apps/sc-easy-redirects/blocks/app/be3f8dbd-5d43-46b4-ba43-2d65046054c2",
         "disabled": true,
-        "settings": {
-          "app_id": "fp7mni/bcs-production",
-          "options": "{}"
-        }
+        "settings": {}
+      },
+      "9305901301634205573": {
+        "type": "shopify://apps/firecart/blocks/firecart/0602273e-dcaf-4351-87e2-9b7ab0328598",
+        "disabled": false,
+        "settings": {}
+      },
+      "855628211100114053": {
+        "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
+        "disabled": false,
+        "settings": {}
       }
     }
   },

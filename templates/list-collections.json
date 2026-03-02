@@ -11,7 +11,16 @@
   "sections": {
     "main": {
       "type": "main-list-collections",
-      "settings": {}
+      "settings": {
+        "title": "Our Products",
+        "description": "",
+        "text_align": "text-start",
+        "display_type": "all",
+        "selected_collections": [],
+        "collections_per_page": 50,
+        "card_size": "small",
+        "use_product_image": false
+      }
     }
   },
   "order": [
