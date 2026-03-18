@@ -34,9 +34,6 @@ build/
 # Shopify CLI
 .shopify/
 
-# Claude Code
-.claude/
-
 # Temporary files
 *.tmp
 *.temp

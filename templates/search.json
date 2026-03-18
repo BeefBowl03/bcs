@@ -11,7 +11,6 @@
   "sections": {
     "main": {
       "type": "main-search",
-      "disabled": true,
       "settings": {
         "show_search_title": false,
         "show_search_input": false,
@@ -35,28 +34,9 @@
         "show_page_date": true,
         "show_page_excerpt": true
       }
-    },
-    "1772659515ea4e836c": {
-      "type": "apps",
-      "blocks": {
-        "algolia_ai_search_discovery_instantsearch_V7bNFc": {
-          "type": "shopify://apps/algolia-ai-search-discovery/blocks/instantsearch/57bb7f86-d5fe-4d43-96ca-3953324494cf",
-          "settings": {
-            "disable_skeleton_loader": false,
-            "custom_skeleton_mockup": ""
-          }
-        }
-      },
-      "block_order": [
-        "algolia_ai_search_discovery_instantsearch_V7bNFc"
-      ],
-      "settings": {
-        "full_width": true
-      }
     }
   },
   "order": [
-    "main",
-    "1772659515ea4e836c"
+    "main"
   ]
 }
