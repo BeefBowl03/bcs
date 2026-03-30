@@ -1,0 +1,26 @@
+{{ 'customer.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Staging preview page for demonstrating upcoming features.
+  Assign the "staging-preview" template to a page in Shopify admin to preview.
+  Delete this section and template when no longer needed.
+{%- endcomment -%}
+
+
+{%- comment -%} Notice rendered unconditionally for preview {%- endcomment -%}
+{% render 'bcs-notice',
+  type: 'warning',
+  notice_id: 'b2b-unlinked-preview',
+  remember: 'nothing',
+  message: "We couldn't match your account to a company on file. To ensure you receive the best available pricing, please verify your company name and address, or contact us for assistance.",
+  action_url: '#',
+  action_label: 'Update your addresses'
+%}
+
+
+{% schema %}
+{
+  "name": "Staging Preview",
+  "class": "cc-staging-preview section section--template"
+}
+{% endschema %}

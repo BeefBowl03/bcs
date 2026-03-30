@@ -32,7 +32,7 @@
         "collection": "frontpage",
         "layout": "carousel",
         "card_size_mobile": "small",
-        "card_size": "small",
+        "card_size": "medium",
         "products_to_show": 24,
         "show_highlight_products": false,
         "show_promo_info": false,

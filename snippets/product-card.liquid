@@ -3,9 +3,9 @@
   Parameters:
   - product {Object} - Product object.
   - collection {Object} - Collection object (optional).
-  - image_ratio {Number} - Aspect ratio for the image(s).
-  - disable_quickbuy {Boolean} - Force disables quickbuy (even if enabled in settings)
-  - show_highlight_product {Boolean} - Shows card as a highlighted product if metafield theme.highlight is also set (optional, defaults to true)
+  - image_ratio {Number} - Aspect ratio for the image(s) (unused by bcs-card, used by native card).
+  - disable_quickbuy {Boolean} - Force disables quickbuy (native card only).
+  - show_highlight_product {Boolean} - Shows card as highlighted product (native card only).
 
   Usage:
   {% render 'product-card', product: product %}
@@ -23,79 +23,7 @@
   endif
 
   assign current_variant = product.selected_or_first_available_variant
-  assign product_images = product.media | where: 'media_type', 'image'
-
-  if settings.card_hover_action == 'second_image' and product_images.size > 1
-    assign show_hover_image = true
-
-    if product_images.size >= product.featured_media.position
-      assign hover_image = product_images[product.featured_media.position]
-    else
-      assign hover_image = product_images[0]
-    endif
-  else
-    assign show_hover_image = false
-  endif
-
-  if settings.card_hover_action == 'slideshow' and product_images.size > 1
-    assign show_slideshow = true
-  endif
-
-  if image_ratio == nil
-    if settings.prod_card_image_ratio == 'shortest' or settings.prod_card_ratio == 'tallest'
-      assign image_ratio = 1
-    else
-      assign image_ratio = settings.prod_card_image_ratio
-    endif
-  elsif image_ratio == 0 or image_ratio == 99
-    assign image_ratio = 1
-  endif
-
-  if section.settings.card_size == 'small'
-    assign swatch_limit = 4
-  else
-    assign swatch_limit = 7
-  endif
-
-  if product.featured_media
-    if section.settings.card_size == 'small'
-      capture sizes
-        render 'sizes-attribute', grid: true, min: 2, sm: 3, md: 4, xl: 5
-      endcapture
-    elsif section.settings.card_size == 'large'
-      capture sizes
-        render 'sizes-attribute', grid: true, min: 1, sm: 2, xl: 3
-      endcapture
-    else
-      capture sizes
-        render 'sizes-attribute', grid: true, min: 1, sm: 3, md: 4
-      endcapture
-    endif
-
-    if settings.prod_card_image_fit == 'contain'
-      assign class = 'img-fit img-fit--contain card__main-image'
-    else
-      assign class = 'img-fit card__main-image ' | append: settings.prod_card_image_align
-    endif
-
-    if product.featured_media.preview_image == product_images.last
-      assign show_hover_image = false
-    endif
-  endif
-
-  assign image_quality = 1
-  if product.featured_media.preview_image.aspect_ratio > 1 and settings.prod_card_image_ratio != "1.77" and settings.prod_card_image_fit == "cover"
-    assign image_quality = 2
-  endif
-
-  assign product_not_for_sale = false
-  if product.template_suffix contains 'coming-soon' or product.template_suffix contains 'countdown'
-    assign product_not_for_sale = true
-  endif
-
-  if product.metafields.theme.highlight == true and show_highlight_product != false
-    assign is_highlighted = true
-  endif
+  assign supplier_part = product.metafields.custom.supplier-part-number
 
   assign total = 0
   assign inventory_policy = ''
@@ -130,341 +58,518 @@
   endif
 -%}
 
-{%- if product and product != empty -%}
-  <product-card class="bg-white transition-all duration-200 border border-gray-200 h-full relative flex flex-col overflow-hidden{% if show_compare %} card--product-compare{% endif %}{% if is_highlighted %} card--highlight-product{% endif %}">
+{%- if request.page_type == 'index' -%}
 
-    {%- comment -%} Removed compare button to keep image clean {%- endcomment -%}
+  {%- comment -%} ====== HOMEPAGE: native Shopify card ====== {%- endcomment -%}
 
-    <div class="relative overflow-hidden{% if show_hover_image %} has-hover-image{% endif %}">
-      {%- if settings.enable_compare and show_compare -%}
-        <div class="card__compare absolute top-2 left-2 z-10">
-          <input type="checkbox" class="checkbox--compare js-compare-checkbox" id="compare-{{ product.id }}" data-product-id="{{ product.id }}" data-product-url="{{ product_url }}" data-product-title="{{ product.title | escape }}">
-          <label for="compare-{{ product.id }}" class="sr-only">{{ 'products.compare.add_to_compare' | t }}</label>
-        </div>
-      {%- endif -%}
-      {%- if show_slideshow -%}
-        {%- render 'product-card-image-slider',
-          product: product,
-          product_url: product_url,
-          attrs: 'disable-mobile="true"',
-          image_ratio: image_ratio,
-          image_blend: settings.blend_product_images,
-          image_sizes: sizes,
-          image_class: class,
-          image_quality: image_quality
-        -%}
-      {%- else -%}
-        <a href="{{ product_url }}" aria-label="{{ product.title | escape }}" class="block relative{% if settings.blend_product_images %} image-blend{% endif %} js-prod-link" style="padding-top: {{ 1 | divided_by: image_ratio | times: 100 }}%;" tabindex="-1">
-          {%- if product.featured_media -%}
-            {%- capture attributes %}data-media-id="{{ product.featured_media.id }}"{% endcapture -%}
-            {% render 'image',
-              image: product.featured_media.preview_image,
-              widths: '320, 460, 600, 700, 800, 900, 1200',
-              src_width: 460,
-              sizes: sizes,
-              class: class,
-              attributes: attributes,
-              fetchpriority: 'low',
-              disable_focal_point: true,
-              quality: image_quality
-            %}
+  {%- liquid
+    assign product_images = product.media | where: 'media_type', 'image'
 
-            {%- if settings.card_colors_style == 'native' or settings.card_colors_style == 'swatches' or settings.card_colors_style == 'variant-images' -%}
-              {%- assign variant_media = product.variants | map: 'featured_media' -%}
-              {%- for media in variant_media -%}
-                {%- unless media == product.featured_media -%}
-                  {%- capture attributes %}data-media-id="{{ media.id }}" hidden{% endcapture -%}
-                  {% render 'image',
-                    image: media,
-                    widths: '320, 460, 600, 700, 800, 900, 1200',
-                    src_width: 460,
-                    sizes: sizes,
-                    class: class,
-                    attributes: attributes,
-                    fetchpriority: 'low',
-                    disable_focal_point: true,
-                    quality: image_quality
-                  %}
-                {%- endunless -%}
-              {%- endfor -%}
-            {%- endif -%}
+    if settings.card_hover_action == 'second_image' and product_images.size > 1
+      assign show_hover_image = true
+      if product_images.size >= product.featured_media.position
+        assign hover_image = product_images[product.featured_media.position]
+      else
+        assign hover_image = product_images[0]
+      endif
+    else
+      assign show_hover_image = false
+    endif
 
-            {%- if show_hover_image -%}
-              {%- assign class = class | replace: 'card__main-image', 'card__hover-image' -%}
+    if settings.card_hover_action == 'slideshow' and product_images.size > 1
+      assign show_slideshow = true
+    endif
+
+    if image_ratio == nil
+      if settings.prod_card_image_ratio == 'shortest' or settings.prod_card_ratio == 'tallest'
+        assign image_ratio = 1
+      else
+        assign image_ratio = settings.prod_card_image_ratio
+      endif
+    elsif image_ratio == 0 or image_ratio == 99
+      assign image_ratio = 1
+    endif
+
+    if section.settings.card_size == 'small'
+      assign swatch_limit = 4
+    else
+      assign swatch_limit = 7
+    endif
+
+    if product.featured_media
+      if section.settings.card_size == 'small'
+        capture sizes
+          render 'sizes-attribute', grid: true, min: 2, sm: 3, md: 4, xl: 5
+        endcapture
+      elsif section.settings.card_size == 'large'
+        capture sizes
+          render 'sizes-attribute', grid: true, min: 1, sm: 2, xl: 3
+        endcapture
+      else
+        capture sizes
+          render 'sizes-attribute', grid: true, min: 1, sm: 3, md: 4
+        endcapture
+      endif
+
+      if settings.prod_card_image_fit == 'contain'
+        assign class = 'img-fit img-fit--contain card__main-image'
+      else
+        assign class = 'img-fit card__main-image ' | append: settings.prod_card_image_align
+      endif
+
+      if product.featured_media.preview_image == product_images.last
+        assign show_hover_image = false
+      endif
+    endif
+
+    assign image_quality = 1
+    if product.featured_media.preview_image.aspect_ratio > 1 and settings.prod_card_image_ratio != "1.77" and settings.prod_card_image_fit == "cover"
+      assign image_quality = 2
+    endif
+
+    assign product_not_for_sale = false
+    if product.template_suffix contains 'coming-soon' or product.template_suffix contains 'countdown'
+      assign product_not_for_sale = true
+    endif
+
+    if product.metafields.theme.highlight == true and show_highlight_product != false
+      assign is_highlighted = true
+    endif
+  -%}
+
+  {%- if product and product != empty -%}
+    <product-card class="bg-white transition-all duration-200 border border-gray-200 h-full relative flex flex-col overflow-hidden{% if show_compare %} card--product-compare{% endif %}{% if is_highlighted %} card--highlight-product{% endif %}">
+
+      <div class="relative overflow-hidden{% if show_hover_image %} has-hover-image{% endif %}">
+        {%- if settings.enable_compare and show_compare -%}
+          <div class="card__compare absolute top-2 left-2 z-10">
+            <input type="checkbox" class="checkbox--compare js-compare-checkbox" id="compare-{{ product.id }}" data-product-id="{{ product.id }}" data-product-url="{{ product_url }}" data-product-title="{{ product.title | escape }}">
+            <label for="compare-{{ product.id }}" class="sr-only">{{ 'products.compare.add_to_compare' | t }}</label>
+          </div>
+        {%- endif -%}
+        {%- if show_slideshow -%}
+          {%- render 'product-card-image-slider',
+            product: product,
+            product_url: product_url,
+            attrs: 'disable-mobile="true"',
+            image_ratio: image_ratio,
+            image_blend: settings.blend_product_images,
+            image_sizes: sizes,
+            image_class: class,
+            image_quality: image_quality
+          -%}
+        {%- else -%}
+          <a href="{{ product_url }}" aria-label="{{ product.title | escape }}" class="block relative{% if settings.blend_product_images %} image-blend{% endif %} js-prod-link" style="padding-top: {{ 1 | divided_by: image_ratio | times: 100 }}%;" tabindex="-1">
+            {%- if product.featured_media -%}
+              {%- capture attributes %}data-media-id="{{ product.featured_media.id }}"{% endcapture -%}
               {% render 'image',
-                image: hover_image,
+                image: product.featured_media.preview_image,
                 widths: '320, 460, 600, 700, 800, 900, 1200',
                 src_width: 460,
                 sizes: sizes,
                 class: class,
+                attributes: attributes,
                 fetchpriority: 'low',
                 disable_focal_point: true,
                 quality: image_quality
               %}
+
+              {%- if settings.card_colors_style == 'native' or settings.card_colors_style == 'swatches' or settings.card_colors_style == 'variant-images' -%}
+                {%- assign variant_media = product.variants | map: 'featured_media' -%}
+                {%- for media in variant_media -%}
+                  {%- unless media == product.featured_media -%}
+                    {%- capture attributes %}data-media-id="{{ media.id }}" hidden{% endcapture -%}
+                    {% render 'image',
+                      image: media,
+                      widths: '320, 460, 600, 700, 800, 900, 1200',
+                      src_width: 460,
+                      sizes: sizes,
+                      class: class,
+                      attributes: attributes,
+                      fetchpriority: 'low',
+                      disable_focal_point: true,
+                      quality: image_quality
+                    %}
+                  {%- endunless -%}
+                {%- endfor -%}
+              {%- endif -%}
+
+              {%- if show_hover_image -%}
+                {%- assign class = class | replace: 'card__main-image', 'card__hover-image' -%}
+                {% render 'image',
+                  image: hover_image,
+                  widths: '320, 460, 600, 700, 800, 900, 1200',
+                  src_width: 460,
+                  sizes: sizes,
+                  class: class,
+                  fetchpriority: 'low',
+                  disable_focal_point: true,
+                  quality: image_quality
+                %}
+              {%- endif -%}
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'media__placeholder img-fit' }}
             {%- endif -%}
-          {%- else -%}
-            {{ 'image' | placeholder_svg_tag: 'media__placeholder img-fit' }}
-          {%- endif -%}
-        </a>
-      {%- endif -%}
-
-      {%- comment -%} Removed product labels from image area {%- endcomment -%}
-    </div>
-
-    <div class="flex flex-col flex-1 relative p-4">
-      <div class="w-full">
-        <div class="w-full{% if settings.card_price_bottom %} flex flex-col h-full{% else %} inline-block{% endif %}">
-          {%- if settings.card_show_vendor -%}
-            <p class="product-vendor text-sm text-gray-500 uppercase tracking-wider mb-2">
-              {{- product.vendor -}}
-            </p>
-          {%- endif -%}
-
-          <h6 class="text-3xl font-bold text-gray-900 mb-2 line-clamp-2">
-            <a href="{{ product_url }}" class="text-current hover:text-blue-600 transition-colors duration-200 js-prod-link">
-              {{- product.metafields.custom.supplier-part-number | escape -}}
-            </a>
-          </h6>
-
-          {%- if settings.card_show_subtitle and product.metafields.descriptors.subtitle != blank -%}
-            <p class="text-sm text-gray-600 mb-2">
-              {{ product.metafields.descriptors.subtitle }}
-            </p>
-          {%- endif -%}
-
-          {%- if settings.card_show_weight -%}
-            <p class="text-sm text-gray-500 mb-2">
-              {%- render 'product-weight', product: product -%}
-            </p>
-          {%- endif -%}
-
-          {%- if product.metafields.reviews.rating.value != blank and settings.card_show_rating -%}
-            <div class="mb-3">
-              {% render 'rating',
-                rating_value: product.metafields.reviews.rating.value,
-                rating_count: product.metafields.reviews.rating_count
-              %}
-            </div>
-          {%- endif -%}
-
-                     {%- if settings.card_price_bottom == false -%}
-             {%- render 'price', product: product, class: "price--top" -%}
-             
-             {%- comment -%} Always show inventory status below price {%- endcomment -%}
-
-             <div class="mt-3 text-[13px] flex items-center gap-2" data-inventory-level="{{ inventory_level }}">
-              {%- if inventory_level == 'very_low' -%}
-                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
-                <span class="text-green-600">In stock ({{ total }} units)</span>
-              {%- elsif inventory_level == 'low' -%}
-                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
-                <span class="text-green-600">In stock ({{ total }} units)</span>
-              {%- elsif inventory_level == 'backordered' -%}
-                <span class="w-2 h-2 bg-gray-500 rounded-full"></span>
-                <span class="text-gray-600">Out of stock</span>
-              {%- elsif inventory_level == 'none' -%}
-                <span class="w-2 h-2 bg-gray-500 rounded-full"></span>
-                <span class="text-gray-600">Out of stock</span>
-              {%- else -%}
-                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
-                <span class="text-green-600">In stock ({{ total }} units)</span>
-              {%- endif -%}
-            </div>
-          {%- endif -%}
-
-          {%- if settings.card_colors_style != 'none' -%}
-            {%- liquid
-              assign swatch_size = settings.card_swatch_size | times: 2
-              if settings.image_quality == 0.75
-                assign swatch_size = settings.card_swatch_size
-              endif
-            -%}
-            {%- for option in product.options_with_values -%}
-              {%- liquid
-                assign is_native_swatch = false
-                assign native_swatch_options = option.values | where: 'swatch'
-                if settings.card_colors_style == 'native' and native_swatch_options.size > 0
-                  assign is_native_swatch = true
-                endif
-              -%}
-              {%- if is_native_swatch or settings.swatch_option_name contains option.name -%}
-                {%- if is_native_swatch or settings.card_colors_style == 'swatches' or settings.card_colors_style == 'variant-images' -%}
-                  <div class="mt-4 pt-3 flex items-start relative gap-2">
-                    {%- capture option_id %}{{ product.id }}-{{ option.name | handle }}{% endcapture -%}
-                    {%- assign variant_key = 'option' | append: option.position -%}
-
-                    {%- for value in option.values limit: 50 -%}
-                      {%- liquid
-                        assign variant_value = product.variants | where: variant_key, value | first
-                        if option.selected_value == value
-                          assign selected_color = value
-                        endif
-                      -%}
-                      <input{% if forloop.index > swatch_limit %} hidden{% endif %} type="radio" class="sr-only js-option" name="{{ option_id }}-option" id="{{ option_id }}-opt-{{ forloop.index0 }}" value="{{ value | escape }}" data-variant-id="{{ variant_value.id }}"{% if variant_value.featured_media %} data-media-id="{{ variant_value.featured_media.id }}"{% endif %}{% if option.selected_value == value and settings.card_hover_action == 'slideshow' %} checked{% endif %}>
-                      {%- if is_native_swatch -%}
-                        {%- if value.swatch.image -%}
-                          <label{% if forloop.index > swatch_limit %} hidden{% endif %} class="relative w-8 h-8 rounded-full border-2 border-gray-200 hover:border-gray-400 cursor-pointer transition-colors duration-200" for="{{ option_id }}-opt-{{ forloop.index0 }}" data-swatch>
-                            <span class="sr-only js-value">{{ value }}</span>
-                            {%- if settings.card_swatch_shape == 'natural' -%}
-                              <div class="w-full h-full rounded-full overflow-hidden">
-                                {%- assign image_width = value.swatch.image.aspect_ratio | at_least: 1.0 | times: 64 | ceil -%}
-                                {%- render 'image', image: value.swatch.image, src_width: image_width, srcset_2x: true -%}
-                              </div>
-                            {%- else -%}
-                              <div class="w-full h-full rounded-full overflow-hidden absolute inset-0">
-                                {%- assign image_width = value.swatch.image.aspect_ratio | at_least: 1.0 | times: 64 | ceil -%}
-                                {%- render 'image', image: value.swatch.image, src_width: image_width, srcset_2x: true, class: 'img-fit' -%}
-                              </div>
-                            {%- endif -%}
-                          </label>
-
-                        {%- elsif value.swatch.color -%}
-                          <label{% if forloop.index > swatch_limit %} hidden{% endif %} class="relative w-8 h-8 rounded-full border-2 border-gray-200 hover:border-gray-400 cursor-pointer transition-colors duration-200"
-                                 data-swatch="{{ value | replace: '"', '' | downcase }}"
-                                 for="{{ option_id }}-opt-{{ forloop.index0 }}"
-                                 style="--swatch-color: rgb({{ value.swatch.color.rgb }});--swatch-image: none; background-color: rgb({{ value.swatch.color.rgb }});">
-                            <span class="sr-only js-value">{{ value }}</span>
-                          </label>
-                        {%- endif -%}
-                      {%- else -%}
-                        <label{% if forloop.index > swatch_limit %} hidden{% endif %} class="relative w-8 h-8 rounded-full border-2 border-gray-200 hover:border-gray-400 cursor-pointer transition-colors duration-200{% if settings.card_colors_style == 'variant-images' and variant_value.featured_media %} swatch--variant-image{% endif %}" title="{{ value | replace: '"', '`' }}" data-swatch="{% if settings.card_colors_style != 'variant-images' or variant_value.featured_media == blank %}{{ value | replace: '"', '' | downcase }}{% endif %}" for="{{ option_id }}-opt-{{ forloop.index0 }}">
-                          {%- if settings.card_colors_style == 'variant-images' and variant_value.featured_media -%}
-                            {%- if settings.card_swatch_shape == "natural" -%}
-                              <img loading="lazy" class="w-full h-full rounded-full object-cover" src="{{ variant_value.featured_media.preview_image | image_url: width: swatch_size }}" height="{{ swatch_size | divided_by: variant_value.featured_media.preview_image.aspect_ratio | round }}" width="{{ swatch_size }}" alt="{{ variant_value.featured_media.preview_image.alt | escape }}"/>
-                            {%- else -%}
-                              <img loading="lazy" class="w-full h-full rounded-full object-cover" src="{{ variant_value.featured_media.preview_image | image_url: width: swatch_size, height: swatch_size, crop: 'center' }}" height="{{ swatch_size }}" width="{{ swatch_size }}" alt="{{ variant_value.featured_media.preview_image.alt | escape }}"/>
-                            {%- endif -%}
-                          {%- endif -%}
-                          <span class="sr-only">{{ value }}</span>
-                        </label>
-                      {%- endif -%}
-                    {%- endfor -%}
-
-                    {%- if option.values.size > swatch_limit -%}
-                      <span class="self-center text-sm text-gray-500">+{{ option.values.size | minus: swatch_limit }}</span>
-                    {%- endif -%}
-                  </div>
-                {%- elsif settings.card_colors_style == 'text' -%}
-                  {%- if option.values.size == 1 -%}
-                    <p class="mt-2 text-sm text-gray-600">{{ 'sections.collection.colors_single' | t }}</p>
-                  {%- else -%}
-                    <p class="mt-2 text-sm text-gray-600">{{ 'sections.collection.colors_count' | t: count: option.values.size }}</p>
-                  {%- endif -%}
-                {%- endif -%}
-              {%- endif -%}
-            {%- endfor -%}
-          {%- endif -%}
-
-                     {%- if settings.card_price_bottom -%}
-             <div class="flex grow items-end mt-4">
-               {%- render 'price', product: product, class: "price--bottom" -%}
-             </div>
-             
-             {%- comment -%} Always show inventory status below price {%- endcomment -%}
-
-             <div class="mt-3 text-base flex items-center gap-2" data-inventory-level="{{ inventory_level }}">
-              {%- if inventory_level == 'very_low' -%}
-                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
-                <span class="text-green-600">In stock ({{ total }} units)</span>
-              {%- elsif inventory_level == 'low' -%}
-                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
-                <span class="text-green-600">In stock ({{ total }} units)</span>
-              {%- elsif inventory_level == 'backordered' -%}
-                <span class="w-2 h-2 bg-gray-500 rounded-full"></span>
-                <span class="text-gray-600">Out of stock</span>
-              {%- elsif inventory_level == 'none' -%}
-                <span class="w-2 h-2 bg-gray-500 rounded-full"></span>
-                <span class="text-gray-600">Out of stock</span>
-              {%- else -%}
-                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
-                <span class="text-green-600">In stock ({{ total }} units)</span>
-              {%- endif -%}
-            </div>
-          {%- endif -%}
-        </div>
+          </a>
+        {%- endif -%}
       </div>
 
-      {%- if settings.enable_quick_add and disable_quickbuy != true -%}
-        <div class="mt-auto p-4 card__quick-add
-          {% if settings.card_atc_mobile == "text_button_bottom" %}mob:card__quick-add--below{% endif %}
-          {% if settings.card_atc_mobile == "icon" %}mob:card__quick-add--icon{% endif %}
-          {% if settings.card_atc_desktop == "text_button_bottom" %}desktop:card__quick-add--below{% endif %}
-          {% if settings.card_atc_desktop == "icon" %}desktop:card__quick-add--icon{% endif %}
-          {% unless settings.card_atc_desktop == "text_button_bottom" or settings.card_atc_desktop == "icon" %}desktop:card__quick-add--below{% endunless %}
-        ">
-          {%- assign product_form_id = 'quick-add-' | append: product.id -%}
+      <div class="flex flex-col flex-1 relative p-4">
+        <div class="w-full">
+          <div class="w-full{% if settings.card_price_bottom %} flex flex-col h-full{% else %} inline-block{% endif %}">
+            <h6 class="bcs-homepage-title">
+              <a href="{{ product_url }}" class="text-current hover:text-blue-600 transition-colors duration-200 js-prod-link">
+                {{- product.metafields.custom.supplier-part-number | escape -}}
+              </a>
+            </h6>
 
-          {%- if product.has_only_default_variant and product_not_for_sale == false -%}
-            {%- comment -%} Use theme's built-in product-form system for cart drawer functionality {%- endcomment -%}
-            
-            <product-form>
-              <form class="js-product-form" id="{{ product_form_id }}" novalidate="novalidate">
-                <input type="hidden" name="id" value="{{ current_variant.id }}">
-                <input type="hidden" name="quantity" value="1">
-                <input type="hidden" name="form_type" value="product">
-                <input type="hidden" name="utf8" value="✓">
+            <div class="bcs-homepage-meta-group">
+              {%- if settings.card_show_vendor -%}
+                <p class="bcs-homepage-meta bcs-homepage-meta--brand">
+                  <strong>Brand:</strong> {{ product.vendor }}
+                </p>
+              {%- endif -%}
+              {%- if supplier_part != blank -%}
+                <p class="bcs-homepage-meta bcs-homepage-meta--sku">
+                  <strong>SKU:</strong> {{ supplier_part | escape }}
+                </p>
+              {%- endif -%}
+            </div>
 
-                {%- capture button_text -%}
-                  {%- if is_out_of_stock -%}
-                    {{- 'Out Of Stock' -}}
-                  {%- elsif product.template_suffix contains 'preorder' -%}
-                    {{- 'products.product.preorder' | t -}}
-                  {%- else -%}
-                    {{- 'products.product.add_to_cart' | t -}}
+            {%- if settings.card_show_subtitle and product.metafields.descriptors.subtitle != blank -%}
+              <p class="text-sm text-gray-600 mb-2">
+                {{ product.metafields.descriptors.subtitle }}
+              </p>
+            {%- endif -%}
+
+            {%- if settings.card_show_weight -%}
+              <p class="text-sm text-gray-500 mb-2">
+                {%- render 'product-weight', product: product -%}
+              </p>
+            {%- endif -%}
+
+            {%- if product.metafields.reviews.rating.value != blank and settings.card_show_rating -%}
+              <div class="mb-3">
+                {% render 'rating',
+                  rating_value: product.metafields.reviews.rating.value,
+                  rating_count: product.metafields.reviews.rating_count
+                %}
+              </div>
+            {%- endif -%}
+
+            {%- if settings.card_price_bottom == false -%}
+              <div class="bcs-homepage-availability" data-inventory-level="{{ inventory_level }}">
+                {%- if inventory_level == 'very_low' or inventory_level == 'low' or inventory_level == 'normal' or inventory_level == 'in_stock' -%}
+                  <span class="bcs-homepage-availability__dot bcs-homepage-availability__dot--green"></span>
+                  <span class="bcs-homepage-availability__text bcs-homepage-availability__text--green">In stock ({{ total }} units)</span>
+                {%- else -%}
+                  <span class="bcs-homepage-availability__dot bcs-homepage-availability__dot--gray"></span>
+                  <span class="bcs-homepage-availability__text bcs-homepage-availability__text--gray">Out of stock</span>
+                {%- endif -%}
+              </div>
+
+              <div class="bcs-homepage-price">
+                {%- render 'price', product: product, class: "price--top" -%}
+              </div>
+            {%- endif -%}
+
+            {%- if settings.card_colors_style != 'none' -%}
+              {%- liquid
+                assign swatch_size = settings.card_swatch_size | times: 2
+                if settings.image_quality == 0.75
+                  assign swatch_size = settings.card_swatch_size
+                endif
+              -%}
+              {%- for option in product.options_with_values -%}
+                {%- liquid
+                  assign is_native_swatch = false
+                  assign native_swatch_options = option.values | where: 'swatch'
+                  if settings.card_colors_style == 'native' and native_swatch_options.size > 0
+                    assign is_native_swatch = true
+                  endif
+                -%}
+                {%- if is_native_swatch or settings.swatch_option_name contains option.name -%}
+                  {%- if is_native_swatch or settings.card_colors_style == 'swatches' or settings.card_colors_style == 'variant-images' -%}
+                    <div class="mt-4 pt-3 flex items-start relative gap-2">
+                      {%- capture option_id %}{{ product.id }}-{{ option.name | handle }}{% endcapture -%}
+                      {%- assign variant_key = 'option' | append: option.position -%}
+
+                      {%- for value in option.values limit: 50 -%}
+                        {%- liquid
+                          assign variant_value = product.variants | where: variant_key, value | first
+                          if option.selected_value == value
+                            assign selected_color = value
+                          endif
+                        -%}
+                        <input{% if forloop.index > swatch_limit %} hidden{% endif %} type="radio" class="sr-only js-option" name="{{ option_id }}-option" id="{{ option_id }}-opt-{{ forloop.index0 }}" value="{{ value | escape }}" data-variant-id="{{ variant_value.id }}"{% if variant_value.featured_media %} data-media-id="{{ variant_value.featured_media.id }}"{% endif %}{% if option.selected_value == value and settings.card_hover_action == 'slideshow' %} checked{% endif %}>
+                        {%- if is_native_swatch -%}
+                          {%- if value.swatch.image -%}
+                            <label{% if forloop.index > swatch_limit %} hidden{% endif %} class="relative w-8 h-8 rounded-full border-2 border-gray-200 hover:border-gray-400 cursor-pointer transition-colors duration-200" for="{{ option_id }}-opt-{{ forloop.index0 }}" data-swatch>
+                              <span class="sr-only js-value">{{ value }}</span>
+                              {%- if settings.card_swatch_shape == 'natural' -%}
+                                <div class="w-full h-full rounded-full overflow-hidden">
+                                  {%- assign image_width = value.swatch.image.aspect_ratio | at_least: 1.0 | times: 64 | ceil -%}
+                                  {%- render 'image', image: value.swatch.image, src_width: image_width, srcset_2x: true -%}
+                                </div>
+                              {%- else -%}
+                                <div class="w-full h-full rounded-full overflow-hidden absolute inset-0">
+                                  {%- assign image_width = value.swatch.image.aspect_ratio | at_least: 1.0 | times: 64 | ceil -%}
+                                  {%- render 'image', image: value.swatch.image, src_width: image_width, srcset_2x: true, class: 'img-fit' -%}
+                                </div>
+                              {%- endif -%}
+                            </label>
+                          {%- elsif value.swatch.color -%}
+                            <label{% if forloop.index > swatch_limit %} hidden{% endif %} class="relative w-8 h-8 rounded-full border-2 border-gray-200 hover:border-gray-400 cursor-pointer transition-colors duration-200"
+                                   data-swatch="{{ value | replace: '"', '' | downcase }}"
+                                   for="{{ option_id }}-opt-{{ forloop.index0 }}"
+                                   style="--swatch-color: rgb({{ value.swatch.color.rgb }});--swatch-image: none; background-color: rgb({{ value.swatch.color.rgb }});">
+                              <span class="sr-only js-value">{{ value }}</span>
+                            </label>
+                          {%- endif -%}
+                        {%- else -%}
+                          <label{% if forloop.index > swatch_limit %} hidden{% endif %} class="relative w-8 h-8 rounded-full border-2 border-gray-200 hover:border-gray-400 cursor-pointer transition-colors duration-200{% if settings.card_colors_style == 'variant-images' and variant_value.featured_media %} swatch--variant-image{% endif %}" title="{{ value | replace: '"', '`' }}" data-swatch="{% if settings.card_colors_style != 'variant-images' or variant_value.featured_media == blank %}{{ value | replace: '"', '' | downcase }}{% endif %}" for="{{ option_id }}-opt-{{ forloop.index0 }}">
+                            {%- if settings.card_colors_style == 'variant-images' and variant_value.featured_media -%}
+                              {%- if settings.card_swatch_shape == "natural" -%}
+                                <img loading="lazy" class="w-full h-full rounded-full object-cover" src="{{ variant_value.featured_media.preview_image | image_url: width: swatch_size }}" height="{{ swatch_size | divided_by: variant_value.featured_media.preview_image.aspect_ratio | round }}" width="{{ swatch_size }}" alt="{{ variant_value.featured_media.preview_image.alt | escape }}"/>
+                              {%- else -%}
+                                <img loading="lazy" class="w-full h-full rounded-full object-cover" src="{{ variant_value.featured_media.preview_image | image_url: width: swatch_size, height: swatch_size, crop: 'center' }}" height="{{ swatch_size }}" width="{{ swatch_size }}" alt="{{ variant_value.featured_media.preview_image.alt | escape }}"/>
+                              {%- endif -%}
+                            {%- endif -%}
+                            <span class="sr-only">{{ value }}</span>
+                          </label>
+                        {%- endif -%}
+                      {%- endfor -%}
+
+                      {%- if option.values.size > swatch_limit -%}
+                        <span class="self-center text-sm text-gray-500">+{{ option.values.size | minus: swatch_limit }}</span>
+                      {%- endif -%}
+                    </div>
+                  {%- elsif settings.card_colors_style == 'text' -%}
+                    {%- if option.values.size == 1 -%}
+                      <p class="mt-2 text-sm text-gray-600">{{ 'sections.collection.colors_single' | t }}</p>
+                    {%- else -%}
+                      <p class="mt-2 text-sm text-gray-600">{{ 'sections.collection.colors_count' | t: count: option.values.size }}</p>
+                    {%- endif -%}
                   {%- endif -%}
-                {%- endcapture -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
 
-                                 <button type="submit" class="btn btn--primary w-full font-medium py-3 px-4 rounded-full transition-colors duration-200 bg-blue-600 hover:bg-blue-700 text-white cursor-pointer{% if is_out_of_stock %}bg-gray-400 text-gray-600 cursor-not-allowed{% endif %}"
-                        data-add-to-cart-text="{{- button_text | escape -}}"
-                        name="add"
-                        {%- if is_out_of_stock or current_variant.available == false %}disabled{% endif %}>
-                  <span class="quick-add-btn-icon">
-                    <span class="sr-only">{{- button_text -}}</span>
-                    {% render 'icon-add-to-cart' %}
-                  </span>
-                  <span class="quick-add-btn-text">
-                    {{- button_text -}}
-                  </span>
-                </button>
-              </form>
-            </product-form>
-          {%- else -%}
+            {%- if settings.card_price_bottom -%}
+              <div class="bcs-homepage-availability" data-inventory-level="{{ inventory_level }}">
+                {%- if inventory_level == 'very_low' or inventory_level == 'low' or inventory_level == 'normal' or inventory_level == 'in_stock' -%}
+                  <span class="bcs-homepage-availability__dot bcs-homepage-availability__dot--green"></span>
+                  <span class="bcs-homepage-availability__text bcs-homepage-availability__text--green">In stock ({{ total }} units)</span>
+                {%- else -%}
+                  <span class="bcs-homepage-availability__dot bcs-homepage-availability__dot--gray"></span>
+                  <span class="bcs-homepage-availability__text bcs-homepage-availability__text--gray">Out of stock</span>
+                {%- endif -%}
+              </div>
 
-            
-            <div class="no-js-hidden">
-                                                                                                                       <button type="button"
-                          class="w-full font-medium py-3 px-4 rounded-full transition-colors duration-200 bg-blue-600 hover:bg-blue-700 text-white cursor-pointer js-quick-add{% if is_out_of_stock %}bg-gray-400 text-gray-600 cursor-not-allowed js-quick-add-disabled{% endif %}"
+              <div class="flex grow items-end mt-4">
+                <div class="bcs-homepage-price">
+                  {%- render 'price', product: product, class: "price--bottom" -%}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- if settings.enable_quick_add and disable_quickbuy != true -%}
+          <div class="mt-auto p-4 card__quick-add
+            {% if settings.card_atc_mobile == "text_button_bottom" %}mob:card__quick-add--below{% endif %}
+            {% if settings.card_atc_mobile == "icon" %}mob:card__quick-add--icon{% endif %}
+            {% if settings.card_atc_desktop == "text_button_bottom" %}desktop:card__quick-add--below{% endif %}
+            {% if settings.card_atc_desktop == "icon" %}desktop:card__quick-add--icon{% endif %}
+            {% unless settings.card_atc_desktop == "text_button_bottom" or settings.card_atc_desktop == "icon" %}desktop:card__quick-add--below{% endunless %}
+          ">
+            {%- assign product_form_id = 'quick-add-' | append: product.id -%}
+
+            {%- if product.has_only_default_variant and product_not_for_sale == false -%}
+              <product-form>
+                <form class="js-product-form" id="{{ product_form_id }}" novalidate="novalidate">
+                  <input type="hidden" name="id" value="{{ current_variant.id }}">
+                  <input type="hidden" name="quantity" value="1">
+                  <input type="hidden" name="form_type" value="product">
+                  <input type="hidden" name="utf8" value="✓">
+
+                  {%- capture button_text -%}
+                    {%- if is_out_of_stock -%}
+                      {{- 'Out Of Stock' -}}
+                    {%- elsif product.template_suffix contains 'preorder' -%}
+                      {{- 'products.product.preorder' | t -}}
+                    {%- else -%}
+                      {{- 'products.product.add_to_cart' | t -}}
+                    {%- endif -%}
+                  {%- endcapture -%}
+
+                  <button type="submit" class="btn btn--primary w-full font-medium py-3 px-4 rounded-full transition-colors duration-200 bg-blue-600 hover:bg-blue-700 text-white cursor-pointer{% if is_out_of_stock %} bg-gray-400 text-gray-600 cursor-not-allowed{% endif %}"
+                          data-add-to-cart-text="{{- button_text | escape -}}"
+                          name="add"
+                          {%- if is_out_of_stock or current_variant.available == false %} disabled{% endif %}>
+                    <span class="quick-add-btn-icon">
+                      <span class="sr-only">{{- button_text -}}</span>
+                      {% render 'icon-add-to-cart' %}
+                    </span>
+                    <span class="quick-add-btn-text">
+                      {{- button_text -}}
+                    </span>
+                  </button>
+                </form>
+              </product-form>
+            {%- else -%}
+              <div class="no-js-hidden">
+                <button type="button"
+                        class="w-full font-medium py-3 px-4 rounded-full transition-colors duration-200 bg-blue-600 hover:bg-blue-700 text-white cursor-pointer js-quick-add{% if is_out_of_stock %} bg-gray-400 text-gray-600 cursor-not-allowed js-quick-add-disabled{% endif %}"
                         data-product-url="{{ product_url }}"
                         data-product-default-variant="{{ product.has_only_default_variant }}"
                         {% if selected_color %}data-selected-color="{{ selected_color }}"{% endif %}
                         {% if is_out_of_stock %}disabled{% endif %}>
-                <span class="quick-add-btn-icon block pointer-events-none">
-                  <span class="sr-only">{%- if is_out_of_stock -%}Out Of Stock{%- else -%}{{ 'products.product.choose_options' | t }}{%- endif -%}</span>
-                  {% render 'icon-add-to-cart' %}
-                </span>
-                <span class="quick-add-btn-text block pointer-events-none">
-                  {%- if is_out_of_stock -%}Out Of Stock{%- else -%}{{ 'products.product.choose_options' | t }}{%- endif -%}
-                </span>
-              </button>
-            </div>
+                  <span class="quick-add-btn-icon block pointer-events-none">
+                    <span class="sr-only">{%- if is_out_of_stock -%}Out Of Stock{%- else -%}{{ 'products.product.choose_options' | t }}{%- endif -%}</span>
+                    {% render 'icon-add-to-cart' %}
+                  </span>
+                  <span class="quick-add-btn-text block pointer-events-none">
+                    {%- if is_out_of_stock -%}Out Of Stock{%- else -%}{{ 'products.product.choose_options' | t }}{%- endif -%}
+                  </span>
+                </button>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </product-card>
+  {%- else -%}
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 h-full flex flex-col overflow-hidden">
+      <div class="relative">
+        <div class="relative" style="padding-top: {{ 1 | divided_by: image_ratio | times: 100 }}%;">
+          {%- capture placeholder_name -%}product-{{ 'now' | date: '%N' | modulo: 6 | plus: 1 }}{%- endcapture -%}
+          {{ placeholder_name | placeholder_svg_tag: 'w-full h-full object-cover' }}
+        </div>
+      </div>
+      <div class="p-4">
+        <h3 class="text-3xl font-semibold text-gray-900 mb-2">{{ 'onboarding.product.title' | t }}</h3>
+        <div class="text-4xl font-bold text-gray-900">
+          {%- render 'price-as-money', price: 1234 -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+{%- else -%}
+
+  {%- comment -%} ====== ALL OTHER PAGES: bcs-card ====== {%- endcomment -%}
+
+  {%- liquid
+    assign price_cents = current_variant.price | default: 0
+    assign compare_cents = current_variant.compare_at_price | default: 0
+    assign price_dollars = price_cents | divided_by: 100.0
+    assign compare_dollars = compare_cents | divided_by: 100.0
+  -%}
+
+  {%- if product and product != empty -%}
+    <div class="bcs-card">
+
+      <a href="{{ product_url }}" class="bcs-card__img-wrap">
+        {%- if product.featured_media -%}
+          <img
+            src="{{ product.featured_media.preview_image | image_url: width: 460 }}"
+            alt="{{ product.featured_media.alt | escape | default: supplier_part }}"
+            loading="lazy"
+            width="460"
+            height="{{ 460 | divided_by: product.featured_media.preview_image.aspect_ratio | round }}"
+          />
+        {%- else -%}
+          <div class="bcs-card__no-img" aria-hidden="true"></div>
+        {%- endif -%}
+      </a>
+
+      <div class="bcs-card__info">
+        <h3 class="bcs-card__title">
+          <a href="{{ product_url }}">{{ supplier_part | default: product.title | escape }}</a>
+        </h3>
+        <div class="bcs-card__meta-group">
+          {%- if product.vendor != blank -%}
+            <p class="bcs-card__meta bcs-card__meta--brand"><strong>Brand:</strong> {{ product.vendor }}</p>
+          {%- endif -%}
+          {%- if supplier_part != blank -%}
+            <p class="bcs-card__meta bcs-card__meta--sku"><strong>SKU:</strong> {{ supplier_part | escape }}</p>
           {%- endif -%}
         </div>
-      {%- endif -%}
+      </div>
+
+      <div class="bcs-card__bottom">
+        <div class="bcs-card__stock-section"
+             data-bcs-stock
+             data-bcs-sku="{{ current_variant.sku | upcase | escape }}"
+             data-bcs-handle="{{ product.handle | escape }}"
+             data-bcs-available="{%- if is_out_of_stock -%}false{%- else -%}true{%- endif -%}"
+             data-bcs-shopify-qty="{{ total }}"
+             data-bcs-variant-id="{{ current_variant.id }}">
+          <div class="bcs-card__stock bcs-card__stock--green" data-bcs-pickup-row style="display:none">
+            <span class="bcs-card__dot" data-bcs-pickup-dot></span>
+            <span class="bcs-card__stock-label" data-bcs-pickup-label>Pickup</span>
+            <strong class="bcs-card__stock-qty" data-bcs-pickup-qty></strong>
+          </div>
+          <div class="bcs-card__stock bcs-card__stock--green" data-bcs-ship-row>
+            <span class="bcs-card__dot" data-bcs-ship-dot></span>
+            <span class="bcs-card__stock-label">In Stock:</span>
+            <strong class="bcs-card__stock-qty" data-bcs-ship-qty></strong>
+          </div>
+        </div>
+
+        <div class="bcs-card__footer">
+          <div class="bcs-qty" data-id="{{ current_variant.id }}">
+            <button type="button" data-bcs-qty-delta="-1" aria-label="Decrease quantity">-</button>
+            <span class="bcs-qty__value" aria-hidden="true">1</span>
+            <input type="hidden" value="1" class="bcs-qty__input" />
+            <button type="button" data-bcs-qty-delta="1" aria-label="Increase quantity">+</button>
+          </div>
+          <div class="bcs-card__price"
+               data-bcs-unit-price="{{ price_dollars }}"
+               data-bcs-compare-price="{{ compare_dollars }}">
+            {%- if compare_cents > price_cents -%}
+              <span class="bcs-card__compare-price" data-bcs-compare-display>{{ compare_cents | money }}</span>
+            {%- endif -%}
+            <span class="bcs-card__price-value" data-bcs-price-display>{{ price_cents | money }}</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="bcs-atc"
+          data-variant-id="{{ current_variant.id }}"
+          data-bcs-add-to-cart
+          {%- if is_out_of_stock %} disabled{%- endif -%}
+        >
+          {%- if is_out_of_stock -%}Out of Stock{%- else -%}Add to cart{%- endif -%}
+        </button>
+      </div>
+
     </div>
-  </product-card>
-{%- else -%}
-  <div class="bg-white rounded-xl shadow-sm border border-gray-200 h-full flex flex-col overflow-hidden">
-    <div class="relative">
-      <div class="relative" style="padding-top: {{ 1 | divided_by: image_ratio | times: 100 }}%;">
-        {%- capture placeholder_name -%}product-{{ 'now' | date: '%N' | modulo: 6 | plus: 1 }}{%- endcapture -%}
-        {{ placeholder_name | placeholder_svg_tag: 'w-full h-full object-cover' }}
+  {%- else -%}
+    <div class="bcs-card">
+      <div class="bcs-card__img-wrap">
+        <div class="bcs-card__no-img" aria-hidden="true"></div>
+      </div>
+      <div class="bcs-card__info">
+        <h3 class="bcs-card__title"><a href="#">{{ 'onboarding.product.title' | t }}</a></h3>
+      </div>
+      <div class="bcs-card__bottom">
+        <div class="bcs-card__footer">
+          <div class="bcs-qty">
+            <button type="button">-</button>
+            <span class="bcs-qty__value">1</span>
+            <input type="hidden" value="1" class="bcs-qty__input" />
+            <button type="button">+</button>
+          </div>
+          <div class="bcs-card__price">
+            <span class="bcs-card__price-value">$0.00</span>
+          </div>
+        </div>
+        <button type="button" class="bcs-atc" disabled>Add to cart</button>
       </div>
     </div>
-    <div class="p-4">
-      <h3 class="text-3xl font-semibold text-gray-900 mb-2">{{ 'onboarding.product.title' | t }}</h3>
-      <div class="text-4xl font-bold text-gray-900">
-        {%- render 'price-as-money', price: 1234 -%}
-      </div>
-    </div>
-  </div>
+  {%- endif -%}
+
 {%- endif -%}

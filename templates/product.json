@@ -41,7 +41,7 @@
         "variant-picker": {
           "type": "variant-picker",
           "settings": {
-            "selector_style": "buttons",
+            "selector_style": "dropdown",
             "enable_dynamic_availability": true,
             "dynamic_availability_downwards": false,
             "show_backorder_text": true,
@@ -187,17 +187,18 @@
     "featured_collection_78aQPj": {
       "type": "featured-collection",
       "custom_css": [
-        "h2.section__heading {margin-top: 30px;}"
+        "h2.section__heading {margin-top: 30px;}",
+        ".bcs-card__title {font-size: 18px; font-weight: 600;}"
       ],
       "name": "Featured collection",
       "settings": {
-        "title": "Featured Products",
+        "title": "You may also need",
         "heading_align": "text-start",
         "show_view_all": true,
         "collection": "frontpage",
         "layout": "carousel",
         "card_size_mobile": "small",
-        "card_size": "small",
+        "card_size": "medium",
         "products_to_show": 8,
         "show_highlight_products": true,
         "show_promo_info": false,
@@ -212,24 +213,32 @@
     },
     "recommendations": {
       "type": "product-recommendations",
+      "custom_css": [
+        "h2.section__heading {margin-top: 30px;}",
+        ".bcs-card__title {font-size: 18px; font-weight: 400;}"
+      ],
       "settings": {
         "heading": "Related Products",
         "heading_align": "text-start",
         "layout": "carousel",
         "card_size_mobile": "small",
-        "card_size": "small",
+        "card_size": "medium",
         "products_to_show": 8
       }
     },
     "recently-viewed": {
       "type": "recently-viewed",
+      "custom_css": [
+        "h2.section__heading {margin-top: 30px;}",
+        ".bcs-card__title {font-size: 18px; font-weight: 400;}"
+      ],
       "name": "Recently Search",
       "settings": {
         "heading": "Recently Searched Products",
         "heading_align": "text-start",
         "layout": "carousel",
         "card_size_mobile": "small",
-        "card_size": "small",
+        "card_size": "medium",
         "limit": 8
       }
     },

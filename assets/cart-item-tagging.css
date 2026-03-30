@@ -1,0 +1,113 @@
+/* ── Trigger ─────────────────────────────────────────── */
+.cart-item__tagging-cell { border-top: none; }
+
+.cart-item-tagging__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cart-item-tagging__badge {
+  background: var(--color-primary, #1a6b8a);
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ── Panel ───────────────────────────────────────────── */
+.cart-item-tagging__panel {
+  margin-top: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border, #e0e0e0);
+  border-radius: 4px;
+  background: var(--color-background, #fff);
+}
+
+/* ── Modal overlay ───────────────────────────────────── */
+.cart-tagging-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-tagging-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.cart-tagging-modal__dialog {
+  position: relative;
+  background: #fff;
+  border-radius: 4px;
+  padding: 32px;
+  width: min(900px, 95vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+.cart-tagging-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--color-primary, #e55f00);
+  color: #fff;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Modal two-column layout ─────────────────────────── */
+.cart-tagging-modal__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 640px) {
+  .cart-tagging-modal__content { grid-template-columns: 1fr; }
+}
+
+.cart-tagging-modal__col-header {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cart-tagging-modal__item-label {
+  min-width: 80px;
+  display: inline-block;
+}
+
+/* ── Modal rows ──────────────────────────────────────── */
+.cart-tagging-modal__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cart-tagging-modal__item-input {
+  max-width: 260px;
+  flex: 1;
+}

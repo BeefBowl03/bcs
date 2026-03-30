@@ -29,19 +29,6 @@
   if settings.coll_card_image_ratio == 'shortest' and circle_image == false
     assign image_ratio = 0
     for block in section.blocks
-      comment
-        <locksmith:da42> Code added automatically by the Locksmith app. Do not modify or remove.
-      endcomment
-      capture var
-        render 'locksmith-variables', scope: 'subject', subject: block.settings.collection, subject_parent: section, variable: 'transparent'
-      endcapture
-      if var == "true"
-      else
-        continue
-      endif
-      comment
-        </locksmith:da42> End Locksmith code block.
-      endcomment
       if block.settings.collection != blank
         assign block_collection = collections[block.settings.collection]
         if block_collection.featured_image.aspect_ratio > image_ratio
@@ -52,19 +39,6 @@
   elsif settings.coll_card_image_ratio == 'tallest' and circle_image == false
     assign image_ratio = 99
     for block in section.blocks
-      comment
-        <locksmith:6c0a> Code added automatically by the Locksmith app. Do not modify or remove.
-      endcomment
-      capture var
-        render 'locksmith-variables', scope: 'subject', subject: block.settings.collection, subject_parent: section, variable: 'transparent'
-      endcapture
-      if var == "true"
-      else
-        continue
-      endif
-      comment
-        </locksmith:6c0a> End Locksmith code block.
-      endcomment
       if block.settings.collection != blank
         assign block_collection = collections[block.settings.collection]
         if block_collection.featured_image.aspect_ratio < image_ratio
@@ -128,14 +102,8 @@
 
     <div class="container">
       <ul class="{% if carousel %}slider__grid {% endif %}grid {{ grid_classes }} gap-x-theme gap-y-10" role="list">
-        {%- comment %}<locksmith:d6a2>{% endcomment -%}
-          {%- assign locksmith_ddd9_forloop__size = 0 %}{%- for block in section.blocks -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block.settings.collection, subject_parent: section, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_ddd9_forloop__size = locksmith_ddd9_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_ddd9_forloop__index = nil -%}
-        {%- comment %}</locksmith:d6a2>{% endcomment -%}
         {%- for block in section.blocks -%}
-          {%- comment %}<locksmith:66f1>{% endcomment -%}
-            {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block.settings.collection, subject_parent: section, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_ddd9_forloop__index == nil %}{% assign locksmith_ddd9_forloop__index = 1 %}{% assign locksmith_ddd9_forloop__index0 = 0 %}{% else %}{% assign locksmith_ddd9_forloop__index = locksmith_ddd9_forloop__index | plus: 1 %}{% assign locksmith_ddd9_forloop__index0 = locksmith_ddd9_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_ddd9_forloop__index == 1 %}{% assign locksmith_ddd9_forloop__first = true %}{% else %}{% assign locksmith_ddd9_forloop__first = false %}{% endif %}{% if locksmith_ddd9_forloop__index == locksmith_ddd9_forloop__size %}{% assign locksmith_ddd9_forloop__last = true %}{% else %}{% assign locksmith_ddd9_forloop__last = false %}{% endif %}{% assign locksmith_ddd9_forloop__rindex = locksmith_ddd9_forloop__size | minus: locksmith_ddd9_forloop__index | minus: 1 %}{% assign locksmith_ddd9_forloop__rindex0 = locksmith_ddd9_forloop__size | minus: locksmith_ddd9_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
-          {%- comment %}</locksmith:66f1>{% endcomment -%}
-          <li{% if carousel %} class="slider__item"{% endif %}{% if settings.animations_enabled != "disabled" %} data-cc-animate data-cc-animate-delay="{{ locksmith_ddd9_forloop__index | times: 0.07 }}s"{% endif %}>
+          <li{% if carousel %} class="slider__item"{% endif %}{% if settings.animations_enabled != "disabled" %} data-cc-animate data-cc-animate-delay="{{ forloop.index | times: 0.07 }}s"{% endif %}>
             {% render 'collection-card',
               collection: block.settings.collection,
               image: block.settings.image,

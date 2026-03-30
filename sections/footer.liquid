@@ -150,9 +150,6 @@
                       <div class="disclosure__panel has-motion">
                         <ul class="footer-menu__links disclosure__content" role="list">
                           {%- for link in block.settings.menu.links -%}
-                            {%- comment %}<locksmith:32e9>{% endcomment -%}
-                              {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: block.settings.menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-                            {%- comment %}</locksmith:32e9>{% endcomment -%}
                             <li>
                               <a href="{{ link.url }}">{{ link.title }}</a>
                             </li>
@@ -206,9 +203,6 @@
         <div>
           <ul class="footer-sublinks flex flex-wrap gap-x-theme" role="list">
             {% for link in section.settings.secondary_menu.links %}
-              {%- comment %}<locksmith:2ad5>{% endcomment -%}
-                {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: section.settings.secondary_menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-              {%- comment %}</locksmith:2ad5>{% endcomment -%}
               <li class="footer-sublinks__item">
                 <a href="{{ link.url }}">{{ link.title }}</a>
               </li>

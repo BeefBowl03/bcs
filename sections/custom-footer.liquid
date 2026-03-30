@@ -3,16 +3,16 @@
     background: #081b27;
     color: white;
   }
-  
+
   .custom-footer__main {
     padding: 5rem 0 3rem 0;
   }
-  
+
   .custom-footer__bottom {
     background: #2478CC;
     padding: 3rem 0;
   }
-  
+
   .custom-footer__grid {
     display: grid;
     grid-template-columns: 2.5fr 1fr 1fr 1fr 1fr;
@@ -21,13 +21,13 @@
     margin: 0 auto;
     padding: 0 var(--gutter);
   }
-  
+
   .custom-footer__company {
     display: flex;
     gap: 1.5rem;
     align-items: flex-start;
   }
-  
+
   .custom-footer__profile-pic {
     width: 160px;
     height: 80px;
@@ -40,7 +40,7 @@
     position: relative;
     overflow: hidden;
   }
-  
+
   .custom-footer__company-content h2 {
     font-size: 1.65rem;
     font-weight: 700;
@@ -50,39 +50,39 @@
     max-width: 300px;
     padding-left: 25px;
   }
-  
+
   .custom-footer__company-content p {
     font-size: 1.35rem;
   }
-  
+
   .custom-footer__column h3 {
     font-size: 1.5rem;
     font-weight: 600;
     margin-bottom: 1.25rem;
     color: white;
   }
-  
+
   .custom-footer__column ul {
     list-style: none;
     padding: 0;
     margin: 0;
   }
-  
+
   .custom-footer__column li {
     margin-bottom: 0.75rem;
   }
-  
+
   .custom-footer__column a {
     color: #e5e7eb;
     text-decoration: none;
     transition: color 0.2s ease;
     font-size: 1.35rem;
   }
-  
+
   .custom-footer__column a:hover {
     color: white;
   }
-  
+
   .custom-footer__bottom-content {
     display: flex;
     justify-content: space-between;
@@ -92,26 +92,26 @@
     padding: 0 1rem;
     font-size: 1.35rem;
   }
-  
+
   .custom-footer__bottom-left {
     display: flex;
     align-items: center;
     gap: 1rem;
   }
-  
+
   .custom-footer__bottom-center {
     display: flex;
     align-items: center;
     gap: 0.5rem;
   }
-  
+
   .custom-footer__bottom-center a {
     color: white;
     text-decoration: none;
     margin: 0 0.25rem;
     transition: opacity 0.2s ease;
   }
-  
+
   .custom-footer__bottom-center a:hover {
     opacity: 0.8;
   }
@@ -120,13 +120,13 @@
     vertical-align: middle;
     margin: 0 1em 0 0;
   }
-  
+
   .custom-footer__payment-methods {
     display: flex;
     align-items: center;
     gap: 0.75rem;
   }
-  
+
   .custom-footer__payment-icon {
     width: 40px;
     height: 25px;
@@ -143,52 +143,52 @@
     overflow: hidden;
     text-indent: -9999em;
   }
-  
+
   .custom-footer__payment-icon:hover {
     transform: scale(1.05);
   }
-  
+
   .custom-footer__payment-icon.visa {
     background: url(https://cdn.shopify.com/s/files/1/0777/5118/9744/files/card-visa.png) no-repeat 0 0;
     background-size: 100%;
   }
-  
+
   .custom-footer__payment-icon.mastercard {
     background: url(https://cdn.shopify.com/s/files/1/0777/5118/9744/files/card-mastercard.png) no-repeat 0 0;
     background-size: 100%;
   }
-  
+
   .custom-footer__payment-icon.amex {
     background: url(https://cdn.shopify.com/s/files/1/0777/5118/9744/files/card-amex.png) no-repeat 0 0;
     background-size: 100%;
   }
-  
+
   .custom-footer__payment-icon.discover {
     background: url(https://cdn.shopify.com/s/files/1/0777/5118/9744/files/card-discover.png) no-repeat 0 0;
     background-size: 100%;
   }
-  
+
   .custom-footer__payment-icon.apple-pay {
     background: url(https://cdn.shopify.com/s/files/1/0777/5118/9744/files/card-apple.png) no-repeat 0 0;
     background-size: 100%;
   }
-  
+
   .custom-footer__payment-icon.google-pay {
     background: url(https://cdn.shopify.com/s/files/1/0777/5118/9744/files/card-google.png) no-repeat 0 0;
     background-size: 100%;
   }
-  
+
   @media (max-width: 768px) {
     .custom-footer__grid {
       grid-template-columns: 1fr;
       gap: 1.5rem;
     }
-    
+
     .custom-footer__company {
       flex-direction: column;
       text-align: center;
     }
-    
+
     .custom-footer__bottom-content {
       flex-direction: column;
       gap: 1rem;
@@ -226,7 +226,7 @@
           <h2>{{ section.settings.company_heading | default: 'The Smart Choice in Building Automation Products & Solutions' }}</h2>
         </div>
       </div>
-      
+
       <!-- Support Column -->
       <div class="custom-footer__column">
         <h3>{{ section.settings.support_heading | default: 'Support' }}</h3>
@@ -236,7 +236,7 @@
           <li><a href="/pages/contact">{{ section.settings.support_link3 | default: 'Contact Us' }}</a></li>
         </ul>
       </div>
-      
+
       <!-- Resources Column -->
       <div class="custom-footer__column">
         <h3>Quick Links</h3>
@@ -247,7 +247,7 @@
           <li><a href="/pages/training-and-events">Training & Events</a></li>
         </ul>
       </div>
-      
+
       <!-- My Account Column -->
       <div class="custom-footer__column">
         <h3>{{ section.settings.account_heading | default: 'My Account' }}</h3>
@@ -256,13 +256,13 @@
           <li><a href="/account/">{{ section.settings.account_link2 | default: 'Existing Order' }}</a></li>
         </ul>
       </div>
-      
+
       <!-- Company Column -->
       <div class="custom-footer__column">
         <h3>{{ section.settings.company_links_heading | default: 'Company' }}</h3>
         <ul>
           <li><a href="/blogs/news">News & Resources</a></li>
-          <li><a href="/pages/about-us" style="display:none;">{{ section.settings.company_link1 | default: 'About BCS' }}</a></li>
+          <li><a href="/pages/about-us">{{ section.settings.company_link1 | default: 'About Us' }}</a></li>
           <li><a href="/pages/team">{{ section.settings.company_link2 | default: 'Meet the Team' }}</a></li>
           <li><a href="/pages/careers" style="display:none;">{{ section.settings.company_link3 | default: 'Careers' }}</a></li>
           <li><a href="/pages/locations">{{ section.settings.company_link4 | default: 'Locations' }}</a></li>
@@ -270,14 +270,14 @@
       </div>
     </div>
   </div>
-  
+
   <!-- Bottom Section with Separator Line -->
   <div class="custom-footer__bottom">
     <div class="custom-footer__bottom-content">
       <div class="custom-footer__bottom-left">
         <span>© 2025 Building Controls & Solutions. All Rights Reserved.</span>
       </div>
-      
+
       <div class="custom-footer__bottom-center">
         <span>Find us on:</span>
         <a href="https://www.linkedin.com/company/buildingcontrolsandsolutions/" target="_blank" aria-label="LinkedIn">
@@ -299,7 +299,7 @@
         <span>|</span>
         <a href="/pages/return-policy">Return Policy</a>
       </div>
-      
+
       <div class="custom-footer__payment-methods">
         <div class="custom-footer__payment-icon visa">VISA</div>
         <div class="custom-footer__payment-icon mastercard">MC</div>
@@ -438,7 +438,7 @@
     }
   ]
 }
-{% endschema %} 
+{% endschema %}
 
 <script>
 function fixCartSnizeButtons() {
@@ -493,104 +493,108 @@ var featuresFixer = setTimeout(function() {
   var navFirstItem = document.querySelectorAll('.main-nav li:first-child');
   navFirstItem.forEach(element => {
     element.addEventListener('mouseover', () => {
-      document.getElementById('BCS-megaWrapper').style.display = 'block'; 
+      document.getElementById('BCS-megaWrapper').style.display = 'block';
     });
   });
 
-  var wrapperOut = document.getElementById('BCS-megaWrapper');
-  wrapperOut.addEventListener('mouseover', () => {
-    document.getElementById('BCS-megaWrapper').style.display = 'block'; 
-  });
-  wrapperOut.addEventListener('mouseout', () => {
-    document.getElementById('BCS-megaWrapper').style.display = 'none'; 
-  });
+const megaWrapper = document.getElementById('BCS-megaWrapper');
+
+const setMegaWrapperVisible = (isVisible) => {
+  const style = megaWrapper.style;
+  if (style) {
+    style.display = !!isVisible ? 'block' : 'none';
+  }
+};
+
+megaWrapper?.addEventListener('mouseenter', () => setMegaWrapperVisible(true));
+megaWrapper?.addEventListener('mouseleave', () => setMegaWrapperVisible(false));
 
   if (window.location.pathname === '/collections') {
     document.querySelectorAll('.card-link.text-current').forEach((removeMe) => {
         if (removeMe.innerText !== 'Actuator Accessories' &&
-            removeMe.innerText !== 'Alarms & Indication' && 
-            removeMe.innerText !== 'Ball Valves' && 
-            removeMe.innerText !== 'BAS Accessories' && 
-            removeMe.innerText !== 'BAS Controllers' && 
-            removeMe.innerText !== 'Boiler Trim Kits' && 
-            removeMe.innerText !== 'Burner/Boiler Controls' && 
-            removeMe.innerText !== 'Butterfly Valves' && 
-            removeMe.innerText !== 'Characterized Valves' && 
-            removeMe.innerText !== 'Chiller Parts' && 
-            removeMe.innerText !== 'Circuit Protection' && 
-            removeMe.innerText !== 'Circuit Protection Accessories' && 
-            removeMe.innerText !== 'Combustion & Flame Safety' && 
-            removeMe.innerText !== 'Combustion Accessories' && 
-            removeMe.innerText !== 'Configurable Controllers' && 
-            removeMe.innerText !== 'Connectors' && 
-            removeMe.innerText !== 'Control Dampers' && 
-            removeMe.innerText !== 'Control Valves & Actuators' && 
-            removeMe.innerText !== 'Current Switches' && 
-            removeMe.innerText !== 'Current Transducers' && 
-            removeMe.innerText !== 'Damper & Actuator Accessories' && 
-            removeMe.innerText !== 'Damper & Actuator Assemblies' && 
-            removeMe.innerText !== 'Dampers & Actuators' && 
-            removeMe.innerText !== 'Electrical & Wiring' && 
-            removeMe.innerText !== 'Electronic Fail Safe Damper Actuators' && 
-            removeMe.innerText !== 'Electronic Fail Safe Valve Actuators' && 
-            removeMe.innerText !== 'Electronic Fail Safe Valve Assemblies' && 
-            removeMe.innerText !== 'Emergency Stations' && 
-            removeMe.innerText !== 'Enclosures, Panels, & Fabrication' && 
-            removeMe.innerText !== 'Energy Valve' && 
-            removeMe.innerText !== 'Expansion Tanks' && 
-            removeMe.innerText !== 'Fire & Smoke Actuators' && 
-            removeMe.innerText !== 'Flanged Valves' && 
-            removeMe.innerText !== 'Flow' && 
-            removeMe.innerText !== 'Gas & Specialty Sensors' && 
-            removeMe.innerText !== 'Gas Regulators' && 
-            removeMe.innerText !== 'Gas Valves & Actuators' && 
-            removeMe.innerText !== 'Globe Valves' && 
-            removeMe.innerText !== 'Humidity' && 
-            removeMe.innerText !== 'HVAC Equipment & Supplies' && 
-            removeMe.innerText !== 'I/O Modules' && 
-            removeMe.innerText !== 'Ignitors & Flame Sensors' && 
-            removeMe.innerText !== 'Indicator Lights' && 
-            removeMe.innerText !== 'Leak Detection' && 
-            removeMe.innerText !== 'Level' && 
-            removeMe.innerText !== 'Lighting' && 
-            removeMe.innerText !== 'Network & Wireless' && 
-            removeMe.innerText !== 'Non-Spring Return Damper Actuators' && 
-            removeMe.innerText !== 'Non-Spring Return Valve Actuators' && 
-            removeMe.innerText !== 'Non-Spring Return Valve Assemblies' && 
-            removeMe.innerText !== 'PLCs' && 
-            removeMe.innerText !== 'Pnuematic Damper Actuators' && 
-            removeMe.innerText !== 'Pneumatic Valve Actuators' && 
-            removeMe.innerText !== 'Pnuematic Valve Assemblies' && 
-            removeMe.innerText !== 'Pneumatics & Fittings' && 
-            removeMe.innerText !== 'Pontentiometers' && 
-            removeMe.innerText !== 'Power Monitoring & Protection' && 
-            removeMe.innerText !== 'Power Supplies' && 
-            removeMe.innerText !== 'Prebuilt Control Panels' && 
-            removeMe.innerText !== 'Pressure' && 
-            removeMe.innerText !== 'Pressure Independent Valves' && 
-            removeMe.innerText !== 'Pressure Regulating Valves' && 
-            removeMe.innerText !== 'Programmable Controllers' && 
-            removeMe.innerText !== 'Relays & Contactors' && 
-            removeMe.innerText !== 'Software & Licenses' && 
-            removeMe.innerText !== 'Solenoid Valves' && 
-            removeMe.innerText !== 'Spring Return Damper Actuators' && 
-            removeMe.innerText !== 'Spring Return Valve Actuators' && 
-            removeMe.innerText !== 'Spring Return Valve Assemblies' && 
-            removeMe.innerText !== 'Steam, Vacuum, & Hydronic Valves' && 
-            removeMe.innerText !== 'Strobes & Horns' && 
-            removeMe.innerText !== 'Supervisory Controllers' && 
-            removeMe.innerText !== 'Temperature Sensors & Transmitters' && 
-            removeMe.innerText !== 'Thermostats & Controllers' && 
-            removeMe.innerText !== 'Tools & Test Equipment' && 
-            removeMe.innerText !== 'Unitary Controllers' && 
-            removeMe.innerText !== 'Valve Accessories' && 
-            removeMe.innerText !== 'VAV Controllers' && 
-            removeMe.innerText !== 'VAV Terminal Boxes' && 
-            removeMe.innerText !== 'VFD & Starters' && 
-            removeMe.innerText !== 'Wire & Cable Accessories' && 
-            removeMe.innerText !== 'Wire & Cable' && 
-            removeMe.innerText !== 'Wire Duct' && 
-            removeMe.innerText !== 'Zone Valves' 
+            removeMe.innerText !== 'Alarms & Indication' &&
+            removeMe.innerText !== 'Ball Valves' &&
+            removeMe.innerText !== 'BAS Accessories' &&
+            removeMe.innerText !== 'BAS Controllers' &&
+            removeMe.innerText !== 'Boiler Trim Kits' &&
+            removeMe.innerText !== 'Burner/Boiler Controls' &&
+            removeMe.innerText !== 'Butterfly Valves' &&
+            removeMe.innerText !== 'Characterized Valves' &&
+            removeMe.innerText !== 'Chiller Parts' &&
+            removeMe.innerText !== 'Circuit Protection' &&
+            removeMe.innerText !== 'Circuit Protection Accessories' &&
+            removeMe.innerText !== 'Combustion & Flame Safety' &&
+            removeMe.innerText !== 'Combustion Accessories' &&
+            removeMe.innerText !== 'Configurable Controllers' &&
+            removeMe.innerText !== 'Connectors' &&
+            removeMe.innerText !== 'Control Dampers' &&
+            removeMe.innerText !== 'Control Valves & Actuators' &&
+            removeMe.innerText !== 'Current Switches' &&
+            removeMe.innerText !== 'Current Transducers' &&
+            removeMe.innerText !== 'Damper & Actuator Accessories' &&
+            removeMe.innerText !== 'Damper & Actuator Assemblies' &&
+            removeMe.innerText !== 'Dampers & Actuators' &&
+            removeMe.innerText !== 'Electrical & Wiring' &&
+            removeMe.innerText !== 'Electronic Fail Safe Damper Actuators' &&
+            removeMe.innerText !== 'Electronic Fail Safe Valve Actuators' &&
+            removeMe.innerText !== 'Electronic Fail Safe Valve Assemblies' &&
+            removeMe.innerText !== 'Emergency Stations' &&
+            removeMe.innerText !== 'Enclosures, Panels, & Fabrication' &&
+            removeMe.innerText !== 'Energy Valve' &&
+            removeMe.innerText !== 'Expansion Tanks' &&
+            removeMe.innerText !== 'Fire & Smoke Actuators' &&
+            removeMe.innerText !== 'Flanged Valves' &&
+            removeMe.innerText !== 'Flow' &&
+            removeMe.innerText !== 'Gas & Specialty Sensors' &&
+            removeMe.innerText !== 'Gas Regulators' &&
+            removeMe.innerText !== 'Gas Valves & Actuators' &&
+            removeMe.innerText !== 'Globe Valves' &&
+            removeMe.innerText !== 'Humidity' &&
+            removeMe.innerText !== 'HVAC Equipment & Supplies' &&
+            removeMe.innerText !== 'I/O Modules' &&
+            removeMe.innerText !== 'Ignitors & Flame Sensors' &&
+            removeMe.innerText !== 'Indicator Lights' &&
+            removeMe.innerText !== 'Leak Detection' &&
+            removeMe.innerText !== 'Level' &&
+            removeMe.innerText !== 'Lighting' &&
+            removeMe.innerText !== 'Network & Wireless' &&
+            removeMe.innerText !== 'Non-Spring Return Damper Actuators' &&
+            removeMe.innerText !== 'Non-Spring Return Valve Actuators' &&
+            removeMe.innerText !== 'Non-Spring Return Valve Assemblies' &&
+            removeMe.innerText !== 'PLCs' &&
+            removeMe.innerText !== 'Pnuematic Damper Actuators' &&
+            removeMe.innerText !== 'Pneumatic Valve Actuators' &&
+            removeMe.innerText !== 'Pnuematic Valve Assemblies' &&
+            removeMe.innerText !== 'Pneumatics & Fittings' &&
+            removeMe.innerText !== 'Pontentiometers' &&
+            removeMe.innerText !== 'Power Monitoring & Protection' &&
+            removeMe.innerText !== 'Power Supplies' &&
+            removeMe.innerText !== 'Prebuilt Control Panels' &&
+            removeMe.innerText !== 'Pressure' &&
+            removeMe.innerText !== 'Pressure Independent Valves' &&
+            removeMe.innerText !== 'Pressure Regulating Valves' &&
+            removeMe.innerText !== 'Programmable Controllers' &&
+            removeMe.innerText !== 'Relays & Contactors' &&
+            removeMe.innerText !== 'Software & Licenses' &&
+            removeMe.innerText !== 'Solenoid Valves' &&
+            removeMe.innerText !== 'Spring Return Damper Actuators' &&
+            removeMe.innerText !== 'Spring Return Valve Actuators' &&
+            removeMe.innerText !== 'Spring Return Valve Assemblies' &&
+            removeMe.innerText !== 'Steam, Vacuum, & Hydronic Valves' &&
+            removeMe.innerText !== 'Strobes & Horns' &&
+            removeMe.innerText !== 'Supervisory Controllers' &&
+            removeMe.innerText !== 'Temperature Sensors & Transmitters' &&
+            removeMe.innerText !== 'Thermostats & Controllers' &&
+            removeMe.innerText !== 'Tools & Test Equipment' &&
+            removeMe.innerText !== 'Unitary Controllers' &&
+            removeMe.innerText !== 'Valve Accessories' &&
+            removeMe.innerText !== 'VAV Controllers' &&
+            removeMe.innerText !== 'VAV Terminal Boxes' &&
+            removeMe.innerText !== 'VFD & Starters' &&
+            removeMe.innerText !== 'Wire & Cable Accessories' &&
+            removeMe.innerText !== 'Wire & Cable' &&
+            removeMe.innerText !== 'Wire Duct' &&
+            removeMe.innerText !== 'Zone Valves'
         ) {
           removeMe.parentNode.parentNode.parentNode.parentNode.remove();
         }

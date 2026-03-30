@@ -1,6 +1,9 @@
-/* Algolia InstantSearch + Autocomplete — BCS Enterprise Custom Styles */
+/* ==========================================================================
+   Algolia InstantSearch - BCS Enterprise Custom Styles
+   B2B Industrial Product Catalog - Polished UI
+   ========================================================================== */
 
-/* Reset Algolia defaults */
+/* --- Reset Algolia defaults that conflict --- */
 .ais-Hits-item,
 .ais-InfiniteHits-item {
   padding: 0 !important;
@@ -17,7 +20,7 @@
   padding: 0 !important;
 }
 
-/* Hide redundant Algolia elements */
+/* --- Hide redundant elements --- */
 .ais-page > .ais-h2,
 .ais-page h2,
 .ais-page > .ais-input,
@@ -27,6 +30,7 @@
   display: none !important;
 }
 
+/* --- Page Layout --- */
 .ais-page {
   display: flex !important;
   flex-wrap: wrap !important;
@@ -44,22 +48,33 @@
   width: 100%;
 }
 
-/* Sidebar Facets */
+/* Hide the first (top) Algolia pagination — keep only the bottom one */
+.ais-page > .ais-pagination-container:first-of-type {
+  display: none !important;
+}
 
+/* ==========================================================================
+   SIDEBAR FACETS (~200px left column)
+   ========================================================================== */
 .ais-page > .ais-facets {
-  width: 220px;
+  width: 300px;
   min-width: 220px;
   flex-shrink: 0;
   background: #fff;
   align-self: flex-start;
-  border-right: 1px solid #e0e0e0;
+  border-right: none;
   padding-right: 16px;
 }
 
+/* --- Facet Panels --- */
 .ais-facets .ais-Panel {
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: none;
   padding: 0;
   margin: 0;
+}
+
+.ais-facets .ais-facet-dropdown-wrapper {
+  margin-top: 0 !important;
 }
 
 .ais-facets .ais-Panel-header {
@@ -70,12 +85,13 @@
   font-size: 14px;
   color: #111;
   cursor: pointer;
-  padding: 12px 8px;
+  padding: 6px 8px;
   user-select: none;
   line-height: 1.3;
   text-transform: none;
 }
 
+/* Chevron arrow on the RIGHT side */
 .ais-facets .ais-Panel-header::after,
 .ais-facets .ais-facet--header::after {
   content: "";
@@ -90,16 +106,17 @@
   transition: transform 0.2s ease;
 }
 
-/* Hide all facet containers by default; JS toggles via data-bcs-open */
+/* Hide all facet dropdown containers by default */
 .ais-facet-dropdown-wrapper .ais-facet-dropdown-container {
   display: none !important;
 }
 
+/* Show container when panel is marked open */
 .ais-facet-dropdown-wrapper[data-bcs-open="true"] .ais-facet-dropdown-container {
   display: block !important;
 }
 
-/* Chevron direction */
+/* Chevron: point up when open, down when closed */
 .ais-facet-dropdown-wrapper .ais-facet--header::after {
   transform: rotate(45deg);
 }
@@ -107,6 +124,7 @@
   transform: rotate(-135deg);
 }
 
+/* Facet header styling (Algolia Shopify v1 classes) */
 .ais-facets .ais-facet--header {
   display: flex;
   align-items: center;
@@ -115,57 +133,126 @@
   font-size: 14px;
   color: #111;
   cursor: pointer;
-  padding: 12px 8px;
+  padding: 6px 8px;
   user-select: none;
   line-height: 1.3;
   text-transform: none;
 }
 
 .ais-facets .ais-Panel-body {
-  padding: 0 0 10px;
+  padding: 0 0 4px;
 }
 
 .ais-facets .ais-RefinementList-list,
 .ais-facets .ais-Menu-list,
-.ais-facets .ais-HierarchicalMenu-list {
-  list-style: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
+.ais-facets .ais-HierarchicalMenu-list,
+.ais-facets .ais-facet--list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .ais-facets .ais-RefinementList-item,
 .ais-facets .ais-Menu-item,
-.ais-facets .ais-HierarchicalMenu-item {
+.ais-facets .ais-HierarchicalMenu-item,
+.ais-facets .ais-facet--item {
   padding: 2px 0;
+  margin: 0;
   font-size: 13px;
   line-height: 1.4;
+  height: auto;
+  overflow: visible;
+  border: 0;
+  border-left: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  position: static;
+  left: auto;
+  right: auto;
+}
+
+.ais-facets .ais-RefinementList-item:hover,
+.ais-facets .ais-Menu-item:hover,
+.ais-facets .ais-HierarchicalMenu-item:hover,
+.ais-facets .ais-facet--item:hover {
+  padding: 2px 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  transform: none !important;
 }
 
 .ais-facets .ais-RefinementList-label,
 .ais-facets .ais-facet--label,
 .ais-facets .ais-Menu-link {
-  display: flex !important;
-  align-items: center;
+  display: flex;
+  align-items: flex-start;
   gap: 6px;
   cursor: pointer;
   color: #333;
   text-decoration: none;
-  overflow: visible !important;
-  white-space: normal !important;
-  width: auto !important;
+  white-space: normal;
+  width: 100%;
+  min-width: 0;
 }
 
 .ais-facets .ais-RefinementList-label:hover,
 .ais-facets .ais-facet--label:hover,
 .ais-facets .ais-Menu-link:hover {
-  color: #111;
+  color: #333;
 }
 
-/* Hide native checkbox; CSS pseudo-checkbox replaces it */
+.ais-facets .ais-RefinementList-label:hover,
+.ais-facets .ais-facet--label:hover,
+.ais-facets .ais-Menu-link:hover,
+.ais-facets .ais-HierarchicalMenu-link:hover {
+  margin-right: 0;
+  padding-right: 0;
+  transform: none;
+  text-decoration: none;
+}
+
+/* Force checkbox/value/count into stable columns for legacy + InstantSearch facet rows */
+.ais-facets .ais-RefinementList-label,
+.ais-facets .ais-facet--label {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) minmax(4.5ch, max-content);
+  column-gap: 6px;
+  align-items: start;
+  border: 0;
+  border-left: 0;
+  box-shadow: none;
+  background: none;
+}
+
+.ais-facets .ais-RefinementList-label::before,
+.ais-facets .ais-facet--label::before {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  margin-top: 4px;
+}
+
+.ais-facets .ais-RefinementList-labelText,
+.ais-facets .ais-facet--value {
+  grid-column: 2;
+}
+
+.ais-facets .ais-RefinementList-label .ais-RefinementList-count,
+.ais-facets .ais-facet--label .ais-facet--count {
+  grid-column: 3;
+  justify-self: end;
+  margin-left: 0;
+}
+
 .ais-facets .ais-RefinementList-checkbox {
   display: none;
 }
 
+/* CSS checkbox for facet items */
 .ais-facets .ais-RefinementList-label::before,
 .ais-facets .ais-facet--label::before {
   content: "";
@@ -173,17 +260,18 @@
   width: 14px;
   height: 14px;
   min-width: 14px;
-  border: 1.5px solid #9ca3af;
+  border: 1.5px solid #6D6D6D;
   border-radius: 2px;
   background: #fff;
   flex-shrink: 0;
   box-sizing: border-box;
 }
 
+/* Checked state when item is selected */
 .ais-facet--active .ais-facet--label::before,
 .ais-RefinementList-item--selected .ais-RefinementList-label::before {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: #2478CC;
+  border-color: #2478CC;
   content: "\2713";
   color: #fff;
   font-size: 10px;
@@ -192,24 +280,90 @@
 }
 
 .ais-facets .ais-RefinementList-labelText,
-.ais-facets .ais-Menu-label {
-  flex: 1;
+.ais-facets .ais-Menu-label,
+.ais-facets .ais-facet--value {
+  flex: 1 1 0;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: block;
+  line-height: 1.35;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .ais-facets .ais-RefinementList-count,
-.ais-facets .ais-Menu-count {
+.ais-facets .ais-Menu-count,
+.ais-facets .ais-HierarchicalMenu-count,
+.ais-facets .ais-facet--count {
+  flex: 0 0 auto;
+  display: block;
+  position: static;
+  float: none;
+  line-height: 1.35;
+  white-space: nowrap;
+  margin-left: auto;
+  text-align: right;
+  min-width: 4.5ch;
+  align-self: start;
+  margin-top: 2px;
   color: #999;
   font-size: 12px;
-  flex-shrink: 0;
-  background: none !important;
-  border: none !important;
-  padding: 0 !important;
+  background: none;
+  border: none;
+  padding: 0;
 }
 
+/* Neutralise Algolia CDN app stylesheet — prevents count from shifting on hover */
+.ais-facets .ais-RefinementList-label:hover .ais-RefinementList-count,
+.ais-facets .ais-RefinementList-item:hover .ais-RefinementList-count,
+.ais-facets .ais-Menu-link:hover .ais-Menu-count,
+.ais-facets .ais-Menu-item:hover .ais-Menu-count,
+.ais-facets .ais-HierarchicalMenu-link:hover .ais-HierarchicalMenu-count,
+.ais-facets .ais-HierarchicalMenu-item:hover .ais-HierarchicalMenu-count,
+.ais-facets .ais-facet--label:hover .ais-RefinementList-count,
+.ais-facets .ais-facet--label:hover .ais-facet--count,
+.ais-facets .ais-facet--item:hover .ais-facet--count {
+  color: #999 !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  padding: 0 !important;
+  position: static !important;
+  float: none !important;
+  left: auto !important;
+  right: auto !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Legacy Algolia v1 facet hover lock: keep count fixed and remove left hover bar */
+.ais-facets .ais-facet--item:hover .ais-facet--label,
+.ais-facets .ais-facet--item .ais-facet--label:hover {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+  border-left: 0 !important;
+  box-shadow: none !important;
+  background: none !important;
+  transform: none !important;
+}
+
+.ais-facets .ais-facet--item:hover .ais-facet--label .ais-facet--count,
+.ais-facets .ais-facet--item .ais-facet--label:hover .ais-facet--count {
+  position: static !important;
+  float: none !important;
+  left: auto !important;
+  right: auto !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  justify-self: end !important;
+  transform: none !important;
+}
+
+/* Search box inside facets (e.g. Brand search) */
 .ais-facets .ais-SearchBox-form {
   position: relative;
   margin-bottom: 6px;
@@ -230,7 +384,7 @@
 
 .ais-facets .ais-SearchBox-input:focus,
 .ais-facets .ais-RefinementList-searchBox input:focus {
-  border-color: #2563eb;
+  border-color: #2478CC;
 }
 
 .ais-facets .ais-SearchBox-submit {
@@ -259,7 +413,7 @@
 .ais-facets .ais-Menu-showMore {
   background: none;
   border: none;
-  color: #2563eb;
+  color: #2478CC;
   font-size: 12px;
   cursor: pointer;
   padding: 4px 0 0;
@@ -271,6 +425,15 @@
   text-decoration: underline;
 }
 
+/* Hide "Show more" when all items are already visible */
+.ais-RefinementList-showMore[disabled],
+.ais-RefinementList-showMore--disabled,
+.ais-Menu-showMore[disabled],
+.ais-Menu-showMore--disabled {
+  display: none !important;
+}
+
+/* Toggle switch (e.g. Availability) */
 .ais-facets .ais-ToggleRefinement-label {
   display: flex;
   align-items: center;
@@ -280,22 +443,24 @@
 }
 
 .ais-facets .ais-ToggleRefinement-checkbox {
-  accent-color: #2563eb;
+  accent-color: #2478CC;
 }
 
-/* Results Area */
-
+/* ==========================================================================
+   RESULTS AREA (right side, flex: 1)
+   ========================================================================== */
 .ais-page > .ais-block {
   flex: 1;
   min-width: 0;
 }
 
-.ais-block .ais-search-header {
+/* --- Toolbar: stats + sort --- */
+.ais-page .ais-search-header {
   display: flex;
   align-items: center;
   margin-bottom: 12px;
   flex-wrap: wrap;
-  gap: 8px;
+  padding: 0;
 }
 
 .ais-block .ais-stats-container {
@@ -317,8 +482,11 @@
   border-radius: 3px;
   font-size: 13px;
   background: #fff;
+  color: #111;
+  min-width: 80px;
 }
 
+/* --- 4-Column Product Grid --- */
 .ais-block .ais-Hits-list,
 .ais-block .ais-InfiniteHits-list,
 .ais-hits-container .ais-results-as-block {
@@ -330,8 +498,9 @@
   margin: 0 !important;
 }
 
-/* Product Card (.bcs-card) */
-
+/* ==========================================================================
+   PRODUCT CARD (.bcs-card)
+   ========================================================================== */
 .bcs-card {
   border: 1px solid #d7d7d7;
   border-radius: 0;
@@ -340,7 +509,7 @@
   flex-direction: column;
   position: relative;
   height: 100%;
-  padding: 16px !important;
+  padding: 12px !important;
   box-sizing: border-box;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 14px;
@@ -352,16 +521,17 @@
 
 .bcs-card__img-wrap {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
+  position: relative;
   width: auto;
-  height: 248px;
+  height: 150px;
   border: none;
   border-radius: 2px;
   overflow: hidden;
   text-decoration: none !important;
   color: inherit;
-  margin: 16px 16px 0;
+  margin: 12px 12px 8px !important;
 }
 
 .bcs-card__img-wrap:hover,
@@ -375,7 +545,7 @@
   width: auto;
   height: auto;
   object-fit: contain;
-  padding: 8px;
+  padding: 4px;
 }
 
 .bcs-card__no-img {
@@ -391,30 +561,63 @@
   text-decoration: none !important;
 }
 
-.bcs-card__body {
-  padding: 0;
-  margin: 16px 16px 0;
+/* --- Block 1: Info (title, brand, SKU) — top-aligned, grows to fill space --- */
+.bcs-card__info {
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
   flex: 1;
+  padding: 0;
+  margin: 8px 0 0;
   line-height: 1.4;
 }
 
+.bcs-card__meta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+.bcs-card__meta {
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+/* --- Block 2: Bottom (stock, qty, ATC) — pinned to card bottom --- */
+.bcs-card__bottom {
+  margin: 0;
+  margin-top: 10px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .bcs-card__title {
-  font-weight: 500;
-  font-size: 14px;
+  font-weight: 500 !important;
+  font-size: 17px;
   color: #111;
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  line-height: 1.3;
+  line-height: 22px;
+  height: 44px;
 }
 
 .bcs-card__title a {
   color: inherit;
   text-decoration: none !important;
+}
+
+.bcs-card__title.bcs-product a {
+  font-size: inherit !important;
+  font-weight: inherit;
 }
 
 .bcs-card__title a:hover {
@@ -425,36 +628,52 @@
 .bcs-card__meta {
   font-size: 13px;
   color: #222;
-  margin: 0 0 3px;
-  padding: 0 0 10px !important;
-  line-height: 1.32;
+  margin: 0;
+  padding: 0 !important;
+  line-height: 1.35;
 }
 
 .bcs-card__meta strong {
   color: #111;
-  font-weight: 700;
-}
-
-.bcs-card__meta--brand strong {
   font-weight: 500;
 }
 
-.bcs-card__meta--sku,
-.bcs-card__meta--sku strong {
-  font-weight: 700;
-  padding-bottom: 16px;
+.ais-page .bcs-card__meta--brand,
+.ais-page .bcs-card__meta--sku {
+  font-size: 12px;
+}
+
+.bcs-card__meta--brand {
+  font-weight: 400;
+}
+
+.bcs-card__meta--brand strong {
+  font-weight: 400;
 }
 
 .bcs-card__meta--sku {
-  margin-bottom: 12px;
+  font-weight: 500;
 }
 
+.bcs-card__meta--sku strong {
+  font-weight: 500;
+}
+
+.bcs-card__meta--sku {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  min-height: auto;
+}
+
+/* --- Stock Indicators --- */
 .bcs-card__stock-section {
-  margin-top: 3px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  min-height: 56px;
+  gap: 5px;
+  min-height: auto;
+  margin-bottom: 20px;
 }
 
 .bcs-card__stock {
@@ -462,7 +681,8 @@
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  line-height: 1.25;
+  font-weight: 400;
+  line-height: 1.35;
   flex-wrap: wrap;
 }
 
@@ -473,20 +693,20 @@
   flex-shrink: 0;
 }
 
-.bcs-card__stock--green .bcs-card__dot { background: #16a34a; }
-.bcs-card__stock--green { color: #16a34a; }
-.bcs-card__stock--gray .bcs-card__dot { background: #9ca3af; }
-.bcs-card__stock--gray { color: #9ca3af; }
-.bcs-card__stock-label { font-weight: 500; }
+.bcs-card__stock--green .bcs-card__dot { background: #168935; }
+.bcs-card__stock--green { color: #168935; }
+.bcs-card__stock--gray .bcs-card__dot { background: #6D6D6D; }
+.bcs-card__stock--gray { color: #6D6D6D; }
+.bcs-card__stock-label { font-weight: 400; font-size: 13px; }
 .bcs-card__stock-qty { font-weight: 700; }
+h2.section__heading { font-weight: 600; }
 
 .bcs-card__footer {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 18px;
-  margin-top: auto;
-  padding-top: 16px;
+  gap: 22px;
+  margin-top: 0;
 }
 
 .bcs-qty {
@@ -505,11 +725,12 @@
   width: 33px;
   height: 100%;
   border: none;
-  background: transparent;
+  background: #f4f4f4;
   cursor: pointer;
-  font-size: 18px;
+  font-size: clamp(13px, 3.4vw, 18px);
   font-weight: 400;
   color: #333;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -530,7 +751,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: clamp(11px, 3vw, 16px);
   line-height: 1;
   color: #111;
   font-family: inherit;
@@ -545,48 +766,50 @@
 
 .bcs-card__price {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  align-items: baseline;
   gap: 4px;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 24px;
+  font-weight: 700;
   color: #111;
   white-space: nowrap;
-  width: 100%;
+  width: auto;
   margin-left: 0;
   padding-left: 0;
-  text-align: center;
 }
 
 .bcs-card__price-value {
-  font-weight: 600;
+  font-weight: 500;
+  font-size: 24px !important;
 }
 
 .bcs-card__price-unit {
-  font-size: 15px;
+  font-size: clamp(10px, 2.8vw, 15px);
   font-weight: 400;
   color: #222;
   margin-left: 2px;
 }
 
 .bcs-card__compare-price {
-  font-size: 11px;
-  font-weight: 400;
-  color: #9ca3af;
-  text-decoration: line-through;
-  margin-right: 4px;
+  display: none;
+}
+
+/* Ensure product-form wrapper doesn't break ATC button width */
+.bcs-card product-form,
+.bcs-card product-form > form {
+  display: block;
+  width: 100%;
 }
 
 .bcs-atc {
   display: block;
   width: auto;
-  margin: 16px 0 0 0;
-  padding: 12px 8px;
+  margin: 0;
+  padding: 12px 6px;
   border: none;
   border-radius: 8px;
-  background: #2f7cc9;
+  background: #2478CC;
   color: #fff;
-  font-size: 16px;
+  font-size: clamp(11px, 3vw, 16px);
   font-weight: 500;
   cursor: pointer;
   text-align: center;
@@ -603,70 +826,500 @@
 }
 
 .bcs-atc:disabled {
-  background: #9ca3af;
+  background: #6D6D6D;
   cursor: not-allowed;
 }
 
-/* Pagination */
-
-.ais-pagination-container {
-  width: 100%;
+/* ==========================================================================
+   HOMEPAGE NATIVE CARD — Typography System
+   Matches the .bcs-card design tokens for consistency across all surfaces.
+   ========================================================================== */
+.bcs-homepage-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+  height: 44px;
+  color: #111;
+  margin: 0 0 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.ais-Pagination-list {
+.bcs-homepage-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bcs-homepage-title a:hover {
+  color: #2478CC;
+}
+
+.bcs-homepage-meta-group {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   gap: 4px;
-  list-style: none;
-  padding: 16px 0;
+  margin-bottom: 12px;
+}
+
+.bcs-homepage-meta {
+  font-size: 13px;
+  line-height: 1.35;
+  color: #222;
+  margin: 0;
+  padding: 0;
+}
+
+.bcs-homepage-meta--brand {
+  font-weight: 400;
+}
+
+.bcs-homepage-meta--brand strong {
+  font-weight: 400;
+}
+
+.bcs-homepage-meta--sku {
+  font-weight: 500;
+}
+
+.bcs-homepage-meta--sku strong {
+  font-weight: 500;
+}
+
+.bcs-homepage-availability {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+  margin-bottom: 16px;
+}
+
+.bcs-homepage-availability__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.bcs-homepage-availability__dot--green { background: #168935; }
+.bcs-homepage-availability__dot--gray { background: #6D6D6D; }
+.bcs-homepage-availability__text--green { color: #168935; }
+.bcs-homepage-availability__text--gray { color: #6D6D6D; }
+
+.bcs-homepage-price {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111;
+}
+
+/* Mobile adjustments for homepage cards */
+@media (max-width: 768px) {
+  .bcs-homepage-title {
+    font-size: 15px;
+    line-height: 20px;
+    height: 40px;
+    margin-bottom: 6px;
+  }
+
+  .bcs-homepage-meta-group {
+    gap: 3px;
+    margin-bottom: 8px;
+  }
+
+  .bcs-homepage-meta {
+    font-size: 11px;
+  }
+
+  .bcs-homepage-availability {
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+
+  .bcs-homepage-price {
+    font-size: 18px;
+  }
+}
+
+/* ==========================================================================
+   PDP RIVER — "You may also need" (related-two-products)
+   Typography matches the .bcs-card design tokens.
+   ========================================================================== */
+.related-two-products {
+  margin: 32px 0;
+}
+
+.related-two-products > h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.related-two-products_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.related-two-products_item {
+  border: 1px solid #d7d7d7;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+}
+
+.related-two-products_image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.related-two-products_image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.related-two-products_info h4 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+  height: 44px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0 0 8px;
+  color: #111;
+}
+
+.related-two-products_info .vendor {
+  font-size: 13px;
+  font-weight: 400;
+  color: #222;
+  margin: 0 0 4px;
+  line-height: 1.35;
+}
+
+.related-two-products_info .stock {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+  margin: 0 0 16px;
+}
+
+.related-two-products_info .in-stock {
+  color: #168935;
+}
+
+.related-two-products_info .out-of-stock {
+  color: #6D6D6D;
+}
+
+.related-two-products_info .price {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 12px;
+}
+
+@media (max-width: 768px) {
+  .related-two-products_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .related-two-products_info h4 {
+    font-size: 15px;
+    line-height: 20px;
+    height: 40px;
+  }
+
+  .related-two-products_info .vendor,
+  .related-two-products_info .stock {
+    font-size: 11px;
+  }
+
+  .related-two-products_info .price {
+    font-size: 18px;
+  }
+}
+
+/* ==========================================================================
+   GRID / LIST VIEW TOGGLE BUTTON
+   ========================================================================== */
+.bcs-view-toggle-btn {
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  color: #555;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.bcs-view-toggle-btn:hover {
+  background: #f5f5f5;
+  color: #111;
+  border-color: #999;
+}
+
+/* ==========================================================================
+   LIST VIEW  (.bcs-list-view added to .ais-block)
+   ========================================================================== */
+
+/* Single-column hits list */
+.ais-block.bcs-list-view .ais-Hits-list,
+.ais-block.bcs-list-view .ais-InfiniteHits-list {
+  grid-template-columns: 1fr !important;
+  gap: 8px !important;
+}
+
+/* Hit item: no extra borders — card has its own */
+.ais-block.bcs-list-view .ais-Hits-item,
+.ais-block.bcs-list-view .ais-InfiniteHits-item {
+  border: none !important;
+}
+
+/* Card: horizontal flex row with border */
+.ais-block.bcs-list-view .bcs-card {
+  flex-direction: row;
+  align-items: center;
+  height: auto;
+  border: 1px solid #d7d7d7;
+  border-radius: 4px;
+  padding: 16px !important;
+  gap: 16px;
+}
+
+.ais-block.bcs-list-view .bcs-card__img-wrap {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+  margin: 0 !important;
+  margin-top: 30px !important;
+  align-self: flex-start;
+}
+
+.ais-block.bcs-list-view .bcs-card__info {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.ais-block.bcs-list-view .bcs-card__title {
+  font-size: 17px;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  margin-bottom: 8px;
+  font-weight: 600;
+  height: auto;
+}
+
+.ais-block.bcs-list-view .bcs-card__title.bcs-product a {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* Bottom section: stock + qty/price + ATC — right column */
+.ais-block.bcs-list-view .bcs-card__bottom {
+  width: 300px;
+  flex-shrink: 0;
+  padding: 0;
+  border-left: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
   margin: 0;
 }
 
-.ais-Pagination-link {
+.ais-block.bcs-list-view .bcs-card__stock-section {
+  min-height: auto;
+  gap: 5px;
+}
+
+.ais-block.bcs-list-view .bcs-card__footer {
+  margin-top: 0;
+  justify-content: flex-start;
+}
+
+.ais-block.bcs-list-view .bcs-card__price {
+  justify-content: flex-start;
+  width: auto;
+  text-align: left;
+}
+
+.ais-block.bcs-list-view .bcs-atc {
+  margin-top: 0;
+  width: 100%;
+}
+
+/* "each" label — hidden in tile, shown in list */
+.bcs-card__price-each {
+  display: none;
+}
+
+.ais-block.bcs-list-view .bcs-card__price-each {
+  display: inline;
+  font-size: clamp(10px, 2.7vw, 14px);
+  font-weight: 400;
+  color: #444;
+}
+
+/* ==========================================================================
+   PAGINATION
+   – Reset every Algolia default border / outline / shadow first, then
+     apply our own single-border style only on the <a> link element.
+   ========================================================================== */
+
+/* Outer wrapper ---------------------------------------------------------- */
+.ais-pagination-container,
+.ais-page .ais-pagination-container {
+  width: 100%;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: none !important;
+}
+
+/* The <ul> list ---------------------------------------------------------- */
+.ais-Pagination-list,
+.ais-page .ais-Pagination-list {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  list-style: none;
+  padding: 16px 0;
+  margin: 0;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: none !important;
+}
+
+/* The <li> items – must be fully transparent so only the <a> shows ------- */
+.ais-Pagination-item,
+.ais-page .ais-Pagination-item {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  list-style: none !important;
+}
+
+/* The <a> / <span> link – the ONLY element that should have a border ----- */
+.ais-Pagination-link,
+.ais-page .ais-Pagination-link {
   display: flex;
   align-items: center;
   justify-content: center;
   min-width: 34px;
   height: 34px;
   padding: 0 6px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #d1d5db !important;
   border-radius: 3px;
   font-size: 13px;
   color: #333;
   text-decoration: none;
   transition: background 0.1s;
+  outline: none !important;
+  box-shadow: none !important;
+  background: #fff;
 }
 
 .ais-Pagination-link:hover {
   background: #f3f4f6;
 }
 
-.ais-Pagination-item--selected .ais-Pagination-link {
-  background: #2563eb;
-  color: #fff;
-  border-color: #2563eb;
+.ais-Pagination-link:focus,
+.ais-Pagination-link:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
-.ais-Pagination-item--disabled .ais-Pagination-link {
+/* Active / selected page ------------------------------------------------- */
+.ais-Pagination-item--selected .ais-Pagination-link,
+.ais-page .ais-Pagination-item--selected .ais-Pagination-link {
+  background: #2478CC !important;
+  color: #fff !important;
+  border-color: #2478CC !important;
+}
+
+/* Disabled prev / next --------------------------------------------------- */
+.ais-Pagination-item--disabled .ais-Pagination-link,
+.ais-page .ais-Pagination-item--disabled .ais-Pagination-link {
   color: #d1d5db;
   cursor: not-allowed;
+  background: #fafafa !important;
 }
 
-/* Clear / Current Refinements */
+/* ==========================================================================
+   CLEAR / CURRENT REFINEMENTS
+   ========================================================================== */
 
+/* The Panel that wraps "Selected filters" needs relative positioning
+   so we can pin the "Clear all" button to its top-right corner.        */
+.ais-facets .ais-Panel:has(.ais-ClearRefinements) {
+  position: relative;
+}
+
+/* The "Selected filters" panel is always visible and not collapsible,
+   so hide the expand/collapse chevron arrow on its header.              */
+.ais-facets .ais-Panel:has(.ais-ClearRefinements) .ais-Panel-header::after,
+.ais-current-refined-values--header.ais-facet--header::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Keep the ClearRefinements wrapper from taking normal flow space —
+   position it absolutely so "Clear all" sits beside the Panel header.  */
+.ais-facets .ais-ClearRefinements {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 6px 8px;           /* match .ais-Panel-header padding        */
+  display: flex;
+  align-items: center;
+}
+
+/* Beat Algolia's `.ais-page .ais-ClearRefinements-button` specificity   */
+.ais-page .ais-facets .ais-ClearRefinements-button,
+.ais-page .ais-ClearRefinements-button,
 .ais-ClearRefinements-button {
-  font-size: 12px;
-  color: #2563eb;
-  background: none;
-  border: none;
+  font-size: 12px !important;
+  color: #2478CC !important;
+  background: none !important;
+  border: none !important;
   cursor: pointer;
-  padding: 4px 0;
+  padding: 0;
+  line-height: 1.3;           /* match header text line-height          */
+  white-space: nowrap;
 }
 
+.ais-page .ais-ClearRefinements-button:hover,
 .ais-ClearRefinements-button:hover {
   text-decoration: underline;
 }
 
+.ais-page .ais-ClearRefinements-button--disabled,
 .ais-ClearRefinements-button--disabled {
   display: none;
 }
@@ -702,8 +1355,9 @@
   line-height: 1;
 }
 
-/* Mobile Facet Toggle */
-
+/* ==========================================================================
+   MOBILE FACET TOGGLE
+   ========================================================================== */
 .ais-facets-button button {
   display: none;
 }
@@ -713,19 +1367,20 @@
     display: block;
     width: 100%;
     padding: 10px;
-    background: #2563eb;
+    background: #2478CC;
     color: #fff;
     border: none;
     border-radius: 3px;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     margin-bottom: 8px;
   }
 }
 
-/* Responsive Breakpoints */
-
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
 @media (max-width: 1100px) {
   .ais-block .ais-Hits-list,
   .ais-block .ais-InfiniteHits-list,
@@ -737,11 +1392,50 @@
 @media (max-width: 768px) {
   .ais-page {
     flex-direction: column !important;
+    padding: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
   }
 
+  /* Facets hidden on mobile — managed via filter modal */
   .ais-page > .ais-facets {
+    display: none !important;
+  }
+
+  /* Original Algolia filter button hidden — replaced by toolbar */
+  .ais-page > .ais-facets-button,
+  .ais-page > .ais-facets {
+    display: none !important;
+  }
+
+  /* Toolbar sits outside .ais-page — ensure it's full width */
+  .bcs-mobile-toolbar {
     width: 100% !important;
-    min-width: unset !important;
+    max-width: 100% !important;
+  }
+
+  /* Hide ALL Algolia sort widgets globally on mobile — toolbar provides sort.
+     The duplicate RELEVANCE select lives outside .ais-page so we must target globally. */
+  .ais-block .ais-search-header,
+  .ais-SortBy,
+  .ais-sort-orders-container,
+  .ais-stats-container {
+    display: none !important;
+  }
+
+  /* Restore the toolbar's own sort wrapper */
+  .bcs-mobile-toolbar .ais-sort-orders-container {
+    display: flex !important;
+    align-items: center;
+  }
+
+  .ais-page > .ais-block {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
   }
 
   .ais-block .ais-Hits-list,
@@ -749,19 +1443,545 @@
   .ais-hits-container .ais-results-as-block {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
-}
 
-@media (max-width: 480px) {
-  .ais-block .ais-Hits-list,
-  .ais-block .ais-InfiniteHits-list,
-  .ais-hits-container .ais-results-as-block {
+  .bcs-qty {
+    min-width: 80px !important;
+  }
+
+  /* ----------------------------------------------------------------
+     Mobile toolbar
+  ---------------------------------------------------------------- */
+  .bcs-mobile-toolbar {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 4px;
+  }
+
+  /* Sort pill — wrapper provides the ▼ arrow via pseudo-element */
+  .bcs-mobile-toolbar .ais-sort-orders-container {
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .bcs-mobile-toolbar .ais-sort-orders-container::after {
+    content: "\25BC";
+    font-size: 8px;
+    color: #0288d1;
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .bcs-mobile-toolbar .ais-SortBy-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    border: 1px solid #e8e9eb !important;
+    border-radius: 17px !important;
+    padding: 7px 32px 7px 16px !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    background: #fff !important;
+    color: #0288d1 !important;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+    box-sizing: border-box;
+  }
+
+  /* Filters pill */
+  .bcs-mobile-filter-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #e8e9eb;
+    border-radius: 17px;
+    padding: 7px 26px;
+    font-size: 15px;
+    font-weight: 400;
+    background: #fff;
+    color: #0288d1;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .bcs-mobile-filter-btn:active {
+    background: #f5f5f5;
+  }
+
+  /* Grid/list toggle icon button */
+  .bcs-mobile-view-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #e8e9eb;
+    border-radius: 17px;
+    background: #fff;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    flex-shrink: 0;
+    padding: 0;
+    line-height: 1;
+    color: #0288d1;
+  }
+
+  .bcs-mobile-view-toggle:active {
+    background: #f5f5f5;
+  }
+
+  /* View toggle pill — same pill style as sort/filters */
+  .bcs-view-toggle-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #e8e9eb;
+    border-radius: 17px;
+    background: #fff;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #0288d1;
+    flex-shrink: 0;
+    padding: 0;
+    margin-left: 0;
+  }
+
+  /* Mobile list view: single column hits */
+  .ais-block.bcs-list-view .ais-Hits-list,
+  .ais-block.bcs-list-view .ais-InfiniteHits-list {
     grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+
+  /* Mobile list card: 2-column grid — image spans both rows, info+bottom stack on right */
+  .ais-block.bcs-list-view .bcs-card {
+    display: grid !important;
+    grid-template-columns: 88px 1fr !important;
+    grid-template-rows: auto auto !important;
+    align-items: start !important;
+    flex-direction: unset !important;
+    height: auto !important;
+    padding: 12px !important;
+  }
+
+  .ais-block.bcs-list-view .bcs-card__img-wrap {
+    grid-column: 1 !important;
+    grid-row: 1 / 3 !important;
+    width: 88px !important;
+    height: 88px !important;
+    flex-shrink: unset !important;
+    margin: 0 !important;
+    margin-top: 22px !important;
+    align-self: start !important;
+  }
+
+  .ais-block.bcs-list-view .bcs-card__info {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    flex: unset !important;
+    padding: 0 0 6px 12px !important;
+    margin: 0 !important;
+  }
+
+  .ais-block.bcs-list-view .bcs-card__bottom {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    width: auto !important;
+    border-left: none !important;
+    padding: 0 0 0 12px !important;
+    margin: 0 !important;
+    justify-content: flex-start !important;
   }
 }
 
-/* Algolia default overrides (catch-all safety net) */
+/* Desktop: hide mobile-only elements */
+@media (min-width: 769px) {
+  .bcs-mobile-toolbar {
+    display: none !important;
+  }
 
+  /* Chrome overlay never shown on desktop */
+  .bcs-filter-chrome {
+    display: none !important;
+  }
+}
+
+.ais-facets.bcs-facets-overlay-open,
+.ais-page > .ais-facets.bcs-facets-overlay-open {
+  display: block !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  z-index: 9998 !important;
+  background: #fff !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  /* Push content below the chrome header (56px) and above footer (72px) */
+  padding: 56px 0 72px !important;
+  border-right: none !important;
+}
+
+
+.ais-facets.bcs-facets-overlay-open .ais-Panel {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.ais-facets.bcs-facets-overlay-open:not(.bcs-facets-drilldown) .ais-Panel-body,
+.ais-facets.bcs-facets-overlay-open:not(.bcs-facets-drilldown) .ais-facet-dropdown-container {
+  display: none !important;
+}
+
+.ais-facets.bcs-facets-overlay-open:not(.bcs-facets-drilldown) .ais-Panel-header,
+.ais-facets.bcs-facets-overlay-open:not(.bcs-facets-drilldown) .ais-facet--header {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px !important;
+  font-size: 15px !important;
+  color: #111 !important;
+  background: #fff;
+  user-select: none;
+}
+
+/* No chevron on panel headers in View A — chevrons are on .bcs-filter-modal__row buttons */
+.ais-facets.bcs-facets-overlay-open:not(.bcs-facets-drilldown) .ais-Panel-header::after,
+.ais-facets.bcs-facets-overlay-open:not(.bcs-facets-drilldown) .ais-facet--header::after {
+  content: none !important;
+}
+
+.ais-facets.bcs-facets-overlay-open.bcs-facets-drilldown {
+  padding-top: 84px !important;
+}
+
+/* Hide the panel's own header in drill-down — chrome header shows the title */
+.ais-facets.bcs-facets-drilldown .ais-Panel-header,
+.ais-facets.bcs-facets-drilldown .ais-facet--header {
+  display: none !important;
+}
+
+.ais-facets.bcs-facets-drilldown .ais-Panel-body,
+.ais-facets.bcs-facets-drilldown .ais-facet-dropdown-container {
+  display: block !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  clip: auto !important;
+  clip-path: none !important;
+  padding: 0 !important;
+}
+
+/* Also un-hide any children (RefinementList items, etc.) */
+.ais-facets.bcs-facets-drilldown .ais-Panel-body > *,
+.ais-facets.bcs-facets-drilldown .ais-facet-dropdown-container > * {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.ais-facets.bcs-facets-drilldown .ais-RefinementList-list,
+.ais-facets.bcs-facets-drilldown .ais-facet--list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.ais-facets.bcs-facets-drilldown .ais-RefinementList-item,
+.ais-facets.bcs-facets-drilldown .ais-facet--item {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 14px 70px 14px 20px !important;
+  border-bottom: 1px solid #ebebeb !important;
+  box-sizing: border-box !important;
+  background: #fff !important;
+}
+
+.ais-facets.bcs-facets-drilldown .ais-RefinementList-label,
+.ais-facets.bcs-facets-drilldown .ais-facet--label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+  font-size: 15px !important;
+  color: #111 !important;
+  cursor: pointer !important;
+}
+
+.ais-facets.bcs-facets-drilldown .ais-RefinementList-checkbox,
+.ais-facets.bcs-facets-drilldown input[type="checkbox"] {
+  width: 20px !important;
+  height: 20px !important;
+  flex-shrink: 0 !important;
+  border: 1.5px solid #bbb !important;
+  border-radius: 4px !important;
+  accent-color: #2478CC !important;
+  cursor: pointer !important;
+}
+
+.ais-facets.bcs-facets-drilldown .ais-RefinementList-count,
+.ais-facets.bcs-facets-drilldown .ais-facet--count {
+  position: absolute !important;
+  right: 20px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  margin-left: 0 !important;
+  font-size: 13px !important;
+  color: #999 !important;
+  flex-shrink: 0 !important;
+}
+
+/* "Show more" link */
+.ais-facets.bcs-facets-drilldown .ais-RefinementList-showMore {
+  display: block !important;
+  padding: 14px 20px !important;
+  color: #2478CC !important;
+  font-size: 14px !important;
+  background: none !important;
+  border: none !important;
+  cursor: pointer !important;
+  text-align: left !important;
+  width: 100% !important;
+}
+
+/* Hide any panel marked hidden in drill-down */
+.ais-facets.bcs-facets-overlay-open .ais-Panel.bcs-panel-hidden,
+.ais-facets.bcs-facets-overlay-open .ais-facet-dropdown-wrapper.bcs-panel-hidden {
+  display: none !important;
+}
+
+/* ── Backdrop: solid white sheet covering the page in View A ─── */
+.bcs-filter-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  background: #fff;
+  display: none;
+}
+
+/* ── Chrome overlay (header + catlist + footer) ───────────────── */
+.bcs-filter-chrome {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  pointer-events: none; 
+  display: flex;
+  flex-direction: column;
+}
+
+/* View wrappers fill the chrome and push footer to bottom */
+.bcs-chrome-viewA,
+.bcs-chrome-viewB {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Interactive zones: header, footer, and catlist intercept clicks */
+.bcs-filter-chrome .bcs-filter-modal__header,
+.bcs-filter-chrome .bcs-filter-modal__footer,
+.bcs-filter-chrome .bcs-chrome-catlist {
+  pointer-events: all;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+/* Header — View A (single row) */
+.bcs-filter-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid #e0e0e0;
+  flex-shrink: 0;
+  height: 56px;
+  box-sizing: border-box;
+}
+
+/* Header — View B (two rows: back+close / bold title) */
+.bcs-filter-modal__header--drilldown {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: auto;
+  padding: 12px 16px 14px;
+  gap: 6px;
+}
+
+.bcs-filter-modal__header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bcs-filter-modal__drilldown-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.bcs-filter-modal__title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111;
+  margin: 0;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bcs-filter-modal__back {
+  background: none;
+  border: none;
+  color: #2478CC;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-right: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.bcs-filter-modal__close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  color: #666;
+  padding: 0 0 0 12px;
+  flex-shrink: 0;
+}
+
+/* Category list scrollable area — fills available space between header and footer */
+.bcs-chrome-catlist {
+  display: block;
+  overflow-y: auto;
+  flex: 1;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bcs-filter-modal__footer {
+  padding: 12px 16px;
+  border-top: 1px solid #e0e0e0;
+  flex-shrink: 0;
+  height: 72px;
+  box-sizing: border-box;
+}
+
+.bcs-filter-modal__show-btn {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: #2478CC;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bcs-filter-modal__show-btn:active {
+  background: #1e63a8;
+}
+
+/* Category list row buttons — one per filter panel in View A catlist */
+.bcs-filter-modal__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-bottom: 1px solid #e0e0e0;
+  background: #fff;
+  font-size: 15px;
+  color: #111;
+  cursor: pointer;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.bcs-filter-modal__row::after {
+  content: "\203A";
+  color: #999;
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.bcs-filter-modal__row:active {
+  background: #f5f5f5;
+}
+
+/* Legacy alias kept for backward compat */
+.bcs-filter-modal__category-row {
+  padding: 16px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  color: #111;
+  cursor: pointer;
+  background: #fff;
+}
+
+.bcs-filter-modal__category-row:active {
+  background: #f5f5f5;
+}
+
+body:has(.ais-page) custom-pagination.main-products-grid {
+  display: none !important;
+}
+
+/* ==========================================================================
+   ALGOLIA DEFAULT OVERRIDES (catch-all)
+   ========================================================================== */
+
+/* Remove any default Algolia card styling from hit items */
 [class*="ais-"] .ais-Hits-item,
 [class*="ais-"] .ais-InfiniteHits-item {
   box-shadow: none !important;
@@ -769,6 +1989,7 @@
   padding: 0 !important;
 }
 
+/* Ensure facet list items have no bullet styling */
 .ais-RefinementList-list,
 .ais-Menu-list,
 .ais-HierarchicalMenu-list,
@@ -778,7 +1999,7 @@
   padding-left: 0 !important;
 }
 
-/* Override Algolia's default count badge styling */
+/* Remove Algolia's default count badge background */
 .ais-RefinementList-count,
 .ais-Menu-count,
 .ais-HierarchicalMenu-count {
@@ -790,6 +2011,7 @@
   color: #999 !important;
 }
 
+/* Algolia SearchBox global overrides */
 .ais-SearchBox-form {
   display: flex;
   align-items: center;
@@ -801,344 +2023,778 @@
   height: 12px;
 }
 
-/* Autocomplete (.aa-*) — Site-specific styling using theme CSS variables */
-
-.aa-Autocomplete,
-.aa-DetachedOverlay,
-.aa-DetachedContainer {
-  font-family: var(--body-font-family);
-  font-size: var(--body-font-size, 14px);
-  color: rgb(var(--text-color));
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+/* ==========================================================================
+   ALGOLIA AUTOCOMPLETE - Always show ATC button (no hover required)
+   ========================================================================== */
+.bcs-atc {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
-.aa-Form {
-  background: var(--input-bg-color);
-  border: var(--input-border-width, 1px) solid rgba(var(--text-color) / 0.25);
-  border-radius: var(--input-border-radius, 4px);
-  overflow: hidden;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.aa-Form:focus-within {
-  border-color: rgb(var(--text-color));
-  box-shadow: 0 0 0 1px rgb(var(--text-color));
-}
-
-.aa-Input {
-  font-family: var(--body-font-family);
-  font-size: 15px;
-  color: rgb(var(--input-text-color));
-  background: transparent;
-}
-
-.aa-Input::placeholder {
-  color: rgba(var(--text-color) / 0.45);
-}
-
-.aa-SubmitButton,
-.aa-ClearButton {
-  color: rgba(var(--text-color) / 0.5);
-  cursor: pointer;
-  border: none;
-  background: none;
-  transition: color 0.15s ease;
-}
-
-.aa-SubmitButton:hover,
-.aa-ClearButton:hover {
-  color: rgb(var(--text-color));
-}
-
-.aa-SubmitButton svg,
-.aa-ClearButton svg {
-  fill: currentColor;
-  color: currentColor;
-}
-
+/* Autocomplete panel: fixed positioning so it stays anchored to the sticky
+   search bar on scroll. top/left are set in JS via getBoundingClientRect(). */
 .aa-Panel {
-  z-index: 1000;
-  background: var(--input-bg-color, #fff);
-  border: 1px solid rgba(var(--text-color) / 0.1);
-  border-radius: 8px;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
-  margin-top: 4px;
-  overflow: hidden;
-  font-family: var(--body-font-family);
+  --aa-panel-max-height: none;
+  position: fixed !important;
+  z-index: 200 !important;
+  box-sizing: border-box !important;
+  max-height: none !important;
+  width: 1020px !important;
+  overflow: visible !important;
+}
+
+.aa-Panel .aa-ScrollArea,
+.aa-Panel .aa-PanelLayout,
+.aa-Panel .aa-PanelSection,
+.aa-Panel .aa-PanelSection--right,
+.aa-Panel .aa-PanelSection--left {
+  max-height: none !important;
+  overflow: visible !important;
 }
 
 .aa-PanelLayout {
-  max-height: 66vh;
-  overflow-y: auto;
-  padding: 8px 0;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(var(--scrollbar-color) / 0.3) transparent;
+  width: 100% !important;
+  max-width: 100% !important;
+  align-items: flex-start !important;
+  box-sizing: border-box !important;
 }
 
-.aa-PanelLayout::-webkit-scrollbar {
-  width: 6px;
+.aa-PanelSections {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
 }
 
-.aa-PanelLayout::-webkit-scrollbar-track {
-  background: transparent;
+/* Collections sidebar: narrow and fixed width, collapses when empty */
+.aa-PanelSection--left {
+  flex: 0 0 280px !important;
+  width: 280px !important;
+  max-width: 280px !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
 }
 
-.aa-PanelLayout::-webkit-scrollbar-thumb {
-  background: rgba(var(--scrollbar-color) / 0.3);
-  border-radius: 3px;
+.aa-PanelSection--right {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
 }
 
-.aa-Source {
-  padding: 0;
+.aa-PanelSection--left:empty,
+.aa-PanelSection--left .aa-Source:only-child:not(:has(.aa-List)) {
+  display: none !important;
 }
 
-.aa-Source + .aa-Source {
-  border-top: 1px solid rgba(var(--text-color) / 0.08);
-  margin-top: 4px;
-  padding-top: 4px;
+/* Product cards: compact for autocomplete */
+.aa-Panel .bcs-card {
+  min-width: 0 !important;
+  width: 100% !important;
+  padding: 6px !important;
 }
 
-.aa-SourceHeader {
-  padding: 8px 16px 4px;
+.aa-Panel .aa-Item {
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
 }
 
-.aa-SourceHeaderTitle {
-  font-family: var(--heading-font-family);
-  font-weight: var(--heading-font-weight, 700);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: rgba(var(--heading-color) / 0.55);
-  line-height: 1.3;
+.aa-Panel .aa-PanelSection--right .aa-List {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
 }
 
-.aa-List {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* Collections list (left section) stays single column */
+.aa-Panel .aa-PanelSection--left .aa-Source {
+  max-height: none !important;
+  overflow: visible !important;
 }
 
-.aa-Item {
-  padding: 8px 16px;
-  cursor: pointer;
-  transition: background-color 0.1s ease;
+.aa-Panel .aa-PanelSection--left .aa-List {
+  display: flex !important;
+  flex-direction: column !important;
 }
 
-.aa-Item:hover,
-.aa-Item[aria-selected="true"] {
-  background-color: rgba(var(--text-color) / 0.04);
+/* 4-column grid when no collections sidebar (left panel empty or absent) */
+.aa-PanelLayout:not(:has(.aa-PanelSection--left .aa-List li)) .aa-PanelSection--right .aa-List {
+  grid-template-columns: repeat(4, 1fr) !important;
 }
 
-.aa-ItemContent {
+/* ==========================================================================
+   QUERY SUGGESTIONS — left panel fallback when no collections match
+   ========================================================================== */
+
+/* By default, hide query suggestions when collections are present.
+   The :has() selector checks whether the collections source has list items. */
+.aa-PanelSection--left:has(.aa-Source[data-autocomplete-source-id="collections"] .aa-List li)
+  .aa-Source[data-autocomplete-source-id="querySuggestions"] {
+  display: none !important;
+}
+
+/* When visible (no collections), style the suggestions source */
+.aa-PanelSection--left .aa-Source[data-autocomplete-source-id="querySuggestions"] {
+  padding-top: 0;
+}
+
+/* Popular Suggestions header — now uses Algolia's native aa-SourceHeader,
+   aa-SourceHeaderTitle, and aa-SourceHeaderLine markup so it matches the
+   Collections heading automatically (same font, weight, line divider). */
+
+.bcs-suggestions__item {
   display: flex;
   align-items: center;
-  gap: 12px;
-}
-
-.aa-ItemIcon,
-.aa-ItemContent img {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  border-radius: 2px;
-  flex-shrink: 0;
-  background: transparent;
-}
-
-.aa-ItemContentTitle,
-.aa-ItemContentBody .aa-ItemContentTitle {
-  font-family: var(--body-font-family);
-  font-weight: 500;
+  gap: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.15s ease;
+  color: #1f2937;
   font-size: 14px;
-  color: rgb(var(--text-color));
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
-/* Highlight matched text */
-.aa-ItemContentTitle mark,
-.aa-Item mark {
-  background: none;
-  color: rgb(var(--link-color));
-  font-weight: 700;
+.bcs-suggestions__item:hover {
+  background-color: #f3f4f6;
 }
 
-.aa-ItemContentDescription,
-.aa-ItemContentBody .aa-ItemContentDescription {
+.bcs-suggestions__icon {
+  flex-shrink: 0;
+  color: #9ca3af;
+  width: 14px;
+  height: 14px;
+}
+
+.bcs-suggestions__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .bcs-suggestions__item {
+    color: #e5e7eb;
+  }
+  .bcs-suggestions__item:hover {
+    background-color: #374151;
+  }
+  .bcs-suggestions__icon {
+    color: #6b7280;
+  }
+  .aa-PanelSection--left .aa-Source[data-autocomplete-source-id="querySuggestions"] {
+    border-top-color: #374151;
+  }
+}
+
+/* ==========================================================================
+   "DID YOU MEAN?" — typo correction message above products
+   ========================================================================== */
+.bcs-did-you-mean {
   font-size: 13px;
-  color: rgba(var(--text-color) / 0.6);
-  margin-top: 2px;
+  color: #555;
+  line-height: 1.5;
+  padding: 10px 12px;
+  background: #fafafa;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.bcs-did-you-mean strong {
+  color: #111;
+}
+
+.bcs-did-you-mean__link {
+  display: inline-block;
+  color: #2478CC;
+  font-weight: 600;
+  text-decoration: none;
+  background: #f0f4f8;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-left: 2px;
+}
+
+.bcs-did-you-mean__link:hover {
+  text-decoration: underline;
+  background: #e0ebf5;
+}
+
+/* Hide the did-you-mean source wrapper chrome — only show inner content */
+.aa-Source[data-autocomplete-source-id="didYouMean"] .aa-SourceHeader {
+  display: none !important;
+}
+
+.aa-Source[data-autocomplete-source-id="didYouMean"] .aa-List {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.aa-Source[data-autocomplete-source-id="didYouMean"] .aa-Item {
+  padding: 0 !important;
+  background: none !important;
+  border: none !important;
+}
+
+/* ==========================================================================
+   AUTOCOMPLETE PANEL — MOBILE
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* --- Detached overlay (Algolia mobile modal) --- */
+  .aa-DetachedContainer {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 10000 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: #fff !important;
+    overflow: hidden !important;
+  }
+
+  .aa-DetachedContainer .aa-DetachedOverlay {
+    display: none !important;
+  }
+
+  /* Search bar + Cancel button row */
+  .aa-DetachedSearchButtonPlaceholder,
+  .aa-DetachedFormContainer {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 8px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .aa-Form {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  .aa-DetachedCancelButton {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 14px !important;
+    padding: 0 4px !important;
+  }
+
+  /* Panel inside detached container: flow naturally, fill remaining space */
+  .aa-DetachedContainer .aa-Panel {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Full-width panel (non-detached fallback), flush to both edges */
+  .aa-Panel {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Contain inner layout to full width */
+  .aa-Panel .aa-ScrollArea,
+  .aa-PanelLayout {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Stack left + right sections vertically */
+  .aa-PanelLayout,
+  .aa-PanelSections {
+    flex-direction: column !important;
+  }
+
+  /* Left (collections) sidebar: full width on mobile */
+  .aa-PanelSection--left {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Right (products) section: full width on mobile */
+  .aa-PanelSection--right {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0 8px !important;
+  }
+
+  /* 2-column product grid on mobile — matches specificity of base 3-col rule */
+  .aa-Panel .aa-List,
+  .aa-Panel .aa-PanelSection--right .aa-List {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Collections list stays single column */
+  .aa-Panel .aa-PanelSection--left .aa-List {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: unset !important;
+  }
+
+  /* ---- Compact card layout for mobile ---- */
+
+  .bcs-card {
+    padding: 8px !important;
+  }
+
+  .bcs-card__img-wrap {
+    height: 120px !important;
+    margin-top: 28px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .bcs-card__title {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 20px !important;
+    height: 40px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .bcs-card__title a,
+  .bcs-card__title.bcs-product a {
+    font-size: inherit !important;
+    font-weight: inherit !important;
+  }
+
+  .bcs-card__meta-group {
+    gap: 3px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .bcs-card__meta {
+    font-size: 11px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .bcs-card__meta--brand {
+    font-weight: 400 !important;
+  }
+
+  .bcs-card__meta--sku,
+  .bcs-card__meta--sku strong {
+    font-weight: 500 !important;
+  }
+
+  .bcs-card__meta--sku {
+    min-height: unset !important;
+  }
+
+  .bcs-card__info {
+    margin-top: 8px !important;
+    line-height: 1.3 !important;
+  }
+
+  .bcs-card__bottom {
+    gap: 8px !important;
+  }
+
+  .bcs-card__stock-section {
+    min-height: unset !important;
+    gap: 3px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .bcs-card__stock {
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    gap: 3px !important;
+    line-height: 1.3 !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .bcs-card__stock-label {
+    font-size: 11px !important;
+  }
+
+  .bcs-card__stock-qty {
+    font-size: 11px !important;
+  }
+
+  .bcs-card__dot {
+    width: 6px !important;
+    height: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .bcs-card__footer {
+    gap: 6px !important;
+    margin-top: 0 !important;
+  }
+
+  .bcs-card__price {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+  }
+
+  .bcs-card__price-value {
+    font-size: 18px !important;
+    font-weight: 500 !important;
+  }
+
+  .bcs-qty {
+    height: 30px !important;
+    min-width: 80px !important;
+  }
+
+  .bcs-qty button {
+    width: 26px !important;
+  }
+
+  .bcs-qty__value {
+    width: 28px !important;
+  }
+
+  .bcs-card__price {
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    justify-content: flex-end !important;
+    text-align: right !important;
+  }
+
+  .bcs-atc {
+    padding: 8px 4px !important;
+    margin-top: 6px !important;
+  }
+
+  .bcs-card__label-badge {
+    font-size: 8px !important;
+    padding: 2px 6px !important;
+    top: 4px !important;
+    left: 4px !important;
+  }
+}
+
+/* Compact image */
+.aa-Panel .bcs-card__img-wrap {
+  height: 80px !important;
+  margin: 0 0 6px !important;
+  overflow: hidden !important;
+  margin-top: 12px !important;
+}
+
+.aa-Panel .bcs-card__img-wrap img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  padding: 4px !important;
+}
+
+.aa-Panel .bcs-card__label-badge {
+  font-size: 7px !important;
+  padding: 2px 5px !important;
+  top: 4px !important;
+  left: 4px !important;
+  border-radius: 2px !important;
+}
+
+.aa-Panel .bcs-card__info,
+.aa-Panel .bcs-card__bottom {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.aa-Panel .bcs-card__bottom {
+  gap: 6px !important;
+}
+
+.aa-Panel .bcs-card__title {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 17px !important;
+  height: 34px !important;
+  margin-bottom: 4px !important;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+}
+
+.aa-Panel .bcs-card__meta-group {
+  gap: 2px !important;
+  margin-bottom: 6px !important;
+}
+
+.aa-Panel .bcs-card__meta {
+  font-size: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.aa-Panel .bcs-card__meta--brand {
+  font-weight: 400 !important;
+}
+
+.aa-Panel .bcs-card__meta--sku,
+.aa-Panel .bcs-card__meta--sku strong {
+  font-weight: 500 !important;
+}
+
+.aa-Panel .bcs-card__meta--sku {
+  min-height: auto !important;
+}
+
+.aa-Panel .bcs-card__stock-section {
+  min-height: unset !important;
+  gap: 2px !important;
+  margin-bottom: 8px !important;
+}
+
+.aa-Panel .bcs-card__stock {
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.aa-Panel .bcs-card__stock-label,
+.aa-Panel .bcs-card__stock-qty {
+  font-size: inherit !important;
+}
+
+.aa-Panel .bcs-card__footer {
+  grid-template-columns: auto 1fr !important;
+  gap: 12px !important;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+.aa-Panel .bcs-card__price {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+.aa-Panel .bcs-card__price-value {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+}
+
+.aa-Panel .bcs-qty {
+  height: 20px !important;
+  min-width: 80px !important;
+}
+
+.aa-Panel .bcs-qty button {
+  width: 24px !important;
+  font-size: 14px !important;
+}
+
+.aa-Panel .bcs-qty__value {
+  font-size: 12px !important;
+  width: 32px !important;
+}
+
+.aa-Panel .bcs-atc {
+  margin-top: 6px !important;
+  padding: 5px 6px !important;
+  font-size: 12px !important;
+  border-radius: 5px !important;
+}
+
+/* ==========================================================================
+   LOCKSMITH — RESTRICTED PRODUCT CARD
+   ========================================================================== */
+
+/* Restricted card: stack info top-aligned, no space-between gap */
+.bcs-card--restricted .bcs-card__info {
+  justify-content: flex-start;
+}
+
+/* Product label badge (e.g. "Top Seller", "Restricted Product") — top-left of image */
+.bcs-card__label-badge {
+  position: absolute !important;
+  top: 8px !important;
+  left: 8px !important;
+  right: auto !important;
+  bottom: auto !important;
+  background: #FFD700;
+  color: #222;
+  font-size: 12px !important;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 3px 8px !important;
+  border-radius: 3px;
+  z-index: 2;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 16px);
   line-height: 1.3;
 }
 
-.aa-ItemContentSubtitle,
-.aa-ItemContentBody .aa-ItemContentSubtitle {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: rgba(var(--text-color) / 0.5);
-  margin-bottom: 2px;
+/* Restricted Product badge — red variant */
+.bcs-card__label-badge--restricted {
+  background: #A2191F !important;
+  color: #fff !important;
+  padding: 3px 8px !important;
 }
 
-.aa-ItemContentBody .aa-ItemContentPrice,
-.aa-ItemContentPrice {
-  font-family: var(--body-font-family);
-  font-weight: 600;
-  font-size: 14px;
-  color: rgb(var(--text-color));
+.bcs-atc--request {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 8px 6px !important;
+  border: none !important;
+  border-radius: 8px !important;
+  background: #2478CC !important;
+  color: #fff !important;
+  font-size: clamp(11px, 3vw, 16px) !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease !important;
+  flex-shrink: 0 !important;
+  line-height: normal !important;
+  margin-top: 8px !important;
 }
 
-.aa-ItemActionButton {
-  background: none;
-  border: none;
-  color: rgba(var(--text-color) / 0.35);
-  cursor: pointer;
-  padding: 4px;
-  border-radius: 4px;
-  flex-shrink: 0;
-  transition: color 0.1s ease, background-color 0.1s ease;
+.bcs-atc--request:hover {
+  background: #2b74bb !important;
+  color: #fff !important;
+  text-decoration: none !important;
 }
 
-.aa-ItemActionButton:hover {
-  color: rgb(var(--text-color));
-  background: rgba(var(--text-color) / 0.06);
+.bcs-atc--request:active {
+  background: #2568aa !important;
 }
 
-.aa-ItemActionButton svg {
-  width: 16px;
-  height: 16px;
-  fill: currentColor;
+.ais-block.bcs-list-view .bcs-atc--request {
+  margin-top: 0 !important;
+  width: 100% !important;
 }
 
-/* Detached / Mobile Mode */
-
-.aa-DetachedOverlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background: rgba(var(--modal-overlay-color) / var(--modal-overlay-opacity, 0.4));
+@media (max-width: 768px) {
+  .bcs-atc--request {
+    padding: 8px 4px !important;
+    margin-top: 6px !important;
+  }
 }
 
-.aa-DetachedContainer {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1001;
-  background: var(--input-bg-color, #fff);
+/* Autocomplete panel: match the .bcs-atc compact size */
+.aa-Panel .bcs-atc--request {
+  margin-top: 6px !important;
+  padding: 5px 6px !important;
+  font-size: 12px !important;
+  border-radius: 5px !important;
+}
+
+/* Pink warning notice */
+.bcs-card__restricted-notice {
   display: flex;
-  flex-direction: column;
-  font-family: var(--body-font-family);
+  align-items: flex-start;
+  gap: 4px;
+  grid-column: 1 / -1;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 10px;
+  padding: 16px 16px;
+  background: #FCEBEB;
+  border: 1px solid #FFD7D9;
+  border-radius: 4px;
+  font-size: 10px !important;
+  color: #555;
+  line-height: 1.3;
+  margin-bottom: 8px;
 }
 
-.aa-DetachedContainer .aa-Form {
-  margin: 12px var(--gutter-sm, 20px);
-  border-radius: var(--input-border-radius, 4px);
+.bcs-card__restricted-notice-icon {
+  flex-shrink: 0;
+  color: #DC2626;
+  font-size: 12px !important;
+  line-height: 1.3;
+  padding: 8px 0 8px 2px !important;
 }
 
-.aa-DetachedContainer .aa-Panel {
-  flex: 1;
-  overflow-y: auto;
+.bcs-card__restricted-notice span:not(.bcs-card__restricted-notice-icon) {
+  font-size: 11px !important;
+  line-height: 1.3;
+  padding: 8px 0 8px 2px;
+}
+
+/* "Request Access" button — same look as .bcs-atc */
+.bcs-request-access {
+  display: block;
+  margin: 12px 0 0;
+  padding: 12px 8px;
   border: none;
-  border-radius: 0;
-  box-shadow: none;
-  margin-top: 0;
-}
-
-.aa-DetachedContainer .aa-PanelLayout {
-  max-height: none;
-}
-
-.aa-DetachedSearchButton {
-  color: rgba(var(--text-color) / 0.6);
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-
-.aa-DetachedCancelButton {
-  font-family: var(--body-font-family);
-  font-size: 14px;
-  color: rgb(var(--link-color));
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 8px;
-}
-
-.aa-Panel .aa-SourceFooter,
-.aa-Panel footer {
-  padding: 12px 16px;
-  border-top: 1px solid rgba(var(--text-color) / 0.08);
-}
-
-.aa-Panel .aa-SourceFooter a,
-.aa-Panel footer a {
-  color: rgb(var(--link-color));
-  font-family: var(--body-font-family);
-  font-size: 14px;
+  border-radius: 8px;
+  background: #2478CC;
+  color: #fff;
+  font-size: 16px;
   font-weight: 500;
+  text-align: center;
   text-decoration: none;
-  transition: text-decoration 0.1s ease;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  flex-shrink: 0;
 }
 
-.aa-Panel .aa-SourceFooter a:hover,
-.aa-Panel footer a:hover {
-  text-decoration: underline;
-}
-
-.aa-Panel .aa-Item .aa-ItemLink {
-  text-decoration: none;
-  color: inherit;
-}
-
-.aa-Panel .aa-Item .aa-ItemLink:hover {
+.bcs-request-access:hover {
+  background: #2b74bb;
+  color: #fff;
   text-decoration: none;
 }
 
-@media (max-width: 599px) {
-  .aa-DetachedContainer .aa-Form {
-    margin: 8px 12px;
-  }
-
-  .aa-Item {
-    padding: 8px 12px;
-  }
-
-  .aa-SourceHeader {
-    padding: 8px 12px 4px;
-  }
-
-  .aa-ItemIcon,
-  .aa-ItemContent img {
-    width: 40px;
-    height: 40px;
-  }
-
-  .aa-Panel .aa-SourceFooter,
-  .aa-Panel footer {
-    padding: 10px 12px;
-  }
+/* Autocomplete panel — compact restricted card */
+.aa-Panel .bcs-card__restricted-notice {
+  font-size: 9px !important;
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 2px 6px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  gap: 3px !important;
+  min-height: 25px !important;
+  max-height: 25px !important;
+  overflow: hidden !important;
+  line-height: 1.2 !important;
+  align-items: center !important;
 }
 
-@media (min-width: 769px) {
-  .aa-Panel {
-    max-width: 680px;
-  }
-
-  .aa-Item {
-    padding: 10px 20px;
-  }
-
-  .aa-SourceHeader {
-    padding: 10px 20px 6px;
-  }
+.aa-Panel .bcs-card__restricted-notice-icon {
+  font-size: 9px !important;
 }
 
-@media (min-width: 1024px) {
-  .aa-Panel {
-    max-width: 800px;
-  }
+.aa-Panel .bcs-request-access {
+  margin-top: 6px !important;
+  padding: 5px 6px !important;
+  font-size: 12px !important;
+  border-radius: 5px !important;
 }

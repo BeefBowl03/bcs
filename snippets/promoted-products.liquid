@@ -23,19 +23,6 @@
 
   assign show_promoted_products = false
   for product in products_list
-    comment
-      <locksmith:fe7a> Code added automatically by the Locksmith app. Do not modify or remove.
-    endcomment
-    capture var
-      render 'locksmith-variables', scope: 'subject', subject: product, variable: 'transparent'
-    endcapture
-    if var == "true"
-    else
-      continue
-    endif
-    comment
-      </locksmith:fe7a> End Locksmith code block.
-    endcomment
     assign cart_matches = cart.items | where: 'product_id', product.id
     if cart_matches.size == 0 and product.available
       assign show_promoted_products = true
@@ -77,9 +64,6 @@
       <ul class="{% if carousel %}slider__grid {{ grid_classes }}{% endif %}{% if settings.card_contain %} small__grid{% endif %}" role="list">
         {%- assign promoted_products_count = 0 -%}
         {%- for product in products_list -%}
-          {%- comment %}<locksmith:28f6>{% endcomment -%}
-            {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
-          {%- comment %}</locksmith:28f6>{% endcomment -%}
           {%- liquid
             if promoted_products_count == products_list.size
               break

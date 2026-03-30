@@ -111,19 +111,6 @@
   if settings.prod_card_image_ratio == 'shortest'
     assign image_ratio = 0
     for product in collection.products limit: section.settings.products_to_show
-      comment
-        <locksmith:ed2f> Code added automatically by the Locksmith app. Do not modify or remove.
-      endcomment
-      capture var
-        render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: collection, variable: 'transparent'
-      endcapture
-      if var == "true"
-      else
-        continue
-      endif
-      comment
-        </locksmith:ed2f> End Locksmith code block.
-      endcomment
       if product.featured_media.preview_image.aspect_ratio > image_ratio
         assign image_ratio = product.featured_media.preview_image.aspect_ratio
       endif
@@ -131,19 +118,6 @@
   elsif settings.prod_card_image_ratio == 'tallest'
     assign image_ratio = 99
     for product in collection.products limit: section.settings.products_to_show
-      comment
-        <locksmith:26fb> Code added automatically by the Locksmith app. Do not modify or remove.
-      endcomment
-      capture var
-        render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: collection, variable: 'transparent'
-      endcapture
-      if var == "true"
-      else
-        continue
-      endif
-      comment
-        </locksmith:26fb> End Locksmith code block.
-      endcomment
       if product.featured_media.preview_image.aspect_ratio < image_ratio
         assign image_ratio = product.featured_media.preview_image.aspect_ratio
       endif
@@ -284,14 +258,8 @@
             <div class="container products-grid-container shrink-0">
               <ul class="{% if carousel %}slider__grid {% endif %}grid {{ grid_classes }}{% if section.settings.layout == 'carousel_on_mobile' and section.settings.card_size_mobile == 'small' and settings.card_contain %} sm:gap-x-theme sm:gap-y-8{% else %} gap-x-theme gap-y-8{% endif %}{% if section.settings.card_size_mobile == 'small' and settings.card_contain %} small__grid{% endif %}" role="list">
                 {%- if collection != blank -%}
-                  {%- comment %}<locksmith:655c>{% endcomment -%}
-                    {%- assign locksmith_55e7_forloop__size = 0 %}{%- for product in collection.products limit: section.settings.products_to_show -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: collection, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_55e7_forloop__size = locksmith_55e7_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_55e7_forloop__index = nil -%}
-                  {%- comment %}</locksmith:655c>{% endcomment -%}
                   {%- for product in collection.products limit: section.settings.products_to_show -%}
-                    {%- comment %}<locksmith:4e0b>{% endcomment -%}
-                      {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_55e7_forloop__index == nil %}{% assign locksmith_55e7_forloop__index = 1 %}{% assign locksmith_55e7_forloop__index0 = 0 %}{% else %}{% assign locksmith_55e7_forloop__index = locksmith_55e7_forloop__index | plus: 1 %}{% assign locksmith_55e7_forloop__index0 = locksmith_55e7_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_55e7_forloop__index == 1 %}{% assign locksmith_55e7_forloop__first = true %}{% else %}{% assign locksmith_55e7_forloop__first = false %}{% endif %}{% if locksmith_55e7_forloop__index == locksmith_55e7_forloop__size %}{% assign locksmith_55e7_forloop__last = true %}{% else %}{% assign locksmith_55e7_forloop__last = false %}{% endif %}{% assign locksmith_55e7_forloop__rindex = locksmith_55e7_forloop__size | minus: locksmith_55e7_forloop__index | minus: 1 %}{% assign locksmith_55e7_forloop__rindex0 = locksmith_55e7_forloop__size | minus: locksmith_55e7_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
-                    {%- comment %}</locksmith:4e0b>{% endcomment -%}
-                    <li {% if carousel %}class="slider__item"{% endif %}{% if settings.animations_enabled != "disabled" %}data-cc-animate data-cc-animate-delay="{{ locksmith_55e7_forloop__index | times: 0.07 }}s"{% endif %}>
+                    <li {% if carousel %}class="slider__item"{% endif %}{% if settings.animations_enabled != "disabled" %}data-cc-animate data-cc-animate-delay="{{ forloop.index | times: 0.07 }}s"{% endif %}>
                       {% render 'product-card', product: product, collection: collection, image_ratio: image_ratio, show_highlight_product: section.settings.show_highlight_products %}
                     </li>
                   {%- endfor -%}

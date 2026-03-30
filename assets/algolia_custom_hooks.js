@@ -1,101 +1,167 @@
 /**
  * Algolia InstantSearch Custom Hooks - BCS Enterprise
- * Product cards, facet config, ERP inventory, facet collapse
+ *
+ * Customizes the Algolia InstantSearch UI:
+ * - CSS-only sidebar facets + 4-column product grid (no custom main template)
+ * - Product cards with brand, SKU, stock status, qty selector, add-to-cart
+ *
+ * Confirmed hit fields: title, vendor, sku, handle, price, compare_at_price,
+ *   image, product_image, can_order, inventory_available, inventory_policy,
+ *   tags, named_tags, meta, collections, objectID
  */
+
+// ---------------------------------------------------------------
+// Locksmith access control
+// Reads the product metafield meta.custom.restricted-item (boolean).
+// Requires "custom / restricted-item" to be enabled in the Algolia app
+// metafield indexing settings (Algolia app → Configuration → Metafields).
+//
+// Access check is handled by Locksmith's Storefront API at render time —
+// no manual rules needed. Adding/changing locks in Locksmith automatically
+// reflects here.
+// ---------------------------------------------------------------
+var BCS_REQUEST_ACCESS_URL = "/pages/contact";
+
+function bcsIsRestricted(hit) {
+  return Array.isArray(hit.tags) && hit.tags.indexOf("restricted-item") !== -1;
+}
 
 document.addEventListener("algolia.hooks.initialize", function () {
 
+  // ---------------------------------------------------------------
+  // 1. Product Hit Template
+  // ---------------------------------------------------------------
   algoliaShopify.hooks.registerHook(
     "beforeInstantSearchProductTemplate",
-    function (_defaultTemplate, hit, html, components) {
-
+    function (_defaultTemplate, hit, html) {
+      // Image
       var image = hit.image || hit.product_image || "";
       if (image && image.indexOf("//") === 0) image = "https:" + image;
 
+      // Price formatting
       var price = parseFloat(hit.price) || 0;
       var comparePrice = parseFloat(hit.compare_at_price) || 0;
       var priceStr = "$" + price.toFixed(2);
       var hasDiscount = comparePrice > 0 && comparePrice > price;
 
+      // Product URL
       var url = hit.handle ? "/products/" + hit.handle : "#";
-      var displayTitle = buildDisplayTitle(hit);
+      var shortDesc = (hit.meta && hit.meta.custom && hit.meta.custom["short-desc"]) || buildDisplayTitle(hit);
+      var supplierPart = (hit.meta && hit.meta.custom && hit.meta.custom["supplier-part-number"]) || hit.sku || "";
+
+      // Stock status
       var inStock = Boolean(hit.can_order || hit.inventory_available);
 
-      // Plain string vars to avoid tagged template literal issues
+      // Product label badge (e.g. "Top Seller") from named_tags.label
+      var _rawLabel = hit.named_tags && hit.named_tags.label;
+      var labelBadge = Array.isArray(_rawLabel) ? (_rawLabel[0] || "") : (_rawLabel || "");
+
+      // Read branch city from sessionStorage for pickup label
+      var branchCity = "";
+      try {
+        var stored = sessionStorage.getItem("branchLocationInformation");
+        if (stored) {
+          var parsed = JSON.parse(stored);
+          if (parsed) branchCity = parsed.city || parsed.name || "";
+        }
+      } catch (e) { /* ignore */ }
+      var pickupLabel = branchCity ? "Pickup in " + branchCity : "Pickup";
+
+      // Use plain string vars for +/- to avoid tagged template literal issues
       var minusSign = "-";
       var plusSign = "+";
 
+      var isRestricted = bcsIsRestricted(hit);
+      var displayBadge = isRestricted ? "Restricted Product" : labelBadge;
+      var badgeClass = isRestricted ? "bcs-card__label-badge bcs-card__label-badge--restricted" : "bcs-card__label-badge";
+
       return html`
-        <div class="bcs-card">
+        <div class="${isRestricted ? "bcs-card bcs-card--restricted" : "bcs-card"}">
+          ${displayBadge ? html`<span class="${badgeClass}">${displayBadge}</span>` : ""}
           <a href="${url}" class="bcs-card__img-wrap">
             ${image
-              ? html`<img src="${image}" alt="${displayTitle || ""}" loading="lazy" />`
+              ? html`<img src="${image}" alt="${shortDesc || ""}" loading="lazy" />`
               : html`<div class="bcs-card__no-img" aria-hidden="true"></div>`
             }
           </a>
 
-          <div class="bcs-card__body">
-            <h3 class="bcs-card__title">
-              <a href="${url}">${displayTitle || "Untitled"}</a>
+          <div class="bcs-card__info">
+            <h3 class="bcs-card__title bcs-product">
+              <a href="${url}">${shortDesc || "Untitled"}</a>
             </h3>
-
-            ${hit.vendor ? html`<p class="bcs-card__meta bcs-card__meta--brand"><strong>Brand:</strong> ${hit.vendor}</p>` : ""}
-            ${hit.sku ? html`<p class="bcs-card__meta bcs-card__meta--sku"><strong>SKU:</strong> ${hit.sku}</p>` : ""}
-
-            <div class="bcs-card__stock-section" data-bcs-stock data-bcs-sku="${hit.sku || ""}">
-              ${inStock ? html`
-                <div class="bcs-card__stock bcs-card__stock--green" data-bcs-pickup-row>
-                  <span class="bcs-card__dot" data-bcs-pickup-dot></span>
-                  <span class="bcs-card__stock-label" data-bcs-pickup-label>Pickup in Dallas</span>
-                  <strong class="bcs-card__stock-qty" data-bcs-pickup-qty></strong>
-                </div>
-                <div class="bcs-card__stock bcs-card__stock--green" data-bcs-ship-row>
-                  <span class="bcs-card__dot" data-bcs-ship-dot></span>
-                  <span class="bcs-card__stock-label">Ready to Ship:</span>
-                  <strong class="bcs-card__stock-qty" data-bcs-ship-qty></strong>
-                </div>
-              ` : html`
-                <div class="bcs-card__stock bcs-card__stock--gray">
-                  <span class="bcs-card__dot"></span>
-                  <span>Out of Stock</span>
-                </div>
-              `}
-            </div>
-
-            <div class="bcs-card__footer">
-              <div class="bcs-qty" data-id="${hit.objectID}">
-                <button type="button" data-bcs-qty-delta="-1" aria-label="Decrease quantity">${minusSign}</button>
-                <span class="bcs-qty__value" aria-hidden="true">1</span>
-                <input type="hidden" value="1" class="bcs-qty__input" />
-                <button type="button" data-bcs-qty-delta="1" aria-label="Increase quantity">${plusSign}</button>
-              </div>
-              <div class="bcs-card__price" data-bcs-unit-price="${price}" data-bcs-compare-price="${comparePrice}">
-                ${hasDiscount
-                  ? html`<span class="bcs-card__compare-price" data-bcs-compare-display>$${comparePrice.toFixed(2)}</span> `
-                  : ""
-                }
-                <span class="bcs-card__price-value" data-bcs-price-display>${priceStr}</span>
-              </div>
+            <div class="bcs-card__meta-group">
+              ${hit.vendor ? html`<p class="bcs-card__meta bcs-card__meta--brand">Brand: ${hit.vendor}</p>` : ""}
+              ${supplierPart ? html`<p class="bcs-card__meta bcs-card__meta--sku"><strong>SKU:</strong> ${supplierPart}</p>` : ""}
             </div>
           </div>
 
-          <button
-            type="button"
-            class="bcs-atc"
-            data-variant-id="${hit.objectID}"
-            data-bcs-add-to-cart
-            ${!inStock ? "disabled" : ""}
-          >
-            ${inStock ? "Add to cart" : "Out of stock"}
-          </button>
+          <div class="bcs-card__bottom">
+            <div class="bcs-card__stock-section" data-bcs-stock data-bcs-sku="${hit.sku || ""}" data-bcs-handle="${hit.handle || ""}" data-bcs-available="${inStock ? "true" : "false"}" data-bcs-shopify-qty="${hit.inventory_quantity != null ? hit.inventory_quantity : ""}" data-bcs-variant-id="${hit.variants && hit.variants[0] && hit.variants[0].id ? hit.variants[0].id : hit.objectID}">
+              <div class="bcs-card__stock bcs-card__stock--green" data-bcs-pickup-row style="display:none">
+                <span class="bcs-card__dot" data-bcs-pickup-dot></span>
+                <span class="bcs-card__stock-label" data-bcs-pickup-label>${pickupLabel}</span>
+                <strong class="bcs-card__stock-qty" data-bcs-pickup-qty></strong>
+              </div>
+              <div class="bcs-card__stock bcs-card__stock--green" data-bcs-ship-row>
+                <span class="bcs-card__dot" data-bcs-ship-dot></span>
+                <span class="bcs-card__stock-label">Ready to ship:</span>
+                <strong class="bcs-card__stock-qty" data-bcs-ship-qty></strong>
+              </div>
+            </div>
+
+            <div class="bcs-card__footer">
+              ${isRestricted
+                ? html`<div class="bcs-card__restricted-notice">
+                    <span class="bcs-card__restricted-notice-icon">⊘</span>
+                    <span>Account approval required to view pricing and purchase this product</span>
+                  </div>`
+                : html`
+                  <div class="bcs-qty" data-id="${hit.objectID}">
+                    <button type="button" data-bcs-qty-delta="-1" aria-label="Decrease quantity">${minusSign}</button>
+                    <span class="bcs-qty__value" aria-hidden="true">1</span>
+                    <input type="hidden" value="1" class="bcs-qty__input" />
+                    <button type="button" data-bcs-qty-delta="1" aria-label="Increase quantity">${plusSign}</button>
+                  </div>
+                  <div class="bcs-card__price" data-bcs-unit-price="${price}" data-bcs-compare-price="${comparePrice}">
+                    ${hasDiscount
+                      ? html`<span class="bcs-card__compare-price" data-bcs-compare-display>$${comparePrice.toFixed(2)}</span> `
+                      : ""
+                    }
+                    <span class="bcs-card__price-value" data-bcs-price-display>${priceStr}</span>
+                  </div>
+                `
+              }
+            </div>
+
+            ${isRestricted
+              ? html`<a href="${BCS_REQUEST_ACCESS_URL}" class="bcs-atc bcs-atc--request">Request Access</a>`
+              : html`<button type="button" class="bcs-atc" data-variant-id="${hit.objectID}" data-bcs-add-to-cart>Add to cart</button>`
+            }
+          </div>
         </div>
       `;
     }
   );
 
+  // ---------------------------------------------------------------
+  // 2. Facet widget options
+  // ---------------------------------------------------------------
   algoliaShopify.hooks.registerHook(
     "beforeInstantSearchFacetParamsOptions",
     function (params, facet) {
+      if (facet.name === "inventory_available") {
+        params.showMore = false;
+        params.transformItems = function (items) {
+          return items
+            .filter(function (item) { return item.value !== "false"; })
+            .map(function (item) {
+              return item.value === "true"
+                ? Object.assign({}, item, { label: "In Stock" })
+                : item;
+            });
+        };
+      }
+
       if (facet.name === "vendor") {
         params.searchable = true;
         params.searchablePlaceholder = "Search brands...";
@@ -108,7 +174,8 @@ document.addEventListener("algolia.hooks.initialize", function () {
         params.showMore = true;
         params.showMoreLimit = 30;
       }
-      if (!params.showMore) {
+      // Enable show more on all facets so multi-select is usable (except ones we explicitly disabled)
+      if (!params.showMore && params.showMore !== false) {
         params.limit = 10;
         params.showMore = true;
         params.showMoreLimit = 50;
@@ -117,6 +184,120 @@ document.addEventListener("algolia.hooks.initialize", function () {
     }
   );
 
+  // ---------------------------------------------------------------
+  // Autocomplete / Autosuggest product template
+  // ---------------------------------------------------------------
+  algoliaShopify.hooks.registerHook(
+    "beforeAutocompleteProductTemplate",
+    function (_defaultTemplate, params) {
+      var hit = params.item;
+      var html = params.html;
+
+      var image = hit.image || hit.product_image || "";
+      if (image && image.indexOf("//") === 0) image = "https:" + image;
+
+      var price = parseFloat(hit.price) || 0;
+      var comparePrice = parseFloat(hit.compare_at_price) || 0;
+      var priceStr = "$" + price.toFixed(2);
+      var hasDiscount = comparePrice > 0 && comparePrice > price;
+
+      var url = hit.handle ? "/products/" + hit.handle : "#";
+      var shortDesc = (hit.meta && hit.meta.custom && hit.meta.custom["short-desc"]) || buildDisplayTitle(hit);
+      var supplierPart = (hit.meta && hit.meta.custom && hit.meta.custom["supplier-part-number"]) || hit.sku || "";
+      var minusSign = "-";
+      var plusSign = "+";
+
+      // Stock status
+      var inStock = Boolean(hit.can_order || hit.inventory_available);
+
+      // Product label badge (e.g. "Top Seller") from named_tags.label
+      var _rawLabel = hit.named_tags && hit.named_tags.label;
+      var labelBadge = Array.isArray(_rawLabel) ? (_rawLabel[0] || "") : (_rawLabel || "");
+
+      // Read branch city from sessionStorage for pickup label
+      var branchCity = "";
+      try {
+        var stored = sessionStorage.getItem("branchLocationInformation");
+        if (stored) {
+          var parsed = JSON.parse(stored);
+          if (parsed) branchCity = parsed.city || parsed.name || "";
+        }
+      } catch (e) { /* ignore */ }
+      var pickupLabel = branchCity ? "Pickup in " + branchCity : "Pickup";
+
+      var isRestricted = bcsIsRestricted(hit);
+      var displayBadge = isRestricted ? "Restricted Product" : labelBadge;
+      var badgeClass = isRestricted ? "bcs-card__label-badge bcs-card__label-badge--restricted" : "bcs-card__label-badge";
+
+      return html`
+        <div class="${isRestricted ? "bcs-card bcs-card--restricted" : "bcs-card"}">
+          ${displayBadge ? html`<span class="${badgeClass}">${displayBadge}</span>` : ""}
+          <a href="${url}" class="bcs-card__img-wrap">
+            ${image
+              ? html`<img src="${image}" alt="${shortDesc || ""}" loading="lazy" />`
+              : html`<div class="bcs-card__no-img" aria-hidden="true"></div>`
+            }
+          </a>
+
+          <div class="bcs-card__info">
+            <h3 class="bcs-card__title">
+              <a href="${url}">${shortDesc || "Untitled"}</a>
+            </h3>
+            ${hit.vendor ? html`<p class="bcs-card__meta bcs-card__meta--brand">Brand: ${hit.vendor}</p>` : ""}
+            ${supplierPart ? html`<p class="bcs-card__meta bcs-card__meta--sku"><strong>SKU:</strong> ${supplierPart}</p>` : ""}
+          </div>
+
+          <div class="bcs-card__bottom">
+            <div class="bcs-card__stock-section" data-bcs-stock data-bcs-sku="${hit.sku || ""}" data-bcs-handle="${hit.handle || ""}" data-bcs-available="${inStock ? "true" : "false"}" data-bcs-shopify-qty="${hit.inventory_quantity != null ? hit.inventory_quantity : ""}" data-bcs-variant-id="${hit.variants && hit.variants[0] && hit.variants[0].id ? hit.variants[0].id : hit.objectID}">
+              <div class="bcs-card__stock bcs-card__stock--green" data-bcs-pickup-row style="display:none">
+                <span class="bcs-card__dot" data-bcs-pickup-dot></span>
+                <span class="bcs-card__stock-label" data-bcs-pickup-label>${pickupLabel}</span>
+                <strong class="bcs-card__stock-qty" data-bcs-pickup-qty></strong>
+              </div>
+              <div class="bcs-card__stock bcs-card__stock--green" data-bcs-ship-row>
+                <span class="bcs-card__dot" data-bcs-ship-dot></span>
+                <span class="bcs-card__stock-label">Ready to ship:</span>
+                <strong class="bcs-card__stock-qty" data-bcs-ship-qty></strong>
+              </div>
+            </div>
+
+            <div class="bcs-card__footer">
+              ${isRestricted
+                ? html`<div class="bcs-card__restricted-notice">
+                    <span class="bcs-card__restricted-notice-icon">⊘</span>
+                    <span>Account approval required to view pricing and purchase this product</span>
+                  </div>`
+                : html`
+                  <div class="bcs-qty" data-id="${hit.objectID}">
+                    <button type="button" data-bcs-qty-delta="-1" aria-label="Decrease quantity">${minusSign}</button>
+                    <span class="bcs-qty__value" aria-hidden="true">1</span>
+                    <input type="hidden" value="1" class="bcs-qty__input" />
+                    <button type="button" data-bcs-qty-delta="1" aria-label="Increase quantity">${plusSign}</button>
+                  </div>
+                  <div class="bcs-card__price" data-bcs-unit-price="${price}" data-bcs-compare-price="${comparePrice}">
+                    ${hasDiscount
+                      ? html`<span class="bcs-card__compare-price" data-bcs-compare-display>$${comparePrice.toFixed(2)}</span> `
+                      : ""
+                    }
+                    <span class="bcs-card__price-value" data-bcs-price-display>${priceStr}</span><span class="bcs-card__price-each"> each</span>
+                  </div>
+                `
+              }
+            </div>
+
+            ${isRestricted
+              ? html`<a href="${BCS_REQUEST_ACCESS_URL}" class="bcs-atc bcs-atc--request">Request Access</a>`
+              : html`<div class="bcs-atc" role="button" tabindex="0" data-variant-id="${hit.objectID}" data-bcs-add-to-cart>Add to cart</div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+  );
+
+  // ---------------------------------------------------------------
+  // 4. Hits per page
+  // ---------------------------------------------------------------
   algoliaShopify.hooks.registerHook(
     "beforeInstantSearchOptions",
     function (options) {
@@ -124,10 +305,222 @@ document.addEventListener("algolia.hooks.initialize", function () {
       return options;
     }
   );
+
+  // 5. Stats template — strip "in X.XXXs" at the template level
+  //    so Preact manages the DOM and updates properly on filter changes
+  // ---------------------------------------------------------------
+  algoliaShopify.hooks.registerHook(
+    "beforeInstantSearchStatsTemplate",
+    function (_defaultTemplate, data) {
+      var first = (data.page * data.hitsPerPage) + 1;
+      var last = Math.min(first + data.hitsPerPage - 1, data.nbHits);
+      return first + " - " + last + " out of " + data.nbHits.toLocaleString() + " results found";
+    }
+  );
+
+  // 6. Autocomplete: hits per page + Query Suggestions via built-in factory
+  // ---------------------------------------------------------------
+  algoliaShopify.hooks.registerHook(
+    "beforeAutocompleteOptions",
+    function (options) {
+      if (options.hitsPerPage !== undefined) options.hitsPerPage = 6;
+      if (options.nbProducts !== undefined) options.nbProducts = 6;
+
+      if (!options.plugins) options.plugins = [];
+
+      var searchClient = window.algoliaShopify.searchClient;
+      var externals = window.algoliaShopify.externals || {};
+      var createQuerySuggestionsPlugin = externals.createQuerySuggestionsPlugin;
+
+      if (searchClient && createQuerySuggestionsPlugin) {
+        var qsPlugin = createQuerySuggestionsPlugin({
+          searchClient: searchClient,
+          indexName: "bcs_staging_products_query_suggestions",
+          getSearchParams: function () {
+            return { hitsPerPage: 8 };
+          },
+          transformSource: function (params) {
+            var source = params.source;
+            return Object.assign({}, source, {
+              sourceId: "querySuggestions",
+              onSelect: function (p) {
+                var q = p.item.query || "";
+                if (q) window.location.href = "/search?q=" + encodeURIComponent(q);
+              },
+              templates: Object.assign({}, source.templates, {
+                header: function (p) {
+                  return p.html`<div class="aa-SourceHeader bcs-suggestions__header-wrap">
+                    <span class="aa-SourceHeaderTitle">Popular Suggestions</span>
+                    <span class="aa-SourceHeaderLine"></span>
+                  </div>`;
+                },
+                item: function (p) {
+                  var raw = p.item.query || "";
+                  var text = raw.charAt(0).toUpperCase() + raw.slice(1);
+                  var query = (p.state && p.state.query) || "";
+                  var before = text, match = "", after = "";
+                  if (query) {
+                    var idx = text.toLowerCase().indexOf(query.toLowerCase());
+                    if (idx !== -1) {
+                      before = text.slice(0, idx);
+                      match = text.slice(idx, idx + query.length);
+                      after = text.slice(idx + query.length);
+                    }
+                  }
+                  return p.html`<div class="bcs-suggestions__item">
+                    <svg class="bcs-suggestions__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <span class="bcs-suggestions__text">${before}${match && p.html`<strong>${match}</strong>`}${after}</span>
+                  </div>`;
+                },
+                noResults: function () { return ""; }
+              })
+            });
+          }
+        });
+        options.plugins.push(qsPlugin);
+        console.log("[BCS] Query Suggestions plugin added via createQuerySuggestionsPlugin");
+      } else {
+        console.warn("[BCS] createQuerySuggestionsPlugin not available:", Object.keys(externals));
+      }
+
+      return options;
+    }
+  );
+
+  // ---------------------------------------------------------------
+  // 7. Autocomplete panel layout — suggestions in left, products in right
+  // ---------------------------------------------------------------
+  algoliaShopify.hooks.registerHook(
+    "beforeAutocompleteMainTemplate",
+    function (_defaultTemplate, templateOptions, elements) {
+      var html = templateOptions.html;
+      console.log("[BCS] beforeAutocompleteMainTemplate elements:", Object.keys(elements || {}));
+
+      return html`
+        <div class="aa-PanelLayout aa-Panel--scrollable">
+          <div class="aa-PanelSections">
+            <div class="aa-PanelSection--left">
+              ${elements.querySuggestions}
+              ${elements.collections}
+            </div>
+            <div class="aa-PanelSection--right">
+              ${elements.products}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  );
 });
 
-// Delegated click handlers (inline onclick is stripped by Algolia's html``)
+// =================================================================
+// Keep autocomplete panel anchored to search bar on scroll
+// =================================================================
+(function () {
+  var PANEL_WIDTH = 1020;
+
+  function repositionPanel() {
+    var panel = document.querySelector(".aa-Panel");
+    var input = document.querySelector(".aa-Input");
+    if (!panel || !input) return;
+
+    // In Algolia detached mode (mobile), the panel lives inside
+    // .aa-DetachedContainer which is a fixed full-screen overlay.
+    // Let it flow naturally — skip repositioning entirely.
+    if (panel.closest(".aa-DetachedContainer")) return;
+
+    // The panel uses position:fixed so top/left are viewport-relative,
+    // matching getBoundingClientRect() values exactly.
+    var rect = input.getBoundingClientRect();
+    var inputCenterX = rect.left + rect.width / 2;
+
+    // Clamp so the panel doesn't overflow the viewport edges.
+    var halfPanel = PANEL_WIDTH / 2;
+    var viewportWidth = window.innerWidth;
+    var left = inputCenterX - halfPanel;
+    if (left < 8) left = 8;
+    if (left + PANEL_WIDTH > viewportWidth - 8) left = viewportWidth - PANEL_WIDTH - 8;
+
+    panel.style.top = rect.bottom + "px";
+    panel.style.left = left + "px";
+  }
+
+  window.addEventListener("scroll", repositionPanel, { passive: true });
+  window.addEventListener("resize", repositionPanel, { passive: true });
+
+  // Also reposition whenever the panel first appears in the DOM.
+  new MutationObserver(function (mutations) {
+    mutations.forEach(function (m) {
+      m.addedNodes.forEach(function (node) {
+        if (node.nodeType === 1 && (node.classList.contains("aa-Panel") || node.querySelector(".aa-Panel"))) {
+          repositionPanel();
+        }
+      });
+    });
+  }).observe(document.body, { childList: true, subtree: false });
+})();
+
+// =================================================================
+// Prevent autocomplete panel from closing when interacting with qty/atc inside it
+// =================================================================
+(function () {
+  function patchPanelButtons() {
+    var panel = document.querySelector(".aa-Panel");
+    if (!panel) return;
+
+    panel.querySelectorAll("[data-bcs-qty-delta]").forEach(function (btn) {
+      if (btn._bcsPatched) return;
+      btn._bcsPatched = true;
+      btn.addEventListener("mousedown", function (e) { e.preventDefault(); e.stopPropagation(); });
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var delta = parseInt(btn.getAttribute("data-bcs-qty-delta"), 10) || 0;
+        var qtyWrap = btn.closest(".bcs-qty");
+        if (!qtyWrap) return;
+        var input = qtyWrap.querySelector(".bcs-qty__input");
+        var display = qtyWrap.querySelector(".bcs-qty__value");
+        var val = Math.max(1, (parseInt(input.value, 10) || 1) + delta);
+        input.value = val;
+        if (display) display.textContent = String(val);
+        var card = btn.closest(".bcs-card");
+        if (card) {
+          var priceWrap = card.querySelector("[data-bcs-unit-price]");
+          if (priceWrap) {
+            var unitPrice = parseFloat(priceWrap.getAttribute("data-bcs-unit-price")) || 0;
+            var comparePrice = parseFloat(priceWrap.getAttribute("data-bcs-compare-price")) || 0;
+            var priceDisplay = priceWrap.querySelector("[data-bcs-price-display]");
+            var compareDisplay = priceWrap.querySelector("[data-bcs-compare-display]");
+            if (priceDisplay) priceDisplay.textContent = "$" + (unitPrice * val).toFixed(2);
+            if (compareDisplay && comparePrice > 0) compareDisplay.textContent = "$" + (comparePrice * val).toFixed(2);
+          }
+        }
+      });
+    });
+
+    panel.querySelectorAll(".bcs-atc").forEach(function (btn) {
+      if (btn._bcsPatched) return;
+      btn._bcsPatched = true;
+      btn.addEventListener("mousedown", function (e) { e.preventDefault(); e.stopPropagation(); });
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        bcsAddToCart(btn);
+      });
+    });
+  }
+
+  new MutationObserver(function () {
+    if (document.querySelector(".aa-Panel")) patchPanelButtons();
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+
+// =================================================================
+// Delegated event handlers (inline onclick is stripped by Algolia's html``)
+// =================================================================
 document.addEventListener("click", function (e) {
+  // Qty +/- buttons
   var qtyBtn = e.target.closest("[data-bcs-qty-delta]");
   if (qtyBtn) {
     var delta = parseInt(qtyBtn.getAttribute("data-bcs-qty-delta"), 10) || 0;
@@ -139,6 +532,7 @@ document.addEventListener("click", function (e) {
       input.value = val;
       if (display) display.textContent = String(val);
 
+      // Update price display
       var card = qtyBtn.closest(".bcs-card");
       if (card) {
         var priceWrap = card.querySelector("[data-bcs-unit-price]");
@@ -155,6 +549,7 @@ document.addEventListener("click", function (e) {
     return;
   }
 
+  // Add to cart button
   var atcBtn = e.target.closest("[data-bcs-add-to-cart]");
   if (atcBtn) {
     bcsAddToCart(atcBtn);
@@ -182,7 +577,8 @@ function bcsAddToCart(btn) {
     })
     .then(function () {
       btn.textContent = "Added!";
-      setTimeout(function () { btn.textContent = "Add to cart"; btn.disabled = false; }, 1500);
+      btn.style.backgroundColor = "#168935";
+      setTimeout(function () { btn.textContent = "Add to cart"; btn.style.backgroundColor = ""; btn.disabled = false; }, 1500);
       document.dispatchEvent(new CustomEvent("cart:refresh"));
       document.dispatchEvent(new CustomEvent("dispatch:cart-drawer:refresh"));
       fetch("/cart.js").then(function (r) { return r.json(); }).then(function (cart) {
@@ -317,176 +713,1203 @@ function extractQtyFromTaggedData(source, keyPattern) {
   return "";
 }
 
-// ERP Inventory — fetches per-location stock from ERP API, updates card display
+// =================================================================
+// Shopify Inventory for Algolia product cards
+// Fetches per-location inventory via Shopify Storefront API and updates
+// card stock display. No ERP or Firebase dependency — works for all
+// cards that carry data-bcs-stock + data-bcs-sku + data-bcs-variant-id.
+// =================================================================
 (function () {
-  var ERP_BASE = "https://api.mw.building-controls.com/";
-  var ERP_ENDPOINT = ERP_BASE + "inventory-lookup";
+  console.log("[BCS-Inv] IIFE starting");
+  console.info("[BCS-Inv] Inventory hook loaded");
+  var STOREFRONT_ENDPOINT = "https://7rn2gx-vx.myshopify.com/api/2024-10/graphql.json";
+  var STOREFRONT_TOKEN = "9749ee2a87028098fc8c6a0b3ae94326";
+  console.info("[BCS-Inv] Shopify Storefront endpoint:", STOREFRONT_ENDPOINT);
+
+  // Promise cache for Storefront fetches: key is "{handle}::{sku}".
+  var _storefrontCache = {};
+
+  function normalizeText(value) {
+    return String(value || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+  }
+
   function getBranchInfo() {
     try {
       var stored = sessionStorage.getItem("branchLocationInformation");
       if (!stored) return null;
       var parsed = JSON.parse(stored);
-      if (parsed && parsed.id) return parsed;
+      if (!parsed) return null;
+      // city or name is the only field we need to match Shopify location names.
+      // id is a Firebase artifact — don't gate on it.
+      if (!parsed.city && !parsed.name && !parsed.id && !parsed.ID && !parsed.locationId && !parsed.branchId && !parsed.branch_id) {
+        return null;
+      }
+      var id = parsed.id || parsed.ID || parsed.locationId || parsed.shopifyId || parsed.branchId || parsed.branch_id || parsed.shopify;
+      if (id !== null && id !== undefined && String(id).trim() !== "") parsed.id = String(id).trim();
+      return parsed;
     } catch (e) { /* ignore */ }
     return null;
   }
 
-  function fetchErpInventory(sku, branchId) {
-    return fetch(ERP_ENDPOINT, {
-      method: "POST",
-      headers: { "Accept": "application/json", "Content-Type": "application/json" },
-      body: JSON.stringify({ sku: sku, quantity: 1, branchLocations: [branchId] })
-    })
-      .then(function (r) { return r.json(); });
+  // When no branch is stored, try to recover a matchable city from the zip
+  // lookup data that zipcodes.js always writes to sessionStorage.locationInformation.
+  // The branchName field there is Firebase's branch_name which mirrors Shopify
+  // location names (e.g. "Hartford"). Returns null when nothing is usable.
+  function getZipFallbackCity() {
+    try {
+      var raw = sessionStorage.getItem("locationInformation");
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data) return null;
+      // ZipCodeQueryResponse serialises branch_name as branchName
+      var city = data.branchName || data.branch_name || "";
+      return city.trim() || null;
+    } catch (e) { /* ignore */ }
+    return null;
   }
 
-  function updateCard(stockSection, branchCity, response) {
-    var branchQty = 0;
-    var totalAvailable = response.totalAvailable || 0;
-
-    if (response.locations && response.locations.length > 0) {
-      branchQty = response.locations[0].availableQuantity || 0;
+  // Fetch storeAvailability for a product by handle via Storefront API.
+  // Selects the variant by SKU so pickup reflects the exact card SKU.
+  // Returns array of { locationId, locationName, quantityAvailable }.
+  function fetchShopifyLocationInventory(handle, sku) {
+    var normalizedSku = normalizeText(sku || "");
+    var cacheKey = String(handle) + "::" + normalizedSku;
+    if (!_storefrontCache[cacheKey]) {
+      var query = '{ product(handle: "' + handle + '") { variants(first: 100) { nodes { sku storeAvailability(first: 50) { nodes { location { id name } quantityAvailable } } } } } }';
+      _storefrontCache[cacheKey] = fetch(STOREFRONT_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Shopify-Storefront-Access-Token": STOREFRONT_TOKEN
+        },
+        body: JSON.stringify({ query: query })
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          if (data && Array.isArray(data.errors) && data.errors.length) {
+            console.error("[BCS-Inv] Storefront GraphQL errors for", handle, data.errors);
+            return null;
+          }
+          var variants = data && data.data && data.data.product && data.data.product.variants && data.data.product.variants.nodes;
+          if (!Array.isArray(variants)) variants = [];
+          var variant = null;
+          if (normalizedSku) {
+            for (var i = 0; i < variants.length; i++) {
+              var v = variants[i];
+              if (normalizeText(v && v.sku) === normalizedSku) {
+                variant = v;
+                break;
+              }
+            }
+          }
+          if (!variant) variant = variants[0] || null;
+          var nodes = (variant && variant.storeAvailability && variant.storeAvailability.nodes) || [];
+          console.log("[BCS-Inv] RAW storeAvailability for", handle, "sku:", sku || "(none)", "variantSku:", variant && variant.sku ? variant.sku : "(none)", "nodes:", nodes.length, nodes.map(function (n) { return (n.location && n.location.name ? n.location.name : "") + ":" + n.quantityAvailable; }));
+          return nodes.map(function (n) {
+            return {
+              locationId: (n.location && n.location.id) || "",
+              locationName: (n.location && n.location.name) || "",
+              quantityAvailable: n.quantityAvailable || 0
+            };
+          });
+        })
+        .catch(function (err) {
+          console.error("[BCS-Inv] Storefront API error for handle", handle, err);
+          delete _storefrontCache[cacheKey];
+          return null;
+        });
     }
-    var shipQty = Math.max(0, totalAvailable - branchQty);
+    return _storefrontCache[cacheKey];
+  }
 
-    var pickupLabel = stockSection.querySelector("[data-bcs-pickup-label]");
-    var pickupQtyEl = stockSection.querySelector("[data-bcs-pickup-qty]");
-    var pickupDot = stockSection.querySelector("[data-bcs-pickup-dot]");
-    if (pickupLabel) pickupLabel.textContent = "Pickup in " + branchCity + ":";
-    if (pickupQtyEl) pickupQtyEl.textContent = branchQty.toLocaleString();
-    if (pickupDot) {
-      pickupDot.className = branchQty > 0
-        ? "bcs-card__dot"
-        : "bcs-card__dot bcs-card__dot--gray";
+  // Get pickup qty by matching branch city against Shopify location names.
+  // We intentionally do not trust external branch IDs here, because those IDs
+  // are not guaranteed to map 1:1 with Shopify Location IDs.
+  function getPickupQty(nodes, branchCity) {
+    if (!nodes || nodes.length === 0) return 0;
+    var target = normalizeText(branchCity);
+    var partialMatchQty = null;
+
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i] || {};
+      var nodeQty = Number(node.quantityAvailable || 0);
+      if (Number.isNaN(nodeQty) || nodeQty < 0) nodeQty = 0;
+
+      var nodeName = normalizeText(node.locationName);
+      if (target && nodeName === target) {
+        return nodeQty;
+      }
+      if (target && nodeName && (nodeName.indexOf(target) !== -1 || target.indexOf(nodeName) !== -1)) {
+        if (partialMatchQty === null) partialMatchQty = nodeQty;
+      }
     }
 
+    if (partialMatchQty !== null) return partialMatchQty;
+    return 0;
+  }
+
+  function getShopifyQty(stockSection) {
+    var raw = stockSection.getAttribute("data-bcs-shopify-qty");
+    if (raw === null || raw === undefined || raw === "") return 0;
+    var qty = Number(String(raw).replace(/,/g, ""));
+    return Number.isNaN(qty) ? 0 : qty;
+  }
+
+  // Shows ship row immediately from indexed qty + pickup row as loading.
+  function showBranchImmediate(stockSection, branchCity) {
+    var shopifyQty = getShopifyQty(stockSection);
+
+    var shipRow = stockSection.querySelector("[data-bcs-ship-row]");
+    if (shipRow) {
+      shipRow.style.display = "";
+      shipRow.className = "bcs-card__stock " + (shopifyQty > 0 ? "bcs-card__stock--green" : "bcs-card__stock--gray");
+    }
+    var shipLabel = shipRow ? shipRow.querySelector(".bcs-card__stock-label") : null;
     var shipQtyEl = stockSection.querySelector("[data-bcs-ship-qty]");
-    var shipDot = stockSection.querySelector("[data-bcs-ship-dot]");
-    if (shipQtyEl) shipQtyEl.textContent = shipQty.toLocaleString();
-    if (shipDot) {
-      shipDot.className = shipQty > 0
-        ? "bcs-card__dot"
-        : "bcs-card__dot bcs-card__dot--gray";
+    if (shopifyQty > 0) {
+      if (shipLabel) shipLabel.textContent = "Ready to ship:";
+      if (shipQtyEl) shipQtyEl.textContent = shopifyQty.toLocaleString();
+    } else {
+      if (shipLabel) shipLabel.textContent = "Available to Order";
+      if (shipQtyEl) shipQtyEl.textContent = "";
     }
 
-    stockSection.setAttribute("data-bcs-fetched", "true");
+    var pickupRow = stockSection.querySelector("[data-bcs-pickup-row]");
+    if (pickupRow) {
+      pickupRow.style.display = "";
+      pickupRow.className = "bcs-card__stock bcs-card__stock--green";
+    }
+    var pickupLabelEl = stockSection.querySelector("[data-bcs-pickup-label]");
+    var pickupQtyEl = stockSection.querySelector("[data-bcs-pickup-qty]");
+    if (pickupLabelEl) pickupLabelEl.textContent = "Pickup in " + branchCity + ":";
+    if (pickupQtyEl) pickupQtyEl.textContent = "...";
+
+    var card = stockSection.closest(".bcs-card");
+    var atcBtn = card ? card.querySelector("[data-bcs-add-to-cart]") : null;
+    if (atcBtn) {
+      atcBtn.disabled = false;
+      atcBtn.textContent = "Add to cart";
+    }
+  }
+
+  // Called after Storefront API resolves — updates only the pickup row.
+  // Ship row keeps the indexed total from showBranchImmediate.
+  function updatePickupRow(stockSection, pickupQty, pickupCity) {
+    var pickupRow = stockSection.querySelector("[data-bcs-pickup-row]");
+    if (pickupRow) {
+      pickupRow.className = "bcs-card__stock " + (pickupQty > 0 ? "bcs-card__stock--green" : "bcs-card__stock--gray");
+    }
+    var pickupLabelEl = stockSection.querySelector("[data-bcs-pickup-label]");
+    if (pickupLabelEl && pickupCity) pickupLabelEl.textContent = "Pickup in " + pickupCity + ":";
+    var pickupQtyEl = stockSection.querySelector("[data-bcs-pickup-qty]");
+    if (pickupQtyEl) pickupQtyEl.textContent = pickupQty.toLocaleString();
+
+    stockSection.setAttribute("data-bcs-inv-fetched", "true");
+  }
+
+  function showNoBranchInventory(stockSection) {
+    var qty = getShopifyQty(stockSection);
+
+    var pickupRow = stockSection.querySelector("[data-bcs-pickup-row]");
+    if (pickupRow) pickupRow.style.display = "none";
+
+    var shipRow = stockSection.querySelector("[data-bcs-ship-row]");
+    if (shipRow) {
+      shipRow.style.display = "";
+      shipRow.className = "bcs-card__stock " + (qty > 0 ? "bcs-card__stock--green" : "bcs-card__stock--gray");
+    }
+
+    var shipLabel = shipRow ? shipRow.querySelector(".bcs-card__stock-label") : null;
+    var shipQtyEl = stockSection.querySelector("[data-bcs-ship-qty]");
+
+    if (qty > 0) {
+      if (shipLabel) shipLabel.textContent = "Ready to ship:";
+      if (shipQtyEl) shipQtyEl.textContent = qty.toLocaleString();
+    } else {
+      if (shipLabel) shipLabel.textContent = "Available to Order";
+      if (shipQtyEl) shipQtyEl.textContent = "";
+    }
+
+    var card = stockSection.closest(".bcs-card");
+    var atcBtn = card ? card.querySelector("[data-bcs-add-to-cart]") : null;
+    if (atcBtn) {
+      atcBtn.disabled = false;
+      atcBtn.textContent = "Add to cart";
+    }
+
+    stockSection.setAttribute("data-bcs-inv-fetched", "true");
   }
 
   function processCards() {
     var branch = getBranchInfo();
+    var cards = document.querySelectorAll("[data-bcs-stock][data-bcs-sku]:not([data-bcs-inv-fetched])");
+    console.log("[BCS-Inv] processCards: found", cards.length, "cards, branch:", branch ? (branch.city || branch.name) : "none");
+    if (cards.length === 0) return;
+
+    // No branch in sessionStorage — try zip-fallback city before giving up
     if (!branch) {
-      console.log("[BCS-ERP] No branch in sessionStorage, skipping");
-      return;
+      var fallbackCity = getZipFallbackCity();
+      if (fallbackCity) {
+        console.log("[BCS-Inv] No branch selected, using zip fallback city:", fallbackCity, "for", cards.length, "cards");
+        branch = { city: fallbackCity, name: fallbackCity };
+      } else {
+        console.log("[BCS-Inv] No branch selected — using indexed qty for", cards.length, "cards");
+        cards.forEach(function (stockSection) {
+          showNoBranchInventory(stockSection);
+        });
+        return;
+      }
     }
 
     var branchCity = branch.city || branch.name || "";
-    var branchId = branch.id;
-    var cards = document.querySelectorAll("[data-bcs-stock][data-bcs-sku]:not([data-bcs-fetched])");
-    console.log("[BCS-ERP] Processing", cards.length, "cards, branch:", branchCity, "id:", branchId);
+    console.log("[BCS-Inv] Processing", cards.length, "cards, branch:", branchCity);
 
     cards.forEach(function (stockSection) {
-      var sku = stockSection.getAttribute("data-bcs-sku");
-      if (!sku) return;
+      var sku = stockSection.getAttribute("data-bcs-sku") || "";
+      var handle = stockSection.getAttribute("data-bcs-handle") || "";
+      if (!sku && !handle) {
+        showNoBranchInventory(stockSection);
+        return;
+      }
 
-      // Prevent duplicate fetches
-      stockSection.setAttribute("data-bcs-fetched", "pending");
+      stockSection.setAttribute("data-bcs-inv-fetched", "pending");
 
-      var pickupLabel = stockSection.querySelector("[data-bcs-pickup-label]");
-      if (pickupLabel) pickupLabel.textContent = "Pickup in " + branchCity + ":";
-      var pickupQtyEl = stockSection.querySelector("[data-bcs-pickup-qty]");
-      if (pickupQtyEl) pickupQtyEl.textContent = "...";
-      var shipQtyEl = stockSection.querySelector("[data-bcs-ship-qty]");
-      if (shipQtyEl) shipQtyEl.textContent = "...";
+      // Immediately show indexed ship qty + pickup loading state
+      showBranchImmediate(stockSection, branchCity);
 
-      fetchErpInventory(sku, branchId)
-        .then(function (response) {
-          console.log("[BCS-ERP]", sku, response);
-          updateCard(stockSection, branchCity, response);
+      if (!handle) {
+        // Without a handle, we cannot request Storefront location inventory.
+        // Avoid Admin fallback for Algolia cards to prevent branch-ID mismatches.
+        showNoBranchInventory(stockSection);
+        return;
+      }
+
+      fetchShopifyLocationInventory(handle, sku)
+        .then(function (nodes) {
+          if (!nodes) {
+            // Keep UI stable on failure; do not use Admin fallback here.
+            showNoBranchInventory(stockSection);
+            return;
+          }
+          var pickupQty = getPickupQty(nodes, branchCity);
+          console.log("[BCS-Inv] handle:", handle, "sku:", sku, "source:storefront", "branchCity:", branchCity, "pickupQty:", pickupQty);
+          updatePickupRow(stockSection, pickupQty, branchCity);
         })
         .catch(function (err) {
-          console.error("[BCS-ERP] Error for", sku, err);
-          stockSection.removeAttribute("data-bcs-fetched");
+          console.error("[BCS-Inv] Unexpected error for handle", handle, err);
+          stockSection.removeAttribute("data-bcs-inv-fetched");
         });
     });
   }
 
-  // Re-fetch on Algolia re-renders (search/pagination changes)
+  // Re-fetch on Algolia re-renders (search/pagination/autocomplete changes)
   var _debounceTimer = null;
   var observer = new MutationObserver(function () {
     clearTimeout(_debounceTimer);
     _debounceTimer = setTimeout(function () {
-      var unfetched = document.querySelectorAll("[data-bcs-stock][data-bcs-sku]:not([data-bcs-fetched])");
+      // Autocomplete reuses DOM elements between renders — always reset so fresh qty is applied
+      document.querySelectorAll(".aa-Panel [data-bcs-stock]").forEach(function (el) {
+        el.removeAttribute("data-bcs-inv-fetched");
+      });
+      var unfetched = document.querySelectorAll("[data-bcs-stock][data-bcs-sku]:not([data-bcs-inv-fetched])");
       if (unfetched.length > 0) {
         processCards();
       }
-    }, 300);
+      // Stats text cleanup is handled by the beforeInstantSearchStatsTemplate hook.
+      // Do NOT modify .ais-Stats textContent here — it breaks Preact's
+      // virtual DOM reconciliation, causing stale stats on filter changes.
+    }, 100);
   });
 
   function startObserver() {
-    var target = document.querySelector("#algolia-hits, .ais-hits, .ais-InfiniteHits, body");
+    var target = document.body;
     if (target) {
       observer.observe(target, { childList: true, subtree: true });
-      console.log("[BCS-ERP] Observer attached to", target.tagName + (target.id ? "#" + target.id : ""));
+      console.log("[BCS-Inv] Observer attached to document.body");
     }
     processCards();
   }
 
+  // When branch changes, reset all cards and re-fetch with new branch.
+  function onBranchChange() {
+    _storefrontCache = {};
+    var branch = getBranchInfo();
+    var branchCity = branch ? (branch.city || branch.name || "") : "";
+    var pickupLabelText = branchCity ? "Pickup in " + branchCity : "Pickup";
+
+    // Reset all fetched cards
+    var fetched = document.querySelectorAll("[data-bcs-stock][data-bcs-inv-fetched]");
+    fetched.forEach(function (el) {
+      el.removeAttribute("data-bcs-inv-fetched");
+    });
+
+    // Update pickup labels on all visible cards
+    var labels = document.querySelectorAll("[data-bcs-pickup-label]");
+    labels.forEach(function (el) {
+      el.textContent = pickupLabelText;
+    });
+
+    // Re-process cards
+    processCards();
+  }
+
+  // Intercept sessionStorage to detect branch changes in same tab
+  var _origSetItem = sessionStorage.setItem.bind(sessionStorage);
+  sessionStorage.setItem = function (key, value) {
+    _origSetItem(key, value);
+    if (key === "branchLocationInformation") {
+      onBranchChange();
+    }
+  };
+
+  var _origRemoveItem = sessionStorage.removeItem.bind(sessionStorage);
+  sessionStorage.removeItem = function (key) {
+    _origRemoveItem(key);
+    if (key === "branchLocationInformation") {
+      onBranchChange();
+    }
+  };
+
+  window.addEventListener("storage", function (e) {
+    if (e.key === "branchLocationInformation") {
+      onBranchChange();
+    }
+  });
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { setTimeout(startObserver, 1500); });
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(startObserver, 500); });
   } else {
-    setTimeout(startObserver, 1500);
+    setTimeout(startObserver, 500);
   }
 })();
 
-// Facet collapse — CSS hides all containers; JS opens first 4 and adds toggle
+
+// =================================================================
+// Catalog price fetch for logged-in customers
+// When a customer is logged in, Shopify applies their catalog price
+// server-side. We fetch /products/{handle}?view=price-json to get
+// the real price (cents) and update Algolia card displays.
+// =================================================================
 (function () {
-  var EXPAND_COUNT = 4;
-  var done = false;
+  // Only run if a customer is logged in (injected by theme.liquid)
+  if (!window.bcsCustomer) {
+    console.log('[BCS-Price] Guest session — using Algolia indexed prices.');
+    return;
+  }
+
+  console.log('[BCS-Price] Customer logged in:', window.bcsCustomer.email, '— will fetch catalog prices.');
+
+  // Cache: handle -> Promise<{ price, compare }>
+  var _priceCache = {};
+
+  function fetchCatalogPrice(handle) {
+    if (!_priceCache[handle]) {
+      _priceCache[handle] = fetch('/products/' + handle + '?view=price-json')
+        .then(function (r) { return r.text(); })
+        .then(function (text) {
+          var parts = text.trim().split(',');
+          var result = {
+            price: (parseFloat(parts[0]) || 0) / 100,
+            compare: (parseFloat(parts[1]) || 0) / 100
+          };
+          console.log('[BCS-Price] Fetched:', handle, '→ $' + result.price.toFixed(2) + (result.compare > result.price ? ' (compare: $' + result.compare.toFixed(2) + ')' : '') + ' [cached]');
+          return result;
+        })
+        .catch(function (err) {
+          console.warn('[BCS-Price] Failed to fetch price for:', handle, err);
+          return null;
+        });
+    } else {
+      console.log('[BCS-Price] Cache hit:', handle);
+    }
+    return _priceCache[handle];
+  }
+
+  function applyPriceToCard(card, price, compare) {
+    var priceWrap = card.querySelector('[data-bcs-unit-price]');
+    if (!priceWrap) return;
+
+    var oldPrice = parseFloat(priceWrap.getAttribute('data-bcs-unit-price')) || 0;
+    priceWrap.setAttribute('data-bcs-unit-price', price);
+    priceWrap.setAttribute('data-bcs-compare-price', compare);
+
+    var qtyInput = card.querySelector('.bcs-qty__input');
+    var qty = qtyInput ? (parseInt(qtyInput.value, 10) || 1) : 1;
+
+    var priceDisplay = priceWrap.querySelector('[data-bcs-price-display]');
+    if (priceDisplay) priceDisplay.textContent = '$' + (price * qty).toFixed(2);
+
+    var compareDisplay = priceWrap.querySelector('[data-bcs-compare-display]');
+    if (compare > price) {
+      if (compareDisplay) {
+        compareDisplay.textContent = '$' + (compare * qty).toFixed(2);
+        compareDisplay.style.display = '';
+      } else {
+        var span = document.createElement('span');
+        span.className = 'bcs-card__compare-price';
+        span.setAttribute('data-bcs-compare-display', '');
+        span.textContent = '$' + (compare * qty).toFixed(2);
+        priceWrap.insertBefore(span, priceDisplay);
+      }
+    } else if (compareDisplay) {
+      compareDisplay.style.display = 'none';
+    }
+
+    if (oldPrice !== price) {
+      console.log('[BCS-Price] Applied catalog price — was: $' + oldPrice.toFixed(2) + ' → now: $' + price.toFixed(2));
+    } else {
+      console.log('[BCS-Price] Catalog price matches Algolia index ($' + price.toFixed(2) + ') — no change.');
+    }
+  }
+
+  function processCatalogPrices() {
+    // handle lives on the stock-section div; walk up to the card
+    var stockSections = document.querySelectorAll('[data-bcs-stock][data-bcs-handle]');
+    if (stockSections.length === 0) return;
+
+    console.log('[BCS-Price] Processing', stockSections.length, 'card(s)...');
+
+    stockSections.forEach(function (section) {
+      var handle = section.getAttribute('data-bcs-handle');
+      var card = section.closest('.bcs-card');
+      if (!handle || !card || card._bcsPriceFetched) return;
+      card._bcsPriceFetched = true;
+
+      fetchCatalogPrice(handle).then(function (result) {
+        if (!result) return;
+        applyPriceToCard(card, result.price, result.compare);
+      });
+    });
+  }
+
+  // Re-run whenever Algolia re-renders (search/pagination/autocomplete)
+  var _priceDebounce = null;
+  new MutationObserver(function () {
+    clearTimeout(_priceDebounce);
+    _priceDebounce = setTimeout(function () {
+      // Reset flag on autocomplete panel cards (they get recycled between renders)
+      document.querySelectorAll('.aa-Panel .bcs-card').forEach(function (card) {
+        card._bcsPriceFetched = false;
+      });
+      processCatalogPrices();
+    }, 150);
+  }).observe(document.body, { childList: true, subtree: true });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', processCatalogPrices);
+  } else {
+    processCatalogPrices();
+  }
+})();
+
+// =================================================================
+// Collapse facets: CSS hides ALL containers by default.
+// JS marks the first 4 visible panels as "open" so CSS shows them.
+// MutationObserver ensures late-loading facets (e.g. Availability) are caught.
+// =================================================================
+(function () {
+  var EXPAND_COUNT = 5;
 
   function setupFacets() {
     var panels = document.querySelectorAll(
       ".ais-facets > div.ais-facet-dropdown-wrapper:not([hidden])"
     );
-    if (panels.length === 0) return false;
+    if (panels.length === 0) return;
 
     for (var i = 0; i < panels.length; i++) {
       var panel = panels[i];
+      var header = panel.querySelector(".ais-facet--header");
+      var isToggleFacet = !panel.querySelector(".ais-facet-dropdown-container");
 
-      if (i < EXPAND_COUNT) {
+      // Toggle-style facets (e.g. Availability/boolean) have no .ais-facet-dropdown-container.
+      // Always mark them open and let the native checkbox control visibility.
+      if (isToggleFacet) {
         panel.setAttribute("data-bcs-open", "true");
+        var cb = panel.querySelector("input.ais-dropdown-checkbox");
+        if (cb && !cb.checked) cb.checked = true;
+      } else if (i < EXPAND_COUNT && !panel.hasAttribute("data-bcs-open")) {
+        panel.setAttribute("data-bcs-open", "true");
+        var container = panel.querySelector(".ais-facet-dropdown-container");
+        if (container) container.style.setProperty("display", "block", "important");
       }
 
-      var header = panel.querySelector(".ais-facet--header");
-      if (header && !header._bcsToggle) {
+      // Wire click toggle on list-style facets (toggle facets use native label/checkbox)
+      if (!isToggleFacet && header && !header._bcsToggle) {
         header._bcsToggle = true;
-        header.addEventListener("click", function (e) {
+        header.addEventListener("click", function () {
           var wrapper = this.closest(".ais-facet-dropdown-wrapper");
           if (!wrapper) return;
           if (wrapper.hasAttribute("data-bcs-open")) {
             wrapper.removeAttribute("data-bcs-open");
+            var cont = wrapper.querySelector(".ais-facet-dropdown-container");
+            if (cont) cont.style.setProperty("display", "none", "important");
           } else {
             wrapper.setAttribute("data-bcs-open", "true");
+            var cont = wrapper.querySelector(".ais-facet-dropdown-container");
+            if (cont) cont.style.setProperty("display", "block", "important");
           }
         });
       }
     }
-
-    done = true;
-    return true;
   }
 
-  var attempts = 0;
-  function trySetup() {
-    if (done || attempts > 60) return;
-    attempts++;
-    if (!setupFacets()) {
-      setTimeout(trySetup, 500);
+  // Re-run whenever the facet sidebar changes so late-loading facets are caught
+  var _facetDebounce = null;
+  new MutationObserver(function () {
+    clearTimeout(_facetDebounce);
+    _facetDebounce = setTimeout(setupFacets, 150);
+  }).observe(document.body, { childList: true, subtree: true });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(setupFacets, 500); });
+  } else {
+    setTimeout(setupFacets, 500);
+  }
+
+})();
+
+// =================================================================
+// Locksmith access check for restricted Algolia cards
+//
+// After Algolia renders cards, checks each restricted product against
+// Locksmith's Storefront API. If the current customer has access,
+// the normal card view is revealed and the restricted view is hidden.
+// This requires no manual rules — it automatically reflects whatever
+// is configured in Locksmith.
+// =================================================================
+(function () {
+  function processLocksmithAccess() {
+    var cards = document.querySelectorAll(
+      "[data-bcs-locksmith-check]:not([data-bcs-locksmith-fetched])"
+    );
+    if (!cards.length) return;
+
+    // Collect unique handles and mark cards as pending
+    var handles = [];
+    cards.forEach(function (card) {
+      var h = card.getAttribute("data-bcs-handle");
+      if (h && handles.indexOf(h) === -1) handles.push(h);
+      card.setAttribute("data-bcs-locksmith-fetched", "pending");
+    });
+
+    console.log("[BCS-Locksmith] Checking access for", handles.length, "restricted product(s):", handles);
+
+    // Locksmith's API accepts up to 20 URLs per request — batch accordingly
+    function checkBatch(batch) {
+      var qs = batch
+        .map(function (h) { return "urls[]=/products/" + encodeURIComponent(h); })
+        .join("&");
+
+      fetch("/apps/locksmith/api/resources?" + qs)
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          console.log("[BCS-Locksmith] API response:", data);
+          cards.forEach(function (card) {
+            var handle = card.getAttribute("data-bcs-handle");
+            var resource = data["/products/" + handle];
+            if (resource && resource.access_granted) {
+              console.log("[BCS-Locksmith] Access granted for:", handle, "— showing normal card");
+              var restrictedWrap = card.querySelector(".bcs-card__restricted-wrap");
+              var normalWrap = card.querySelector(".bcs-card__normal-wrap");
+              if (restrictedWrap) restrictedWrap.style.display = "none";
+              if (normalWrap) normalWrap.style.display = "";
+            } else {
+              console.log("[BCS-Locksmith] Access denied for:", handle, "— keeping restricted card");
+            }
+            card.setAttribute("data-bcs-locksmith-fetched", "true");
+          });
+        })
+        .catch(function (err) {
+          console.warn("[BCS-Locksmith] API check failed:", err);
+          cards.forEach(function (card) {
+            card.setAttribute("data-bcs-locksmith-fetched", "error");
+          });
+        });
+    }
+
+    for (var i = 0; i < handles.length; i += 20) {
+      checkBatch(handles.slice(i, i + 20));
     }
   }
 
+  var _locksmithDebounce = null;
+  new MutationObserver(function () {
+    clearTimeout(_locksmithDebounce);
+    _locksmithDebounce = setTimeout(function () {
+      // Autocomplete panel cards are reused between renders — always recheck
+      document.querySelectorAll(".aa-Panel [data-bcs-locksmith-check]").forEach(function (el) {
+        el.removeAttribute("data-bcs-locksmith-fetched");
+      });
+      var pending = document.querySelectorAll(
+        "[data-bcs-locksmith-check]:not([data-bcs-locksmith-fetched])"
+      );
+      if (pending.length) processLocksmithAccess();
+    }, 150);
+  }).observe(document.body, { childList: true, subtree: true });
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { setTimeout(trySetup, 1000); });
+    document.addEventListener("DOMContentLoaded", processLocksmithAccess);
   } else {
-    setTimeout(trySetup, 1000);
+    processLocksmithAccess();
   }
+
 })();
+
+// =================================================================
+// Mobile Filter / Sort toolbar
+// =================================================================
+(function() {
+  // ── helpers ──────────────────────────────────────────────────
+  function el(tag, cls) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    return e;
+  }
+
+  function getCount() {
+    var s = document.querySelector(".ais-Stats");
+    if (!s) return "";
+    var m = s.textContent.match(/([\d,]+)/);
+    return m ? m[1] : "";
+  }
+
+  function updateShowBtn(btn) {
+    var c = getCount();
+    btn.textContent = c ? "Show " + c + " results" : "Show results";
+  }
+
+  // The chrome overlay (header / catlist / footer)
+  var chrome = null;
+  // Backdrop covering page in View A
+  var backdrop = null;
+  // Currently visible panel in View B, or null in View A
+  var activePanelEl = null;
+  // Ancestor transforms disabled while overlay is open (restoring them on close)
+  var savedAncestorStyles = [];
+  // React stays connected because the sidebar never leaves its DOM position.
+  function disableAncestorTransforms(el) {
+    savedAncestorStyles = [];
+    var node = el.parentElement;
+    while (node && node !== document.documentElement) {
+      var cs = window.getComputedStyle(node);
+      if (cs.transform !== "none" || cs.willChange !== "auto" || cs.filter !== "none") {
+        savedAncestorStyles.push({
+          el: node,
+          transform: node.style.transform,
+          willChange: node.style.willChange,
+          filter: node.style.filter
+        });
+        node.style.transform = "none";
+        node.style.willChange = "auto";
+        node.style.filter = "none";
+      }
+      node = node.parentElement;
+    }
+  }
+
+  function restoreAncestorTransforms() {
+    savedAncestorStyles.forEach(function(s) {
+      s.el.style.transform = s.transform;
+      s.el.style.willChange = s.willChange;
+      s.el.style.filter = s.filter;
+    });
+    savedAncestorStyles = [];
+  }
+
+  function getFacetsSidebar() {
+    return (
+      document.querySelector(".ais-page > .ais-facets") ||
+      document.querySelector(".ais-facets")
+    );
+  }
+
+  function getPanels(sidebar) {
+    var panels = sidebar
+      ? sidebar.querySelectorAll(".ais-Panel, .ais-facet-dropdown-wrapper")
+      : [];
+    // Fall back to document-wide search if sidebar not found
+    if (!panels.length) panels = document.querySelectorAll(".ais-Panel");
+    return Array.prototype.slice.call(panels);
+  }
+
+  // A panel is "useful" if Algolia has visible items for the current search state
+  function panelHasItems(panel) {
+    // Algolia adds this class when a panel has zero refinements available
+    if (panel.classList.contains("ais-Panel--noRefinement")) return false;
+    var items = panel.querySelectorAll(
+      ".ais-RefinementList-item, .ais-Menu-item, " +
+      ".ais-HierarchicalMenu-item, .ais-NumericMenu-item, " +
+      ".ais-facet--item"
+    );
+    // Require at least one item with non-empty text (filters out panels with
+    // hidden/empty lists that still contain DOM nodes)
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].textContent.trim().length > 0) return true;
+    }
+    return false;
+  }
+
+  function forceBodyVisible(panel) {
+    // Remove Algolia's collapsed class variants
+    panel.classList.remove("ais-Panel--collapsed", "ais-Panel--noRefinement");
+    var body = panel.querySelector(".ais-Panel-body, .ais-facet-dropdown-container");
+    if (!body) return;
+    var props = ["display", "height", "max-height", "overflow", "visibility", "opacity",
+                 "clip", "clip-path", "transform", "pointer-events"];
+    var vals  = ["block",   "auto",   "none",       "visible",  "visible",    "1",
+                 "auto",    "none",      "none",      "auto"];
+    for (var i = 0; i < props.length; i++) {
+      body.style.setProperty(props[i], vals[i], "important");
+    }
+    // Also force direct children visible
+    var children = body.children;
+    for (var j = 0; j < children.length; j++) {
+      children[j].style.setProperty("display", "block", "important");
+      children[j].style.setProperty("visibility", "visible", "important");
+      children[j].style.setProperty("opacity", "1", "important");
+      children[j].style.setProperty("height", "auto", "important");
+      children[j].style.setProperty("max-height", "none", "important");
+      children[j].style.setProperty("overflow", "visible", "important");
+    }
+  }
+
+  function clearBodyForce(panel) {
+    if (!panel) return;
+    var body = panel.querySelector(".ais-Panel-body, .ais-facet-dropdown-container");
+    if (!body) return;
+    var props = ["display", "height", "max-height", "overflow", "visibility", "opacity",
+                 "clip", "clip-path", "transform", "pointer-events"];
+    for (var i = 0; i < props.length; i++) body.style.removeProperty(props[i]);
+    var children = body.children;
+    for (var j = 0; j < children.length; j++) {
+      ["display", "visibility", "opacity", "height", "max-height", "overflow"]
+        .forEach(function(p) { children[j].style.removeProperty(p); });
+    }
+  }
+
+  // Remove overlay classes and restore ancestor transforms
+  function restoreSidebar() {
+    var sidebar = getFacetsSidebar();
+    if (sidebar) {
+      sidebar.classList.remove("bcs-facets-overlay-open", "bcs-facets-drilldown");
+      getPanels(sidebar).forEach(function(p) { p.classList.remove("bcs-panel-hidden"); });
+    }
+    restoreAncestorTransforms();
+  }
+
+  // Populate the category-list with one button per filter panel that has items.
+  // Called every time the modal opens so the list is always fresh.
+  function populateCatList(catList) {
+    // Clear previous rows
+    while (catList.firstChild) catList.removeChild(catList.firstChild);
+
+    var sidebar = getFacetsSidebar();
+    if (!sidebar) return;
+
+    getPanels(sidebar).forEach(function(panel) {
+      var hdr = panel.querySelector(".ais-Panel-header, .ais-facet--header");
+      if (!hdr) return;
+      if (!panelHasItems(panel)) return;
+      // Read the label text from the header WITHOUT triggering Algolia's handler
+      var name = hdr.textContent.trim();
+
+      var row = document.createElement("button");
+      row.className = "bcs-filter-modal__row";
+      row.type = "button";
+      row.textContent = name;
+      // Capture panel + name in closure — no reference to the header element
+      row.addEventListener("click", (function(p, n) {
+        return function() { showViewB(p, n); };
+      }(panel, name)));
+
+      catList.appendChild(row);
+    });
+  }
+
+  function showViewA() {
+    if (!chrome) return;
+
+    // If coming back from View B: clear forced style, restore sidebar DOM position
+    clearBodyForce(activePanelEl);
+    activePanelEl = null;
+    restoreSidebar();
+
+    // Show backdrop, hide sidebar overlay classes (sidebar is back in its original place)
+    if (backdrop) backdrop.style.display = "block";
+
+    // Switch chrome to View A
+    chrome.querySelector(".bcs-chrome-viewA").style.display = "";
+    chrome.querySelector(".bcs-chrome-viewB").style.display = "none";
+    updateShowBtn(chrome.querySelector(".bcs-chrome-viewA .bcs-filter-modal__show-btn"));
+  }
+
+  function showViewB(panel, panelName) {
+    if (!chrome) return;
+
+    // Hide the backdrop — sidebar will be the full-screen overlay
+    if (backdrop) backdrop.style.display = "none";
+
+    activePanelEl = panel;
+
+    var sidebar = getFacetsSidebar();
+    if (sidebar) {
+      disableAncestorTransforms(sidebar);
+      sidebar.classList.add("bcs-facets-overlay-open", "bcs-facets-drilldown");
+      getPanels(sidebar).forEach(function(p) {
+        if (p === panel) {
+          p.classList.remove("bcs-panel-hidden");
+        } else {
+          p.classList.add("bcs-panel-hidden");
+        }
+      });
+    }
+
+    // Force panel body visible (belt + suspenders: immediate + deferred)
+    forceBodyVisible(panel);
+    setTimeout(function() { forceBodyVisible(panel); }, 0);
+    setTimeout(function() { forceBodyVisible(panel); }, 200);
+
+    // Close overlay when any filter item is selected
+    if (sidebar) {
+      var onFilterClick = function(e) {
+        var item = e.target.closest(
+          ".ais-RefinementList-item, .ais-RefinementList-label, " +
+          ".ais-facet--item, .ais-facet--label, " +
+          "input[type='checkbox']"
+        );
+        if (item) {
+          sidebar.removeEventListener("click", onFilterClick);
+          setTimeout(closeOverlay, 150);
+        }
+      };
+      sidebar.addEventListener("click", onFilterClick);
+    }
+
+    // Switch chrome to View B
+    chrome.querySelector(".bcs-chrome-viewA").style.display = "none";
+    var viewB = chrome.querySelector(".bcs-chrome-viewB");
+    viewB.style.display = "";
+    viewB.querySelector(".bcs-filter-modal__drilldown-title").textContent = panelName;
+    updateShowBtn(viewB.querySelector(".bcs-filter-modal__show-btn"));
+  }
+
+  function closeOverlay() {
+    clearBodyForce(activePanelEl);
+    activePanelEl = null;
+    restoreSidebar();
+    if (backdrop) backdrop.style.display = "none";
+    if (chrome) chrome.style.display = "none";
+    document.body.style.overflow = "";
+  }
+
+  // ── build chrome overlay ────────────────────────────────────────
+  function buildChrome() {
+    // Solid white backdrop for View A (covers page behind the chrome)
+    backdrop = el("div", "bcs-filter-backdrop");
+    backdrop.style.display = "none";
+    document.body.appendChild(backdrop);
+
+    chrome = el("div", "bcs-filter-chrome");
+    chrome.style.display = "none";
+
+    // ---- View A ----
+    var viewA = el("div", "bcs-chrome-viewA");
+
+    var hdrA = el("div", "bcs-filter-modal__header");
+    var titleA = el("span", "bcs-filter-modal__title");
+    titleA.textContent = "Filters";
+    var closeA = el("button", "bcs-filter-modal__close");
+    closeA.setAttribute("aria-label", "Close filters");
+    closeA.textContent = "\u2715";
+    closeA.addEventListener("click", closeOverlay);
+    hdrA.appendChild(titleA);
+    hdrA.appendChild(closeA);
+
+    // Scrollable category list — populated when modal opens
+    var catList = el("div", "bcs-chrome-catlist");
+
+    var ftA = el("div", "bcs-filter-modal__footer");
+    var showBtnA = el("button", "bcs-filter-modal__show-btn");
+    ftA.appendChild(showBtnA);
+    showBtnA.addEventListener("click", closeOverlay);
+
+    viewA.appendChild(hdrA);
+    viewA.appendChild(catList);
+    viewA.appendChild(ftA);
+
+    // ---- View B ----
+    var viewB = el("div", "bcs-chrome-viewB");
+    viewB.style.display = "none";
+
+    // Two-row header: [‹ Filters]  [✕]  /  [Category Title]
+    var hdrB = el("div", "bcs-filter-modal__header bcs-filter-modal__header--drilldown");
+    var hdrBTop = el("div", "bcs-filter-modal__header-top");
+    var backBtn = el("button", "bcs-filter-modal__back");
+    backBtn.textContent = "\u2039 Filters";
+    var closeB = el("button", "bcs-filter-modal__close");
+    closeB.setAttribute("aria-label", "Close filters");
+    closeB.textContent = "\u2715";
+    closeB.addEventListener("click", closeOverlay);
+    backBtn.addEventListener("click", function() { showViewA(); });
+    hdrBTop.appendChild(backBtn);
+    hdrBTop.appendChild(closeB);
+    var titleB = el("div", "bcs-filter-modal__drilldown-title");
+    hdrB.appendChild(hdrBTop);
+    hdrB.appendChild(titleB);
+
+    var ftB = el("div", "bcs-filter-modal__footer");
+    var showBtnB = el("button", "bcs-filter-modal__show-btn");
+    ftB.appendChild(showBtnB);
+    showBtnB.addEventListener("click", closeOverlay);
+
+    viewB.appendChild(hdrB);
+    viewB.appendChild(ftB);
+
+    chrome.appendChild(viewA);
+    chrome.appendChild(viewB);
+    document.body.appendChild(chrome);
+
+    return chrome;
+  }
+
+  // ── build modal ──────────────────────────────────────────────
+  function buildModal() {
+    buildChrome();
+
+    function openModal() {
+      var sidebar = getFacetsSidebar();
+      if (!sidebar) return;
+
+      // Ensure no leftover overlay classes on the sidebar
+      sidebar.classList.remove("bcs-facets-overlay-open", "bcs-facets-drilldown");
+      getPanels(sidebar).forEach(function(p) { p.classList.remove("bcs-panel-hidden"); });
+
+      // Populate category rows from sidebar panels (reads text, never clicks headers)
+      var catList = chrome.querySelector(".bcs-chrome-catlist");
+      populateCatList(catList);
+
+      // Reset chrome to View A
+      activePanelEl = null;
+      chrome.querySelector(".bcs-chrome-viewA").style.display = "";
+      chrome.querySelector(".bcs-chrome-viewB").style.display = "none";
+
+      // Show backdrop + chrome; lock scroll
+      backdrop.style.display = "block";
+      chrome.style.display = "";
+      document.body.style.overflow = "hidden";
+
+      updateShowBtn(chrome.querySelector(".bcs-chrome-viewA .bcs-filter-modal__show-btn"));
+    }
+
+    return { openModal: openModal };
+  }
+
+  // ── build toolbar ─────────────────────────────────────────────
+  function buildToolbar(openModal) {
+    var toolbar = el("div", "bcs-mobile-toolbar");
+
+    // Sort: styled select
+    var sortWrap = el("div", "ais-sort-orders-container");
+    var origSelect = document.querySelector(".ais-SortBy-select");
+    if (origSelect) {
+      var mirror = origSelect.cloneNode(true);
+      mirror.addEventListener("change", function() {
+        var live = document.querySelector(".ais-SortBy-select:not(.bcs-mirror)");
+        if (live) {
+          live.value = mirror.value;
+          live.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+      mirror.classList.add("bcs-mirror");
+      sortWrap.appendChild(mirror);
+    }
+    toolbar.appendChild(sortWrap);
+
+    // Filters button
+    var filterBtn = el("button", "bcs-mobile-filter-btn");
+    filterBtn.textContent = "FILTERS";
+    filterBtn.addEventListener("click", openModal);
+    toolbar.appendChild(filterBtn);
+
+    return toolbar;
+  }
+
+  // ── init ──────────────────────────────────────────────────────
+  var toolbar = null;
+  var bodyObs = null;
+
+  function getAnchor(aisPage) {
+    var el = aisPage;
+    while (el.parentElement && el.parentElement !== document.body) {
+      var p = el.parentElement;
+      var tag = p.tagName ? p.tagName.toLowerCase() : "";
+      // Stop when the parent is shopify-section, main, or a role=main container
+      if (tag === "shopify-section" || tag === "main" ||
+          p.getAttribute("role") === "main" || p.id === "MainContent") {
+        return el; // el is the direct child of that stable container
+      }
+      el = p;
+    }
+    return el; // fallback: direct child of body
+  }
+
+  function syncSortMirror() {
+    if (!toolbar) return;
+    var sortWrap = toolbar.querySelector(".ais-sort-orders-container");
+    if (!sortWrap) return;
+    var live = document.querySelector(".ais-SortBy-select:not(.bcs-mirror)");
+    if (!live) return;
+    var mirror = sortWrap.querySelector(".ais-SortBy-select.bcs-mirror");
+    var sig = live.innerHTML;
+    if (!mirror || mirror.getAttribute("data-sig") !== sig) {
+      if (mirror) mirror.parentNode.removeChild(mirror);
+      mirror = live.cloneNode(true);
+      mirror.classList.add("bcs-mirror");
+      mirror.setAttribute("data-sig", sig);
+      mirror.addEventListener("change", function() {
+        var l = document.querySelector(".ais-SortBy-select:not(.bcs-mirror)");
+        if (l) {
+          var setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
+          setter.call(l, mirror.value);
+          l.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+      sortWrap.appendChild(mirror);
+    }
+    mirror.value = live.value;
+  }
+
+  function ensureToolbar() {
+    var aisPage = document.querySelector(".ais-page");
+    if (!aisPage) return;
+
+    if (!toolbar) {
+      var m = buildModal();
+      toolbar = buildToolbar(m.openModal);
+    }
+
+    // Find the stable insertion point (outside Algolia's section)
+    var anchor = getAnchor(aisPage);
+
+    // Already in the right place?
+    if (toolbar.nextSibling === anchor && toolbar.parentNode === anchor.parentNode) {
+      syncSortMirror();
+      return;
+    }
+
+    // Insert toolbar immediately before the Algolia section
+    anchor.parentNode.insertBefore(toolbar, anchor);
+
+    // Disconnect body observer — toolbar is now outside Algolia's reach
+    if (bodyObs) { bodyObs.disconnect(); bodyObs = null; }
+
+    // Sync sort mirror — keep polling for 6 seconds to catch Algolia's full
+    // option list (it renders RELEVANCE first, then adds remaining sort options)
+    syncSortMirror();
+    var syncTicks = 0;
+    var syncInterval = setInterval(function() {
+      syncSortMirror();
+      syncTicks++;
+      if (syncTicks >= 12) clearInterval(syncInterval); // stop after 6 s
+    }, 500);
+  }
+
+  function waitAndInit() {
+    bodyObs = new MutationObserver(ensureToolbar);
+    bodyObs.observe(document.body, { childList: true, subtree: true });
+    ensureToolbar();
+  }
+
+  function initIfMobile() {
+    if (window.innerWidth <= 768) {
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", waitAndInit);
+      } else {
+        waitAndInit();
+      }
+    }
+  }
+
+  initIfMobile();
+  window.addEventListener("resize", function() {
+    if (window.innerWidth <= 768 && !toolbar) {
+      waitAndInit();
+    }
+  });
+
+}());
+
+// =================================================================
+// Grid / List view toggle (desktop + mobile)
+// =================================================================
+(function () {
+  var STORAGE_KEY = "bcs-view-mode";
+  var currentMode = localStorage.getItem(STORAGE_KEY) || "grid";
+
+  var ICON_LIST = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2" width="14" height="3" rx="1" fill="currentColor"/><rect x="1" y="7" width="14" height="3" rx="1" fill="currentColor"/><rect x="1" y="12" width="14" height="3" rx="1" fill="currentColor"/></svg>';
+  var ICON_GRID = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="6" height="6" rx="1" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1" fill="currentColor"/><rect x="1" y="9" width="6" height="6" rx="1" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor"/></svg>';
+
+  function applyMode(block, btn, mode) {
+    if (mode === "list") {
+      block.classList.add("bcs-list-view");
+      btn.innerHTML = ICON_GRID;
+      btn.title = "Switch to grid view";
+    } else {
+      block.classList.remove("bcs-list-view");
+      btn.innerHTML = ICON_LIST;
+      btn.title = "Switch to list view";
+    }
+  }
+
+  function makeBtn(block) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "bcs-view-toggle-btn";
+    applyMode(block, btn, currentMode);
+    btn.addEventListener("click", function () {
+      currentMode = currentMode === "list" ? "grid" : "list";
+      localStorage.setItem(STORAGE_KEY, currentMode);
+      // Update all rendered toggle buttons (mobile + desktop may both exist)
+      document.querySelectorAll(".bcs-view-toggle-btn").forEach(function (b) {
+        applyMode(block, b, currentMode);
+      });
+    });
+    return btn;
+  }
+
+  function ensureToggle() {
+    var block = document.querySelector(".ais-block");
+    if (!block) return;
+
+    // Apply saved mode on every check (in case block was re-rendered)
+    if (currentMode === "list") {
+      block.classList.add("bcs-list-view");
+    } else {
+      block.classList.remove("bcs-list-view");
+    }
+
+    var isMobile = window.innerWidth <= 768;
+
+    if (isMobile) {
+      // Mobile: inject into the custom toolbar
+      var toolbar = document.querySelector(".bcs-mobile-toolbar");
+      if (!toolbar || toolbar.querySelector(".bcs-view-toggle-btn")) return;
+      toolbar.appendChild(makeBtn(block));
+    } else {
+      // Desktop: inject into Algolia's search header
+      var header = document.querySelector(".ais-block .ais-search-header");
+      if (!header || header.querySelector(".bcs-view-toggle-btn")) return;
+      header.appendChild(makeBtn(block));
+    }
+  }
+
+  var obs = new MutationObserver(ensureToggle);
+  obs.observe(document.body, { childList: true, subtree: true });
+  ensureToggle();
+}());
+
+
+
