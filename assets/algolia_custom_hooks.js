@@ -11,19 +11,34 @@
  */
 
 // ---------------------------------------------------------------
-// Locksmith access control
-// Reads the product metafield meta.custom.restricted-item (boolean).
-// Requires "custom / restricted-item" to be enabled in the Algolia app
-// metafield indexing settings (Algolia app → Configuration → Metafields).
-//
-// Access check is handled by Locksmith's Storefront API at render time —
-// no manual rules needed. Adding/changing locks in Locksmith automatically
-// reflects here.
+// Restriction Class access control
+// Checks the product metafield custom.restricted-class-id against
+// the logged-in customer's tags. If the customer has a tag matching
+// the restriction class ID, they have access; otherwise the product
+// is shown as restricted.
 // ---------------------------------------------------------------
 var BCS_REQUEST_ACCESS_URL = "/pages/contact";
 
 function bcsIsRestricted(hit) {
-  return Array.isArray(hit.tags) && hit.tags.indexOf("restricted-item") !== -1;
+  var classId = hit.meta && hit.meta.custom && hit.meta.custom["restricted-class-id"];
+  if (!classId) {
+    console.debug("[BCS-Restrict]", hit.handle || hit.objectID, "— no restricted-class-id → unrestricted");
+    return false;
+  }
+  var customer = window.bcsCustomer;
+  if (!customer || !Array.isArray(customer.tags)) {
+    console.debug("[BCS-Restrict]", hit.handle || hit.objectID, "— classId:", classId, "but no customer/tags → restricted");
+    return true;
+  }
+  var needle = String(classId).trim().toLowerCase();
+  for (var i = 0; i < customer.tags.length; i++) {
+    if (String(customer.tags[i]).trim().toLowerCase() === needle) {
+      console.debug("[BCS-Restrict]", hit.handle || hit.objectID, "— classId:", classId, "matched tag:", customer.tags[i], "→ unrestricted");
+      return false;
+    }
+  }
+  console.debug("[BCS-Restrict]", hit.handle || hit.objectID, "— classId:", classId, "no match in tags:", customer.tags, "→ restricted");
+  return true;
 }
 
 document.addEventListener("algolia.hooks.initialize", function () {
@@ -34,15 +49,23 @@ document.addEventListener("algolia.hooks.initialize", function () {
   algoliaShopify.hooks.registerHook(
     "beforeInstantSearchProductTemplate",
     function (_defaultTemplate, hit, html) {
+      console.debug("[BCS-Card:IS]", hit.handle, {
+        price: hit.price, compare_at_price: hit.compare_at_price,
+        inventory_quantity: hit.inventory_quantity, inventory_available: hit.inventory_available,
+        restricted_class_id: hit.meta && hit.meta.custom && hit.meta.custom["restricted-class-id"],
+        objectID: hit.objectID, __queryID: hit.__queryID
+      });
+
       // Image
       var image = hit.image || hit.product_image || "";
       if (image && image.indexOf("//") === 0) image = "https:" + image;
 
       // Price formatting
+      var isLoggedIn = !!window.bcsCustomer;
       var price = parseFloat(hit.price) || 0;
       var comparePrice = parseFloat(hit.compare_at_price) || 0;
-      var priceStr = "$" + price.toFixed(2);
-      var hasDiscount = comparePrice > 0 && comparePrice > price;
+      var priceStr = isLoggedIn ? "---" : "$" + price.toFixed(2);
+      var hasDiscount = !isLoggedIn && comparePrice > 0 && comparePrice > price;
 
       // Product URL
       var url = hit.handle ? "/products/" + hit.handle : "#";
@@ -76,7 +99,7 @@ document.addEventListener("algolia.hooks.initialize", function () {
       var badgeClass = isRestricted ? "bcs-card__label-badge bcs-card__label-badge--restricted" : "bcs-card__label-badge";
 
       return html`
-        <div class="${isRestricted ? "bcs-card bcs-card--restricted" : "bcs-card"}">
+        <div class="${isRestricted ? "bcs-card bcs-card--restricted" : "bcs-card"}" data-bcs-object-id="${hit.objectID || ""}" data-bcs-query-id="${hit.__queryID || ""}" data-bcs-position="${hit.__position || ""}">
           ${displayBadge ? html`<span class="${badgeClass}">${displayBadge}</span>` : ""}
           <a href="${url}" class="bcs-card__img-wrap">
             ${image
@@ -122,7 +145,7 @@ document.addEventListener("algolia.hooks.initialize", function () {
                     <input type="hidden" value="1" class="bcs-qty__input" />
                     <button type="button" data-bcs-qty-delta="1" aria-label="Increase quantity">${plusSign}</button>
                   </div>
-                  <div class="bcs-card__price" data-bcs-unit-price="${price}" data-bcs-compare-price="${comparePrice}">
+                  <div class="${"bcs-card__price" + (isLoggedIn ? " bcs-price-loading" : "")}" data-bcs-unit-price="${price}" data-bcs-compare-price="${comparePrice}">
                     ${hasDiscount
                       ? html`<span class="bcs-card__compare-price" data-bcs-compare-display>$${comparePrice.toFixed(2)}</span> `
                       : ""
@@ -193,13 +216,21 @@ document.addEventListener("algolia.hooks.initialize", function () {
       var hit = params.item;
       var html = params.html;
 
+      console.debug("[BCS-Card:AC]", hit.handle, {
+        price: hit.price, compare_at_price: hit.compare_at_price,
+        inventory_quantity: hit.inventory_quantity, inventory_available: hit.inventory_available,
+        restricted_class_id: hit.meta && hit.meta.custom && hit.meta.custom["restricted-class-id"],
+        objectID: hit.objectID, __queryID: hit.__queryID
+      });
+
       var image = hit.image || hit.product_image || "";
       if (image && image.indexOf("//") === 0) image = "https:" + image;
 
+      var isLoggedIn = !!window.bcsCustomer;
       var price = parseFloat(hit.price) || 0;
       var comparePrice = parseFloat(hit.compare_at_price) || 0;
-      var priceStr = "$" + price.toFixed(2);
-      var hasDiscount = comparePrice > 0 && comparePrice > price;
+      var priceStr = isLoggedIn ? "---" : "$" + price.toFixed(2);
+      var hasDiscount = !isLoggedIn && comparePrice > 0 && comparePrice > price;
 
       var url = hit.handle ? "/products/" + hit.handle : "#";
       var shortDesc = (hit.meta && hit.meta.custom && hit.meta.custom["short-desc"]) || buildDisplayTitle(hit);
@@ -230,7 +261,7 @@ document.addEventListener("algolia.hooks.initialize", function () {
       var badgeClass = isRestricted ? "bcs-card__label-badge bcs-card__label-badge--restricted" : "bcs-card__label-badge";
 
       return html`
-        <div class="${isRestricted ? "bcs-card bcs-card--restricted" : "bcs-card"}">
+        <div class="${isRestricted ? "bcs-card bcs-card--restricted" : "bcs-card"}" data-bcs-object-id="${hit.objectID || ""}" data-bcs-query-id="${hit.__queryID || ""}" data-bcs-position="${hit.__position || ""}">
           ${displayBadge ? html`<span class="${badgeClass}">${displayBadge}</span>` : ""}
           <a href="${url}" class="bcs-card__img-wrap">
             ${image
@@ -274,7 +305,7 @@ document.addEventListener("algolia.hooks.initialize", function () {
                     <input type="hidden" value="1" class="bcs-qty__input" />
                     <button type="button" data-bcs-qty-delta="1" aria-label="Increase quantity">${plusSign}</button>
                   </div>
-                  <div class="bcs-card__price" data-bcs-unit-price="${price}" data-bcs-compare-price="${comparePrice}">
+                  <div class="${"bcs-card__price" + (isLoggedIn ? " bcs-price-loading" : "")}" data-bcs-unit-price="${price}" data-bcs-compare-price="${comparePrice}">
                     ${hasDiscount
                       ? html`<span class="bcs-card__compare-price" data-bcs-compare-display>$${comparePrice.toFixed(2)}</span> `
                       : ""
@@ -302,6 +333,22 @@ document.addEventListener("algolia.hooks.initialize", function () {
     "beforeInstantSearchOptions",
     function (options) {
       options.hitsPerPage = 24;
+
+      // Pre-populate query from URL to prevent empty first render on page refresh
+      var urlParams = new URLSearchParams(window.location.search);
+      var q = urlParams.get('q') || '';
+      if (q) {
+        var idx = options.indexName
+          || (window.algoliaShopify && algoliaShopify.config && algoliaShopify.config.index_prefix
+              ? algoliaShopify.config.index_prefix + 'products'
+              : '');
+        if (idx) {
+          if (!options.initialUiState) options.initialUiState = {};
+          if (!options.initialUiState[idx]) options.initialUiState[idx] = {};
+          options.initialUiState[idx].query = q;
+        }
+      }
+
       return options;
     }
   );
@@ -555,6 +602,24 @@ document.addEventListener("click", function (e) {
     bcsAddToCart(atcBtn);
     return;
   }
+
+  // Product card click — track for Algolia web pixel conversion attribution
+  var cardLink = e.target.closest(".bcs-card a[href*='/products/']");
+  if (cardLink) {
+    var card = cardLink.closest(".bcs-card");
+    if (card && window.algoliaShopify && algoliaShopify.helpers && algoliaShopify.helpers.handleItemClick) {
+      var objectID = card.getAttribute("data-bcs-object-id");
+      var queryID = card.getAttribute("data-bcs-query-id");
+      var position = parseInt(card.getAttribute("data-bcs-position"), 10) || 0;
+      if (objectID) {
+        algoliaShopify.helpers.handleItemClick({
+          objectID: objectID,
+          __queryID: queryID || undefined,
+          __position: position || undefined
+        });
+      }
+    }
+  }
 });
 
 function bcsAddToCart(btn) {
@@ -722,8 +787,8 @@ function extractQtyFromTaggedData(source, keyPattern) {
 (function () {
   console.log("[BCS-Inv] IIFE starting");
   console.info("[BCS-Inv] Inventory hook loaded");
-  var STOREFRONT_ENDPOINT = "https://7rn2gx-vx.myshopify.com/api/2024-10/graphql.json";
-  var STOREFRONT_TOKEN = "9749ee2a87028098fc8c6a0b3ae94326";
+  var STOREFRONT_ENDPOINT = "https://staging.building-controls.com/api/2024-10/graphql.json";
+  var STOREFRONT_TOKEN = "5f2b7a2c2914c2a9b66c91c33646b73a";
   console.info("[BCS-Inv] Shopify Storefront endpoint:", STOREFRONT_ENDPOINT);
 
   // Promise cache for Storefront fetches: key is "{handle}::{sku}".
@@ -1158,6 +1223,8 @@ function extractQtyFromTaggedData(source, keyPattern) {
       compareDisplay.style.display = 'none';
     }
 
+    priceWrap.classList.remove('bcs-price-loading');
+
     if (oldPrice !== price) {
       console.log('[BCS-Price] Applied catalog price — was: $' + oldPrice.toFixed(2) + ' → now: $' + price.toFixed(2));
     } else {
@@ -1271,92 +1338,9 @@ function extractQtyFromTaggedData(source, keyPattern) {
 
 })();
 
-// =================================================================
-// Locksmith access check for restricted Algolia cards
-//
-// After Algolia renders cards, checks each restricted product against
-// Locksmith's Storefront API. If the current customer has access,
-// the normal card view is revealed and the restricted view is hidden.
-// This requires no manual rules — it automatically reflects whatever
-// is configured in Locksmith.
-// =================================================================
-(function () {
-  function processLocksmithAccess() {
-    var cards = document.querySelectorAll(
-      "[data-bcs-locksmith-check]:not([data-bcs-locksmith-fetched])"
-    );
-    if (!cards.length) return;
-
-    // Collect unique handles and mark cards as pending
-    var handles = [];
-    cards.forEach(function (card) {
-      var h = card.getAttribute("data-bcs-handle");
-      if (h && handles.indexOf(h) === -1) handles.push(h);
-      card.setAttribute("data-bcs-locksmith-fetched", "pending");
-    });
-
-    console.log("[BCS-Locksmith] Checking access for", handles.length, "restricted product(s):", handles);
-
-    // Locksmith's API accepts up to 20 URLs per request — batch accordingly
-    function checkBatch(batch) {
-      var qs = batch
-        .map(function (h) { return "urls[]=/products/" + encodeURIComponent(h); })
-        .join("&");
-
-      fetch("/apps/locksmith/api/resources?" + qs)
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          console.log("[BCS-Locksmith] API response:", data);
-          cards.forEach(function (card) {
-            var handle = card.getAttribute("data-bcs-handle");
-            var resource = data["/products/" + handle];
-            if (resource && resource.access_granted) {
-              console.log("[BCS-Locksmith] Access granted for:", handle, "— showing normal card");
-              var restrictedWrap = card.querySelector(".bcs-card__restricted-wrap");
-              var normalWrap = card.querySelector(".bcs-card__normal-wrap");
-              if (restrictedWrap) restrictedWrap.style.display = "none";
-              if (normalWrap) normalWrap.style.display = "";
-            } else {
-              console.log("[BCS-Locksmith] Access denied for:", handle, "— keeping restricted card");
-            }
-            card.setAttribute("data-bcs-locksmith-fetched", "true");
-          });
-        })
-        .catch(function (err) {
-          console.warn("[BCS-Locksmith] API check failed:", err);
-          cards.forEach(function (card) {
-            card.setAttribute("data-bcs-locksmith-fetched", "error");
-          });
-        });
-    }
-
-    for (var i = 0; i < handles.length; i += 20) {
-      checkBatch(handles.slice(i, i + 20));
-    }
-  }
-
-  var _locksmithDebounce = null;
-  new MutationObserver(function () {
-    clearTimeout(_locksmithDebounce);
-    _locksmithDebounce = setTimeout(function () {
-      // Autocomplete panel cards are reused between renders — always recheck
-      document.querySelectorAll(".aa-Panel [data-bcs-locksmith-check]").forEach(function (el) {
-        el.removeAttribute("data-bcs-locksmith-fetched");
-      });
-      var pending = document.querySelectorAll(
-        "[data-bcs-locksmith-check]:not([data-bcs-locksmith-fetched])"
-      );
-      if (pending.length) processLocksmithAccess();
-    }, 150);
-  }).observe(document.body, { childList: true, subtree: true });
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", processLocksmithAccess);
-  } else {
-    processLocksmithAccess();
-  }
-
-})();
+// Locksmith IIFE removed — restriction access is now determined client-side
+// by matching hit.meta.custom["restricted-class-id"] against customer tags
+// in the bcsIsRestricted() function above.
 
 // =================================================================
 // Mobile Filter / Sort toolbar

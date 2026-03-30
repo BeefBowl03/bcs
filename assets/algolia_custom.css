@@ -70,11 +70,12 @@
 .ais-facets .ais-Panel {
   border-bottom: none;
   padding: 0;
-  margin: 0;
+  margin: 0 0 4px;
 }
 
 .ais-facets .ais-facet-dropdown-wrapper {
   margin-top: 0 !important;
+  margin-bottom: 4px;
 }
 
 .ais-facets .ais-Panel-header {
@@ -780,6 +781,18 @@ h2.section__heading { font-weight: 600; }
 .bcs-card__price-value {
   font-weight: 500;
   font-size: 24px !important;
+}
+
+.bcs-price-loading [data-bcs-price-display] {
+  color: transparent;
+  background: #e5e7eb;
+  border-radius: 3px;
+  min-width: 48px;
+  display: inline-block;
+}
+
+.bcs-price-loading [data-bcs-compare-display] {
+  display: none;
 }
 
 .bcs-card__price-unit {
@@ -2032,6 +2045,17 @@ body:has(.ais-page) custom-pagination.main-products-grid {
   opacity: 1 !important;
 }
 
+/* "No results found" when the autocomplete panel has no items at all */
+.aa-PanelLayout:not(:has(.aa-Item))::before {
+  content: "No results found";
+  display: block;
+  width: 100%;
+  padding: 24px 16px;
+  text-align: center;
+  color: #6b7280;
+  font-size: 14px;
+}
+
 /* Autocomplete panel: fixed positioning so it stays anchored to the sticky
    search bar on scroll. top/left are set in JS via getBoundingClientRect(). */
 .aa-Panel {
@@ -2376,7 +2400,7 @@ body:has(.ais-page) custom-pagination.main-products-grid {
 
   .bcs-card__title {
     font-size: 15px !important;
-    font-weight: 600 !important;
+    font-weight: 400 !important;
     line-height: 20px !important;
     height: 40px !important;
     margin-bottom: 6px !important;
