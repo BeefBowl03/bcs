@@ -793,8 +793,15 @@ function extractQtyFromTaggedData(source, keyPattern) {
 (function () {
   console.log("[BCS-Inv] IIFE starting");
   console.info("[BCS-Inv] Inventory hook loaded");
-  var STOREFRONT_ENDPOINT = "https://staging.building-controls.com/api/2024-10/graphql.json";
-  var STOREFRONT_TOKEN = "5f2b7a2c2914c2a9b66c91c33646b73a";
+  var STOREFRONT_TOKENS = {
+    "www.building-controls.com":     "2df441e871f9fa35f908d4001ca03977",
+    "building-controls.com":         "2df441e871f9fa35f908d4001ca03977",
+    "7rn2gx-vx.myshopify.com":      "2df441e871f9fa35f908d4001ca03977",
+    "staging.building-controls.com": "5f2b7a2c2914c2a9b66c91c33646b73a",
+    "building-controls-staging.myshopify.com": "5f2b7a2c2914c2a9b66c91c33646b73a"
+  };
+  var STOREFRONT_TOKEN = STOREFRONT_TOKENS[location.hostname] || STOREFRONT_TOKENS["www.building-controls.com"];
+  var STOREFRONT_ENDPOINT = location.origin + "/api/2024-10/graphql.json";
   console.info("[BCS-Inv] Shopify Storefront endpoint:", STOREFRONT_ENDPOINT);
 
   // Promise cache for Storefront fetches: key is "{handle}::{sku}".
