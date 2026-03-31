@@ -53,6 +53,44 @@ function bcsIsRestricted(hit) {
 document.addEventListener("algolia.hooks.initialize", function () {
 
   // ---------------------------------------------------------------
+  // 0. Direct-to-PDP redirect for exact match queries
+  //    Uses searchClient directly — fires before InstantSearch renders.
+  // ---------------------------------------------------------------
+  (function () {
+    if (!document.documentElement.classList.contains('bcs-search-pending')) return;
+    var params = new URLSearchParams(location.search);
+    var q = (params.get("q") || "").trim();
+    if (!q || q.length < 3) return;
+    var ql = q.toLowerCase();
+    var stripped = ql.replace(/[\s\-_]+/g, "");
+    var client = window.algoliaShopify && algoliaShopify.searchClient;
+    if (!client) return;
+    var cfg = algoliaShopify.config || {};
+    var indexName = (cfg.index_prefix || "") + "products";
+
+    client.search([{ indexName: indexName, query: q, params: { hitsPerPage: 1 } }])
+      .then(function (resp) {
+        var hits = resp && resp.results && resp.results[0] && resp.results[0].hits;
+        if (!hits || hits.length === 0) return;
+        var hit = hits[0];
+        var title = (hit.title || "").toLowerCase();
+        var sku = (hit.sku || "").toLowerCase();
+        var part = ((hit.meta && hit.meta.custom && hit.meta.custom["supplier-part-number"]) || "").toLowerCase();
+        var handle = (hit.handle || "").toLowerCase();
+        var isExact = (
+          (title && (title === ql || title === stripped)) ||
+          (part && (part === ql || part === stripped)) ||
+          (sku && (sku === ql || sku === stripped || sku.replace(/^[a-z]+-/i, "") === stripped)) ||
+          (handle && (handle === ql || handle === stripped))
+        );
+        if (isExact && hit.handle) {
+          window.location.replace("/products/" + hit.handle);
+        }
+      })
+      .catch(function () { /* non-blocking — search page renders normally */ });
+  })();
+
+  // ---------------------------------------------------------------
   // 1. Product Hit Template
   // ---------------------------------------------------------------
   algoliaShopify.hooks.registerHook(
@@ -312,14 +350,12 @@ document.addEventListener("algolia.hooks.initialize", function () {
     function (options) {
       options.hitsPerPage = 24;
 
-      // Prevent flash of empty content on page refresh when URL has ?q=.
-      // Inline <head> style sets opacity:0 on #main-content via .bcs-search-pending
-      // on <html>. We reveal after Algolia returns results. If the top hit is an
-      // exact match for the query, redirect to its PDP without ever revealing.
+      // Reveal search content once Algolia has a query populated.
+      // Inline <head> style sets opacity:0 via .bcs-search-pending on <html>.
+      // Redirect check runs independently via searchClient above.
       if (document.documentElement.classList.contains('bcs-search-pending')) {
         var origRender = options.searchFunction;
         var revealed = false;
-        var redirectChecked = false;
 
         var _revealSearch = function () {
           if (revealed) return;
@@ -331,37 +367,9 @@ document.addEventListener("algolia.hooks.initialize", function () {
         setTimeout(_revealSearch, 5000);
 
         options.searchFunction = function (helper) {
-          // On the first search that has a query, attach a one-time result
-          // listener that fires BEFORE widget rendering. Check for exact
-          // match redirect there; reveal only if not redirecting.
-          if (!redirectChecked && helper.state.query) {
-            redirectChecked = true;
-            var params = new URLSearchParams(location.search);
-            var q = (params.get("q") || "").trim().toLowerCase();
-            var stripped = q ? q.replace(/[\s\-_]+/g, "") : "";
-
-            helper.on("result", function onResult(event) {
-              helper.removeListener("result", onResult);
-              if (revealed || !q || q.length < 3) { _revealSearch(); return; }
-              var hits = (event && event.results && event.results.hits) || [];
-              if (hits.length === 0) { _revealSearch(); return; }
-              var hit = hits[0];
-              var title = (hit.title || "").toLowerCase();
-              var sku = (hit.sku || "").toLowerCase();
-              var part = ((hit.meta && hit.meta.custom && hit.meta.custom["supplier-part-number"]) || "").toLowerCase();
-              var handle = (hit.handle || "").toLowerCase();
-              var isExact = (
-                (title && (title === q || title === stripped)) ||
-                (part && (part === q || part === stripped)) ||
-                (sku && (sku === q || sku === stripped || sku.replace(/^[a-z]+-/i, "") === stripped)) ||
-                (handle && (handle === q || handle === stripped))
-              );
-              if (isExact && hit.handle) {
-                window.location.replace("/products/" + hit.handle);
-                return;
-              }
-              _revealSearch();
-            });
+          if (!revealed && helper.state.query) {
+            // Small delay lets Algolia render the first frame of results
+            setTimeout(_revealSearch, 150);
           }
           if (origRender) return origRender(helper);
           helper.search();
