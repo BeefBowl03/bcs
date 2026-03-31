@@ -341,11 +341,14 @@ document.addEventListener("algolia.hooks.initialize", function () {
         var origRender = options.searchFunction;
         var revealed = false;
         options.searchFunction = function (helper) {
-          if (!revealed && helper.state.query) {
-            revealed = true;
-            setTimeout(function () {
-              document.body.classList.remove('bcs-search-pending');
-            }, 0);
+          if (!revealed) {
+            var hasQuery = helper.state.query || /[?&]q=/.test(location.search);
+            if (hasQuery) {
+              revealed = true;
+              setTimeout(function () {
+                document.body.classList.remove('bcs-search-pending');
+              }, 0);
+            }
           }
           if (origRender) return origRender(helper);
           helper.search();
@@ -1001,6 +1004,12 @@ function extractQtyFromTaggedData(source, keyPattern) {
     var cards = document.querySelectorAll("[data-bcs-stock][data-bcs-sku]:not([data-bcs-inv-fetched])");
     console.log("[BCS-Inv] processCards: found", cards.length, "cards, branch:", branch ? (branch.city || branch.name) : "none");
     if (cards.length === 0) return;
+
+    // Failsafe: if cards rendered but bcs-search-pending is still on body, remove it
+    if (document.body.classList.contains('bcs-search-pending')) {
+      console.log("[BCS-Inv] Failsafe: removing bcs-search-pending (cards already in DOM)");
+      document.body.classList.remove('bcs-search-pending');
+    }
 
     if (!branch) {
       var fallbackCity = getZipFallbackCity();
