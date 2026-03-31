@@ -360,42 +360,6 @@ document.addEventListener("algolia.hooks.initialize", function () {
     }
   );
 
-  // 6. Direct-to-PDP redirect on exact match (title, SKU, supplier-part-number)
-  // ---------------------------------------------------------------
-  algoliaShopify.hooks.registerHook(
-    "beforeInstantSearchTransformItems",
-    function (items) {
-      if (!Array.isArray(items)) return items;
-      if (_bcsRedirected || items.length === 0 || !items[0] || !items[0].handle) return items;
-      var params = new URLSearchParams(location.search);
-      var q = (params.get("q") || "").trim().toLowerCase();
-      if (!q || q.length < 3) return items;
-
-      var hit = items[0];
-      var title = (hit.title || "").toLowerCase();
-      var sku = (hit.sku || "").toLowerCase();
-      var supplierPart = ((hit.meta && hit.meta.custom && hit.meta.custom["supplier-part-number"]) || "").toLowerCase();
-      var handle = (hit.handle || "").toLowerCase();
-      var stripped = q.replace(/[\s\-_]+/g, "");
-
-      var isExact = (
-        (title && (title === q || title === stripped)) ||
-        (supplierPart && (supplierPart === q || supplierPart === stripped)) ||
-        (sku && (sku === q || sku === stripped)) ||
-        (handle && (handle === q || handle === stripped)) ||
-        (items.length === 1 && title.indexOf(q) !== -1)
-      );
-
-      console.error("[BCS-Redirect] q=" + q + " title=" + title + " sku=" + sku + " part=" + supplierPart + " handle=" + handle + " isExact=" + isExact + " items=" + items.length);
-
-      if (isExact) {
-        _bcsRedirected = true;
-        window.location.replace("/products/" + hit.handle);
-      }
-      return items;
-    }
-  );
-
   // 7. Autocomplete: hits per page + Query Suggestions via built-in factory
   // ---------------------------------------------------------------
   algoliaShopify.hooks.registerHook(
@@ -850,12 +814,52 @@ function extractQtyFromTaggedData(source, keyPattern) {
 
 // =================================================================
 // Direct-to-PDP redirect for high-confidence exact matches
-// On the search results page, if the query exactly matches a product's
-// title, supplier-part-number, or SKU, redirect straight to the PDP
-// instead of showing search results. Only fires on initial page load
-// via beforeInstantSearchTransformItems (documented Algolia hook).
+// Watches the DOM for Algolia search result cards. Once the first card
+// appears, compares the query against its SKU / title / handle.
+// If it matches, redirects to the PDP. DOM-based to avoid interfering
+// with Algolia's internal transformItems pipeline.
 // =================================================================
-var _bcsRedirected = false;
+(function () {
+  if (!/[?&]q=/.test(location.search)) return;
+  var params = new URLSearchParams(location.search);
+  var q = (params.get("q") || "").trim().toLowerCase();
+  if (!q || q.length < 3) return;
+  var stripped = q.replace(/[\s\-_]+/g, "");
+  var fired = false;
+
+  function tryRedirect() {
+    if (fired) return;
+    var card = document.querySelector(".bcs-card[data-bcs-object-id]");
+    if (!card) return;
+
+    var sku = (card.querySelector("[data-bcs-sku]") || {}).getAttribute
+      ? (card.querySelector("[data-bcs-sku]").getAttribute("data-bcs-sku") || "").toLowerCase()
+      : "";
+    var handle = (card.querySelector("[data-bcs-handle]") || {}).getAttribute
+      ? (card.querySelector("[data-bcs-handle]").getAttribute("data-bcs-handle") || "").toLowerCase()
+      : "";
+    var titleEl = card.querySelector(".bcs-card__title a");
+    var title = titleEl ? (titleEl.textContent || "").trim().toLowerCase() : "";
+    var href = titleEl ? titleEl.getAttribute("href") || "" : "";
+
+    var isExact = (
+      (title && (title === q || title === stripped)) ||
+      (sku && (sku === q || sku === stripped || sku.replace(/^[a-z]+-/i, "") === stripped)) ||
+      (handle && (handle === q || handle === stripped))
+    );
+
+    console.error("[BCS-Redirect] q=" + q + " title=" + title + " sku=" + sku + " handle=" + handle + " isExact=" + isExact);
+
+    if (isExact && href) {
+      fired = true;
+      window.location.replace(href);
+    }
+  }
+
+  var obs = new MutationObserver(function () { tryRedirect(); });
+  if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+  setTimeout(function () { obs.disconnect(); }, 5000);
+})();
 
 // =================================================================
 // Shopify Inventory for Algolia product cards
