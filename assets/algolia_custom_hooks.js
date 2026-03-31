@@ -354,20 +354,22 @@ document.addEventListener("algolia.hooks.initialize", function () {
 
         setTimeout(_revealSearch, 5000);
 
+        // Don't wait for helper.state.query — Algolia Shopify routing
+        // may never set it. Read q from URL and poll for rendered cards.
+        var _urlQ = new URLSearchParams(location.search).get("q");
+        if (_urlQ && _urlQ.trim().length >= 3) {
+          var _pollCount = 0;
+          var _poll = function () {
+            var card = document.querySelector(".bcs-card[data-bcs-object-id]");
+            if (card) { _checkRedirectThenReveal(); return; }
+            _pollCount++;
+            if (_pollCount < 30) { setTimeout(_poll, 100); }
+            else { _revealSearch(); }
+          };
+          setTimeout(_poll, 200);
+        }
+
         options.searchFunction = function (helper) {
-          if (!queryReady && helper.state.query) {
-            queryReady = true;
-            // Wait for Algolia to render cards into the DOM, then decide
-            var _pollCount = 0;
-            var _poll = function () {
-              var card = document.querySelector(".bcs-card[data-bcs-object-id]");
-              if (card) { _checkRedirectThenReveal(); return; }
-              _pollCount++;
-              if (_pollCount < 20) { setTimeout(_poll, 100); }
-              else { _revealSearch(); }
-            };
-            setTimeout(_poll, 50);
-          }
           if (origRender) return origRender(helper);
           helper.search();
         };
