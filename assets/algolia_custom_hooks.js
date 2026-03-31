@@ -385,6 +385,8 @@ document.addEventListener("algolia.hooks.initialize", function () {
         (items.length === 1 && title.indexOf(q) !== -1)
       );
 
+      console.error("[BCS-Redirect] q=" + q + " title=" + title + " sku=" + sku + " part=" + supplierPart + " handle=" + handle + " stripped=" + stripped + " isExact=" + isExact + " items=" + items.length);
+
       if (isExact && hit.handle) {
         _bcsRedirected = true;
         window.location.replace("/products/" + hit.handle);
