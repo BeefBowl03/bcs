@@ -1039,9 +1039,11 @@ function extractQtyFromTaggedData(source, keyPattern) {
 
     if (!branch) {
       var fallbackCity = getZipFallbackCity();
-      if (fallbackCity) {
+      if (fallbackCity && fallbackCity.toLowerCase() !== "ecommerce") {
         console.log("[BCS-Inv] No branch selected, using zip fallback city:", fallbackCity);
         branch = { city: fallbackCity, name: fallbackCity };
+      } else if (fallbackCity) {
+        console.log("[BCS-Inv] eCommerce branch — showing national inventory only");
       }
     }
 
