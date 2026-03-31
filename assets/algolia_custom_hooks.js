@@ -322,15 +322,26 @@ document.addEventListener("algolia.hooks.initialize", function () {
       if (document.body.classList.contains('bcs-search-pending')) {
         var origRender = options.searchFunction;
         var revealed = false;
+        var _revealSearch = function () {
+          if (revealed) return;
+          revealed = true;
+          document.body.classList.remove('bcs-search-pending');
+        };
+        setTimeout(_revealSearch, 5000);
         options.searchFunction = function (helper) {
-          if (!revealed) {
-            var hasQuery = helper.state.query || /[?&]q=/.test(location.search);
-            if (hasQuery) {
-              revealed = true;
-              setTimeout(function () {
-                document.body.classList.remove('bcs-search-pending');
-              }, 0);
-            }
+          if (!revealed && helper.state.query) {
+            setTimeout(function () {
+              var hits = document.querySelectorAll('.ais-block .ais-Hits-item, .ais-block [data-bcs-stock]');
+              if (hits.length > 0) { _revealSearch(); return; }
+              var obs = new MutationObserver(function () {
+                var h = document.querySelectorAll('.ais-block .ais-Hits-item, .ais-block [data-bcs-stock]');
+                if (h.length > 0) { obs.disconnect(); _revealSearch(); }
+              });
+              var block = document.querySelector('.ais-block');
+              if (block) obs.observe(block, { childList: true, subtree: true });
+              else _revealSearch();
+              setTimeout(function () { obs.disconnect(); _revealSearch(); }, 3000);
+            }, 0);
           }
           if (origRender) return origRender(helper);
           helper.search();
