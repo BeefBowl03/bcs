@@ -13,6 +13,40 @@
   transition: opacity 0.15s ease;
 }
 
+/* Exact match banner — shown above search results when the top hit
+   matches the query exactly (title, SKU, or handle). */
+.bcs-exact-match-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  margin: 0 0 16px;
+  background: #eef6ff;
+  border: 1px solid #b8d4f0;
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.bcs-exact-match-banner__text {
+  color: #333;
+  white-space: nowrap;
+}
+
+.bcs-exact-match-banner__link {
+  color: #0059b3;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.bcs-exact-match-banner__link:hover {
+  text-decoration: underline;
+}
+
+.bcs-exact-match-banner__link strong {
+  font-weight: 700;
+}
+
 /* --- Reset Algolia defaults that conflict --- */
 .ais-Hits-item,
 .ais-InfiniteHits-item {

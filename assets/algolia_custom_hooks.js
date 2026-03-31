@@ -19,6 +19,39 @@
 // ---------------------------------------------------------------
 var BCS_REQUEST_ACCESS_URL = "/pages/contact";
 
+function bcsShowExactMatchBanner(firstCard) {
+  var params = new URLSearchParams(location.search);
+  var q = (params.get("q") || "").trim().toLowerCase();
+  if (!q || q.length < 3) return;
+  var stripped = q.replace(/[\s\-_]+/g, "");
+
+  var stockEl = firstCard.querySelector("[data-bcs-sku]");
+  var sku = stockEl ? (stockEl.getAttribute("data-bcs-sku") || "").toLowerCase() : "";
+  var handleEl = firstCard.querySelector("[data-bcs-handle]");
+  var handle = handleEl ? (handleEl.getAttribute("data-bcs-handle") || "").toLowerCase() : "";
+  var titleA = firstCard.querySelector(".bcs-card__title a");
+  var title = titleA ? (titleA.textContent || "").trim().toLowerCase() : "";
+  var href = titleA ? titleA.getAttribute("href") || "" : "";
+  var displayTitle = titleA ? titleA.textContent.trim() : "";
+
+  var isExact = (
+    (title && (title === q || title === stripped)) ||
+    (sku && (sku === q || sku === stripped || sku.replace(/^[a-z]+-/i, "") === stripped)) ||
+    (handle && (handle === q || handle === stripped))
+  );
+  if (!isExact || !href) return;
+
+  var banner = document.createElement("div");
+  banner.className = "bcs-exact-match-banner";
+  banner.innerHTML =
+    '<span class="bcs-exact-match-banner__text">Exact match found:</span> ' +
+    '<a href="' + href + '" class="bcs-exact-match-banner__link">' +
+      'Go to <strong>' + displayTitle + '</strong> &rarr;' +
+    '</a>';
+  var target = document.querySelector(".ais-block") || document.getElementById("main-content");
+  if (target) target.insertBefore(banner, target.firstChild);
+}
+
 function bcsGetBranchCity() {
   try {
     var stored = sessionStorage.getItem("branchLocationInformation");
@@ -315,7 +348,6 @@ document.addEventListener("algolia.hooks.initialize", function () {
       if (document.documentElement.classList.contains('bcs-search-pending')) {
         var origRender = options.searchFunction;
         var revealed = false;
-        var queryReady = false;
 
         var _revealSearch = function () {
           if (revealed) return;
@@ -324,44 +356,18 @@ document.addEventListener("algolia.hooks.initialize", function () {
           document.documentElement.classList.remove('bcs-search-pending');
         };
 
-        var _checkRedirectThenReveal = function () {
-          if (revealed) return;
-          var card = document.querySelector(".bcs-card[data-bcs-object-id]");
-          if (!card) { _revealSearch(); return; }
-          var params = new URLSearchParams(location.search);
-          var q = (params.get("q") || "").trim().toLowerCase();
-          if (!q || q.length < 3) { _revealSearch(); return; }
-          var stripped = q.replace(/[\s\-_]+/g, "");
-          var stockEl = card.querySelector("[data-bcs-sku]");
-          var sku = stockEl ? (stockEl.getAttribute("data-bcs-sku") || "").toLowerCase() : "";
-          var handleEl = card.querySelector("[data-bcs-handle]");
-          var handle = handleEl ? (handleEl.getAttribute("data-bcs-handle") || "").toLowerCase() : "";
-          var titleA = card.querySelector(".bcs-card__title a");
-          var title = titleA ? (titleA.textContent || "").trim().toLowerCase() : "";
-          var href = titleA ? titleA.getAttribute("href") || "" : "";
-          var isExact = (
-            (title && (title === q || title === stripped)) ||
-            (sku && (sku === q || sku === stripped || sku.replace(/^[a-z]+-/i, "") === stripped)) ||
-            (handle && (handle === q || handle === stripped))
-          );
-          if (isExact && href) {
-            revealed = true;
-            window.location.replace(href);
-            return;
-          }
-          _revealSearch();
-        };
-
         setTimeout(_revealSearch, 5000);
 
-        // Don't wait for helper.state.query — Algolia Shopify routing
-        // may never set it. Read q from URL and poll for rendered cards.
         var _urlQ = new URLSearchParams(location.search).get("q");
         if (_urlQ && _urlQ.trim().length >= 3) {
           var _pollCount = 0;
           var _poll = function () {
             var card = document.querySelector(".bcs-card[data-bcs-object-id]");
-            if (card) { _checkRedirectThenReveal(); return; }
+            if (card) {
+              bcsShowExactMatchBanner(card);
+              _revealSearch();
+              return;
+            }
             _pollCount++;
             if (_pollCount < 30) { setTimeout(_poll, 100); }
             else { _revealSearch(); }
