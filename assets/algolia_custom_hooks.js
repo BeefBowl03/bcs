@@ -53,52 +53,6 @@ function bcsIsRestricted(hit) {
 document.addEventListener("algolia.hooks.initialize", function () {
 
   // ---------------------------------------------------------------
-  // 0. Direct-to-PDP redirect for exact match queries
-  //    Uses searchClient directly — fires before InstantSearch renders.
-  // ---------------------------------------------------------------
-  (function () {
-    console.error("[BCS-Redirect] IIFE entered");
-    console.error("[BCS-Redirect] pending:", document.documentElement.classList.contains('bcs-search-pending'));
-    console.error("[BCS-Redirect] algoliaShopify keys:", Object.keys(window.algoliaShopify || {}));
-    if (!document.documentElement.classList.contains('bcs-search-pending')) return;
-    var params = new URLSearchParams(location.search);
-    var q = (params.get("q") || "").trim();
-    console.error("[BCS-Redirect] q:", q);
-    if (!q || q.length < 3) return;
-    var ql = q.toLowerCase();
-    var stripped = ql.replace(/[\s\-_]+/g, "");
-    var client = window.algoliaShopify && algoliaShopify.searchClient;
-    console.error("[BCS-Redirect] client:", !!client);
-    if (!client) return;
-    var cfg = algoliaShopify.config || {};
-    var indexName = (cfg.index_prefix || "") + "products";
-    console.error("[BCS-Redirect] indexName:", indexName, "config keys:", Object.keys(cfg));
-
-    client.search([{ indexName: indexName, query: q, params: { hitsPerPage: 1 } }])
-      .then(function (resp) {
-        console.error("[BCS-Redirect] resp:", JSON.stringify(resp).substring(0, 500));
-        var hits = resp && resp.results && resp.results[0] && resp.results[0].hits;
-        if (!hits || hits.length === 0) { console.error("[BCS-Redirect] no hits"); return; }
-        var hit = hits[0];
-        var title = (hit.title || "").toLowerCase();
-        var sku = (hit.sku || "").toLowerCase();
-        var part = ((hit.meta && hit.meta.custom && hit.meta.custom["supplier-part-number"]) || "").toLowerCase();
-        var handle = (hit.handle || "").toLowerCase();
-        var isExact = (
-          (title && (title === ql || title === stripped)) ||
-          (part && (part === ql || part === stripped)) ||
-          (sku && (sku === ql || sku === stripped || sku.replace(/^[a-z]+-/i, "") === stripped)) ||
-          (handle && (handle === ql || handle === stripped))
-        );
-        console.error("[BCS-Redirect] title=" + title + " sku=" + sku + " part=" + part + " handle=" + handle + " isExact=" + isExact);
-        if (isExact && hit.handle) {
-          window.location.replace("/products/" + hit.handle);
-        }
-      })
-      .catch(function (err) { console.error("[BCS-Redirect] error:", err); });
-  })();
-
-  // ---------------------------------------------------------------
   // 1. Product Hit Template
   // ---------------------------------------------------------------
   algoliaShopify.hooks.registerHook(
@@ -358,12 +312,10 @@ document.addEventListener("algolia.hooks.initialize", function () {
     function (options) {
       options.hitsPerPage = 24;
 
-      // Reveal search content once Algolia has a query populated.
-      // Inline <head> style sets opacity:0 via .bcs-search-pending on <html>.
-      // Redirect check runs independently via searchClient above.
       if (document.documentElement.classList.contains('bcs-search-pending')) {
         var origRender = options.searchFunction;
         var revealed = false;
+        var queryReady = false;
 
         var _revealSearch = function () {
           if (revealed) return;
@@ -372,12 +324,49 @@ document.addEventListener("algolia.hooks.initialize", function () {
           document.documentElement.classList.remove('bcs-search-pending');
         };
 
+        var _checkRedirectThenReveal = function () {
+          if (revealed) return;
+          var card = document.querySelector(".bcs-card[data-bcs-object-id]");
+          if (!card) { _revealSearch(); return; }
+          var params = new URLSearchParams(location.search);
+          var q = (params.get("q") || "").trim().toLowerCase();
+          if (!q || q.length < 3) { _revealSearch(); return; }
+          var stripped = q.replace(/[\s\-_]+/g, "");
+          var stockEl = card.querySelector("[data-bcs-sku]");
+          var sku = stockEl ? (stockEl.getAttribute("data-bcs-sku") || "").toLowerCase() : "";
+          var handleEl = card.querySelector("[data-bcs-handle]");
+          var handle = handleEl ? (handleEl.getAttribute("data-bcs-handle") || "").toLowerCase() : "";
+          var titleA = card.querySelector(".bcs-card__title a");
+          var title = titleA ? (titleA.textContent || "").trim().toLowerCase() : "";
+          var href = titleA ? titleA.getAttribute("href") || "" : "";
+          var isExact = (
+            (title && (title === q || title === stripped)) ||
+            (sku && (sku === q || sku === stripped || sku.replace(/^[a-z]+-/i, "") === stripped)) ||
+            (handle && (handle === q || handle === stripped))
+          );
+          if (isExact && href) {
+            revealed = true;
+            window.location.replace(href);
+            return;
+          }
+          _revealSearch();
+        };
+
         setTimeout(_revealSearch, 5000);
 
         options.searchFunction = function (helper) {
-          if (!revealed && helper.state.query) {
-            // Small delay lets Algolia render the first frame of results
-            setTimeout(_revealSearch, 150);
+          if (!queryReady && helper.state.query) {
+            queryReady = true;
+            // Wait for Algolia to render cards into the DOM, then decide
+            var _pollCount = 0;
+            var _poll = function () {
+              var card = document.querySelector(".bcs-card[data-bcs-object-id]");
+              if (card) { _checkRedirectThenReveal(); return; }
+              _pollCount++;
+              if (_pollCount < 20) { setTimeout(_poll, 100); }
+              else { _revealSearch(); }
+            };
+            setTimeout(_poll, 50);
           }
           if (origRender) return origRender(helper);
           helper.search();
