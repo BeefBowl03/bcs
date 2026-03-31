@@ -365,7 +365,8 @@ document.addEventListener("algolia.hooks.initialize", function () {
   algoliaShopify.hooks.registerHook(
     "beforeInstantSearchTransformItems",
     function (items) {
-      if (_bcsRedirected || !items || items.length === 0 || !items[0]) return items;
+      if (!Array.isArray(items)) return items;
+      if (_bcsRedirected || items.length === 0 || !items[0] || !items[0].handle) return items;
       var params = new URLSearchParams(location.search);
       var q = (params.get("q") || "").trim().toLowerCase();
       if (!q || q.length < 3) return items;
@@ -385,9 +386,9 @@ document.addEventListener("algolia.hooks.initialize", function () {
         (items.length === 1 && title.indexOf(q) !== -1)
       );
 
-      console.error("[BCS-Redirect] q=" + q + " title=" + title + " sku=" + sku + " part=" + supplierPart + " handle=" + handle + " stripped=" + stripped + " isExact=" + isExact + " items=" + items.length);
+      console.error("[BCS-Redirect] q=" + q + " title=" + title + " sku=" + sku + " part=" + supplierPart + " handle=" + handle + " isExact=" + isExact + " items=" + items.length);
 
-      if (isExact && hit.handle) {
+      if (isExact) {
         _bcsRedirected = true;
         window.location.replace("/products/" + hit.handle);
       }
