@@ -127,6 +127,9 @@
                 {%- if block.settings.menu != blank -%}
                   <ul class="pl-6 pr-6 card__link-list w-full flex-auto" role="list">
                     {%- for link in block.settings.menu.links -%}
+                      {%- comment %}<locksmith:d918>{% endcomment -%}
+                        {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: block.settings.menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                      {%- comment %}</locksmith:d918>{% endcomment -%}
                       <li>
                         <a href="{{ link.url }}" class="card__link-list-item block border-bottom text-inherit hover:underline">{{ link.title }}</a>
                       </li>

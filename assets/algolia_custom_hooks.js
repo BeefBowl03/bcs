@@ -334,19 +334,22 @@ document.addEventListener("algolia.hooks.initialize", function () {
     function (options) {
       options.hitsPerPage = 24;
 
-      // Pre-populate query from URL to prevent empty first render on page refresh
-      var urlParams = new URLSearchParams(window.location.search);
-      var q = urlParams.get('q') || '';
-      if (q) {
-        var idx = options.indexName
-          || (window.algoliaShopify && algoliaShopify.config && algoliaShopify.config.index_prefix
-              ? algoliaShopify.config.index_prefix + 'products'
-              : '');
-        if (idx) {
-          if (!options.initialUiState) options.initialUiState = {};
-          if (!options.initialUiState[idx]) options.initialUiState[idx] = {};
-          options.initialUiState[idx].query = q;
-        }
+      // Prevent flash of empty content on page refresh when URL has ?q=
+      // The Algolia routing reads the URL on the 2nd render cycle; we hide
+      // results until Algolia populates them, then reveal via class removal.
+      if (document.body.classList.contains('bcs-search-pending')) {
+        var origRender = options.searchFunction;
+        var revealed = false;
+        options.searchFunction = function (helper) {
+          if (!revealed && helper.state.query) {
+            revealed = true;
+            setTimeout(function () {
+              document.body.classList.remove('bcs-search-pending');
+            }, 0);
+          }
+          if (origRender) return origRender(helper);
+          helper.search();
+        };
       }
 
       return options;
@@ -804,13 +807,10 @@ function extractQtyFromTaggedData(source, keyPattern) {
       if (!stored) return null;
       var parsed = JSON.parse(stored);
       if (!parsed) return null;
-      // city or name is the only field we need to match Shopify location names.
-      // id is a Firebase artifact — don't gate on it.
-      if (!parsed.city && !parsed.name && !parsed.id && !parsed.ID && !parsed.locationId && !parsed.branchId && !parsed.branch_id) {
-        return null;
-      }
-      var id = parsed.id || parsed.ID || parsed.locationId || parsed.shopifyId || parsed.branchId || parsed.branch_id || parsed.shopify;
-      if (id !== null && id !== undefined && String(id).trim() !== "") parsed.id = String(id).trim();
+      if (!parsed.city && !parsed.name && !parsed.shopify) return null;
+      var shopifyId = parsed.shopify || parsed.shopifyId || "";
+      if (shopifyId) parsed.shopifyLocationId = String(shopifyId).trim();
+      console.log("[BCS-Inv] getBranchInfo:", { city: parsed.city, name: parsed.name, shopifyLocationId: parsed.shopifyLocationId || "(none)" });
       return parsed;
     } catch (e) { /* ignore */ }
     return null;
@@ -833,14 +833,13 @@ function extractQtyFromTaggedData(source, keyPattern) {
     return null;
   }
 
-  // Fetch storeAvailability for a product by handle via Storefront API.
-  // Selects the variant by SKU so pickup reflects the exact card SKU.
-  // Returns array of { locationId, locationName, quantityAvailable }.
+  // Fetch variant-level quantityAvailable + per-location storeAvailability
+  // via Storefront API. Returns { totalQty, locations[] } or null on failure.
   function fetchShopifyLocationInventory(handle, sku) {
     var normalizedSku = normalizeText(sku || "");
     var cacheKey = String(handle) + "::" + normalizedSku;
     if (!_storefrontCache[cacheKey]) {
-      var query = '{ product(handle: "' + handle + '") { variants(first: 100) { nodes { sku storeAvailability(first: 50) { nodes { location { id name } quantityAvailable } } } } } }';
+      var query = '{ product(handle: "' + handle + '") { variants(first: 100) { nodes { sku quantityAvailable storeAvailability(first: 50) { nodes { location { id name } quantityAvailable } } } } } }';
       _storefrontCache[cacheKey] = fetch(STOREFRONT_ENDPOINT, {
         method: "POST",
         headers: {
@@ -871,15 +870,20 @@ function extractQtyFromTaggedData(source, keyPattern) {
             }
           }
           if (!variant) variant = variants[0] || null;
+          var totalQty = (variant && variant.quantityAvailable != null) ? Number(variant.quantityAvailable) : null;
+          if (totalQty != null && Number.isNaN(totalQty)) totalQty = null;
           var nodes = (variant && variant.storeAvailability && variant.storeAvailability.nodes) || [];
-          console.log("[BCS-Inv] RAW storeAvailability for", handle, "sku:", sku || "(none)", "variantSku:", variant && variant.sku ? variant.sku : "(none)", "nodes:", nodes.length, nodes.map(function (n) { return (n.location && n.location.name ? n.location.name : "") + ":" + n.quantityAvailable; }));
-          return nodes.map(function (n) {
+          var locations = nodes.map(function (n) {
             return {
               locationId: (n.location && n.location.id) || "",
               locationName: (n.location && n.location.name) || "",
               quantityAvailable: n.quantityAvailable || 0
             };
           });
+          console.log("[BCS-Inv]", handle, "sku:", sku || "(none)", "variantSku:", variant && variant.sku ? variant.sku : "(none)",
+            "totalQty:", totalQty, "locations:", locations.length,
+            locations.map(function (n) { return n.locationName + ":" + n.quantityAvailable; }));
+          return { totalQty: totalQty, locations: locations };
         })
         .catch(function (err) {
           console.error("[BCS-Inv] Storefront API error for handle", handle, err);
@@ -890,29 +894,26 @@ function extractQtyFromTaggedData(source, keyPattern) {
     return _storefrontCache[cacheKey];
   }
 
-  // Get pickup qty by matching branch city against Shopify location names.
-  // We intentionally do not trust external branch IDs here, because those IDs
-  // are not guaranteed to map 1:1 with Shopify Location IDs.
-  function getPickupQty(nodes, branchCity) {
-    if (!nodes || nodes.length === 0) return 0;
-    var target = normalizeText(branchCity);
-    var partialMatchQty = null;
-
-    for (var i = 0; i < nodes.length; i++) {
-      var node = nodes[i] || {};
-      var nodeQty = Number(node.quantityAvailable || 0);
-      if (Number.isNaN(nodeQty) || nodeQty < 0) nodeQty = 0;
-
-      var nodeName = normalizeText(node.locationName);
-      if (target && nodeName === target) {
-        return nodeQty;
-      }
-      if (target && nodeName && (nodeName.indexOf(target) !== -1 || target.indexOf(nodeName) !== -1)) {
-        if (partialMatchQty === null) partialMatchQty = nodeQty;
-      }
+  // Match branch to a Storefront API storeAvailability node by Shopify location ID.
+  function getPickupQty(locations, branch) {
+    if (!locations || locations.length === 0) return 0;
+    var shopifyId = (branch && branch.shopifyLocationId) || "";
+    if (!shopifyId) {
+      console.warn("[BCS-Inv] No shopifyLocationId on branch — cannot match pickup location");
+      return 0;
     }
 
-    if (partialMatchQty !== null) return partialMatchQty;
+    for (var i = 0; i < locations.length; i++) {
+      var node = locations[i] || {};
+      var nodeLocId = node.locationId || "";
+      if (nodeLocId && (nodeLocId === shopifyId || nodeLocId.endsWith("/" + shopifyId))) {
+        var qty = Number(node.quantityAvailable || 0);
+        if (Number.isNaN(qty) || qty < 0) qty = 0;
+        console.log("[BCS-Inv] Matched location:", node.locationName, "id:", nodeLocId, "qty:", qty);
+        return qty;
+      }
+    }
+    console.log("[BCS-Inv] No location matched shopifyId:", shopifyId, "in", locations.map(function (n) { return n.locationName + ":" + n.locationId; }));
     return 0;
   }
 
@@ -923,79 +924,66 @@ function extractQtyFromTaggedData(source, keyPattern) {
     return Number.isNaN(qty) ? 0 : qty;
   }
 
-  // Shows ship row immediately from indexed qty + pickup row as loading.
-  function showBranchImmediate(stockSection, branchCity) {
-    var shopifyQty = getShopifyQty(stockSection);
-
+  // Shows loading placeholders for both rows while Storefront API fetches.
+  function showLoadingState(stockSection, branchCity) {
     var shipRow = stockSection.querySelector("[data-bcs-ship-row]");
     if (shipRow) {
       shipRow.style.display = "";
-      shipRow.className = "bcs-card__stock " + (shopifyQty > 0 ? "bcs-card__stock--green" : "bcs-card__stock--gray");
+      shipRow.className = "bcs-card__stock bcs-card__stock--gray";
     }
     var shipLabel = shipRow ? shipRow.querySelector(".bcs-card__stock-label") : null;
     var shipQtyEl = stockSection.querySelector("[data-bcs-ship-qty]");
-    if (shopifyQty > 0) {
+    if (shipLabel) shipLabel.textContent = "Ready to ship:";
+    if (shipQtyEl) shipQtyEl.textContent = "...";
+
+    if (branchCity) {
+      var pickupRow = stockSection.querySelector("[data-bcs-pickup-row]");
+      if (pickupRow) {
+        pickupRow.style.display = "";
+        pickupRow.className = "bcs-card__stock bcs-card__stock--gray";
+      }
+      var pickupLabelEl = stockSection.querySelector("[data-bcs-pickup-label]");
+      var pickupQtyEl = stockSection.querySelector("[data-bcs-pickup-qty]");
+      if (pickupLabelEl) pickupLabelEl.textContent = "Pickup in " + branchCity + ":";
+      if (pickupQtyEl) pickupQtyEl.textContent = "...";
+    }
+  }
+
+  // Called after Storefront API resolves with real data.
+  function applyInventoryData(stockSection, result, branch) {
+    var totalQty = (result && result.totalQty != null) ? result.totalQty : getShopifyQty(stockSection);
+    var branchCity = branch ? (branch.city || branch.name || "") : "";
+
+    // Ship row — national total
+    var shipRow = stockSection.querySelector("[data-bcs-ship-row]");
+    if (shipRow) {
+      shipRow.style.display = "";
+      shipRow.className = "bcs-card__stock " + (totalQty > 0 ? "bcs-card__stock--green" : "bcs-card__stock--gray");
+    }
+    var shipLabel = shipRow ? shipRow.querySelector(".bcs-card__stock-label") : null;
+    var shipQtyEl = stockSection.querySelector("[data-bcs-ship-qty]");
+    if (totalQty > 0) {
       if (shipLabel) shipLabel.textContent = "Ready to ship:";
-      if (shipQtyEl) shipQtyEl.textContent = shopifyQty.toLocaleString();
+      if (shipQtyEl) shipQtyEl.textContent = totalQty.toLocaleString();
     } else {
       if (shipLabel) shipLabel.textContent = "Available to Order";
       if (shipQtyEl) shipQtyEl.textContent = "";
     }
 
+    // Pickup row — branch-specific
     var pickupRow = stockSection.querySelector("[data-bcs-pickup-row]");
-    if (pickupRow) {
-      pickupRow.style.display = "";
-      pickupRow.className = "bcs-card__stock bcs-card__stock--green";
-    }
-    var pickupLabelEl = stockSection.querySelector("[data-bcs-pickup-label]");
-    var pickupQtyEl = stockSection.querySelector("[data-bcs-pickup-qty]");
-    if (pickupLabelEl) pickupLabelEl.textContent = "Pickup in " + branchCity + ":";
-    if (pickupQtyEl) pickupQtyEl.textContent = "...";
-
-    var card = stockSection.closest(".bcs-card");
-    var atcBtn = card ? card.querySelector("[data-bcs-add-to-cart]") : null;
-    if (atcBtn) {
-      atcBtn.disabled = false;
-      atcBtn.textContent = "Add to cart";
-    }
-  }
-
-  // Called after Storefront API resolves — updates only the pickup row.
-  // Ship row keeps the indexed total from showBranchImmediate.
-  function updatePickupRow(stockSection, pickupQty, pickupCity) {
-    var pickupRow = stockSection.querySelector("[data-bcs-pickup-row]");
-    if (pickupRow) {
-      pickupRow.className = "bcs-card__stock " + (pickupQty > 0 ? "bcs-card__stock--green" : "bcs-card__stock--gray");
-    }
-    var pickupLabelEl = stockSection.querySelector("[data-bcs-pickup-label]");
-    if (pickupLabelEl && pickupCity) pickupLabelEl.textContent = "Pickup in " + pickupCity + ":";
-    var pickupQtyEl = stockSection.querySelector("[data-bcs-pickup-qty]");
-    if (pickupQtyEl) pickupQtyEl.textContent = pickupQty.toLocaleString();
-
-    stockSection.setAttribute("data-bcs-inv-fetched", "true");
-  }
-
-  function showNoBranchInventory(stockSection) {
-    var qty = getShopifyQty(stockSection);
-
-    var pickupRow = stockSection.querySelector("[data-bcs-pickup-row]");
-    if (pickupRow) pickupRow.style.display = "none";
-
-    var shipRow = stockSection.querySelector("[data-bcs-ship-row]");
-    if (shipRow) {
-      shipRow.style.display = "";
-      shipRow.className = "bcs-card__stock " + (qty > 0 ? "bcs-card__stock--green" : "bcs-card__stock--gray");
-    }
-
-    var shipLabel = shipRow ? shipRow.querySelector(".bcs-card__stock-label") : null;
-    var shipQtyEl = stockSection.querySelector("[data-bcs-ship-qty]");
-
-    if (qty > 0) {
-      if (shipLabel) shipLabel.textContent = "Ready to ship:";
-      if (shipQtyEl) shipQtyEl.textContent = qty.toLocaleString();
-    } else {
-      if (shipLabel) shipLabel.textContent = "Available to Order";
-      if (shipQtyEl) shipQtyEl.textContent = "";
+    if (branch && branchCity) {
+      var pickupQty = getPickupQty(result ? result.locations : [], branch);
+      if (pickupRow) {
+        pickupRow.style.display = "";
+        pickupRow.className = "bcs-card__stock " + (pickupQty > 0 ? "bcs-card__stock--green" : "bcs-card__stock--gray");
+      }
+      var pickupLabelEl = stockSection.querySelector("[data-bcs-pickup-label]");
+      if (pickupLabelEl) pickupLabelEl.textContent = "Pickup in " + branchCity + ":";
+      var pickupQtyEl = stockSection.querySelector("[data-bcs-pickup-qty]");
+      if (pickupQtyEl) pickupQtyEl.textContent = pickupQty.toLocaleString();
+    } else if (pickupRow) {
+      pickupRow.style.display = "none";
     }
 
     var card = stockSection.closest(".bcs-card");
@@ -1014,54 +1002,36 @@ function extractQtyFromTaggedData(source, keyPattern) {
     console.log("[BCS-Inv] processCards: found", cards.length, "cards, branch:", branch ? (branch.city || branch.name) : "none");
     if (cards.length === 0) return;
 
-    // No branch in sessionStorage — try zip-fallback city before giving up
     if (!branch) {
       var fallbackCity = getZipFallbackCity();
       if (fallbackCity) {
-        console.log("[BCS-Inv] No branch selected, using zip fallback city:", fallbackCity, "for", cards.length, "cards");
+        console.log("[BCS-Inv] No branch selected, using zip fallback city:", fallbackCity);
         branch = { city: fallbackCity, name: fallbackCity };
-      } else {
-        console.log("[BCS-Inv] No branch selected — using indexed qty for", cards.length, "cards");
-        cards.forEach(function (stockSection) {
-          showNoBranchInventory(stockSection);
-        });
-        return;
       }
     }
 
-    var branchCity = branch.city || branch.name || "";
-    console.log("[BCS-Inv] Processing", cards.length, "cards, branch:", branchCity);
+    var branchCity = branch ? (branch.city || branch.name || "") : "";
+    console.log("[BCS-Inv] Processing", cards.length, "cards, branch:", branchCity || "(none)", "shopifyId:", (branch && branch.shopifyLocationId) || "(none)");
 
     cards.forEach(function (stockSection) {
       var sku = stockSection.getAttribute("data-bcs-sku") || "";
       var handle = stockSection.getAttribute("data-bcs-handle") || "";
-      if (!sku && !handle) {
-        showNoBranchInventory(stockSection);
+      if (!handle) {
+        applyInventoryData(stockSection, null, branch);
         return;
       }
 
       stockSection.setAttribute("data-bcs-inv-fetched", "pending");
-
-      // Immediately show indexed ship qty + pickup loading state
-      showBranchImmediate(stockSection, branchCity);
-
-      if (!handle) {
-        // Without a handle, we cannot request Storefront location inventory.
-        // Avoid Admin fallback for Algolia cards to prevent branch-ID mismatches.
-        showNoBranchInventory(stockSection);
-        return;
-      }
+      showLoadingState(stockSection, branchCity);
 
       fetchShopifyLocationInventory(handle, sku)
-        .then(function (nodes) {
-          if (!nodes) {
-            // Keep UI stable on failure; do not use Admin fallback here.
-            showNoBranchInventory(stockSection);
+        .then(function (result) {
+          if (!result) {
+            applyInventoryData(stockSection, null, branch);
             return;
           }
-          var pickupQty = getPickupQty(nodes, branchCity);
-          console.log("[BCS-Inv] handle:", handle, "sku:", sku, "source:storefront", "branchCity:", branchCity, "pickupQty:", pickupQty);
-          updatePickupRow(stockSection, pickupQty, branchCity);
+          console.log("[BCS-Inv] handle:", handle, "totalQty:", result.totalQty, "locations:", result.locations.length);
+          applyInventoryData(stockSection, result, branch);
         })
         .catch(function (err) {
           console.error("[BCS-Inv] Unexpected error for handle", handle, err);

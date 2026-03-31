@@ -1,6 +1,9 @@
-{%- comment %}<locksmith:dfb7>{% endcomment -%}
+{%- comment %}<locksmith:a599>{% endcomment -%}
   {%- include 'locksmith' -%}
-{%- comment %}</locksmith:dfb7>{% endcomment -%}
+{%- comment %}</locksmith:a599>{% endcomment -%}
+
+{%- include 'locksmith' -%}
+
 
 {%- liquid
     assign rtl = false
@@ -26,35 +29,6 @@
 <html class="no-js" lang="{{ request.locale.iso_code }}" dir="{% if rtl %}rtl{% else %}ltr{% endif %}">
 <head>
     {{ locksmith_initializations }}
-    <script>
-        /**
-         * Suppress Locksmith error alerts
-         *
-         * Locksmith (third-party content protection app) shows an alert dialog
-         * "Something went wrong! Please refresh and try again" when its API requests fail.
-         * This commonly occurs on the home page during session initialization or cart sync.
-         *
-         * Since these alerts disrupt UX and the errors are non-critical (Locksmith continues
-         * to function), we intercept and suppress them while logging to console for debugging.
-         *
-         * Note: The Locksmith files (snippets/locksmith*.liquid) are auto-generated and
-         * cannot be modified directly, so this workaround is necessary.
-         */
-        (function() {
-            var originalAlert = window.alert;
-            window.alert = function(message) {
-                if (message && message.includes('Something went wrong! Please refresh and try again')) {
-                    console.warn('[Locksmith Alert Suppressed]:', message);
-                    return;
-                }
-                return originalAlert.apply(this, arguments);
-            };
-        })();
-    </script>
-
-    {%- if shop.metafields.locksmith.client_key != blank -%}
-    {%- endif -%}
-
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -70,10 +44,10 @@
     <link rel="preload" href="{{ 'bundle.css' | asset_url }}" as="style">
 
     <!-- Google Fonts - Lato & Roboto -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    {% comment %} <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
-          rel="stylesheet">
+          rel="stylesheet"> {% endcomment %}
 
 
     {%- style %}
@@ -357,40 +331,6 @@
         {{- settings.custom_html_head -}}
         <!-- CC Custom Head End -->
     {%- endif -%}
-
-    {% if template.name == 'product' %}
-    <!-- Schema on PDP in Head -->
-      <script type="application/ld+json">
-        {
-            "@context": "https://schema.org/",
-            "@type": "Product",
-            "name": "{{ product.title | escape }}",
-            "image": [
-                {% for image in product.images %}
-                "{{ image | img_url: '1024x1024' }}"{% unless forloop.last %},{% endunless %}
-                {% endfor %}
-            ],
-            "description": "{{ product.description }}",
-            "brand": {
-            "@type": "Brand",
-            "name": "{{ product.vendor }}"
-            },
-            "offers": {
-            "@type": "Offer",
-            "url": "{{ shop.url }}{{ product.url }}",
-            "priceCurrency": "{{ shop.currency }}",
-            "price": "{{ product.selected_or_first_available_variant.price | money_without_currency | remove: ',' }}",
-            "itemCondition": "https://schema.org/NewCondition",
-            "availability": "{% if product.selected_or_first_available_variant.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
-            "seller": {
-                "@type": "Organization",
-                "name": "{{ shop.name | escape }}"
-            }
-            },
-            "sku": "{{ product.metafields.custom.supplier-part-number }}"
-        }
-        </script>
-    {% endif %}
 </head>
 
 <body{% if settings.animations_enabled != "disabled" %} class="cc-animate-enabled"{% endif %}>
@@ -565,8 +505,55 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 {%- endif -%}
 
 {% render 'zip-code-modal', context: 'entry' %}
+{% render 'klaviyo-cart-tracker' %}
 {{ 'algolia_custom.css' | asset_url | stylesheet_tag }}
+<script>if(/[?&]q=/.test(location.search))document.body.classList.add('bcs-search-pending');</script>
 <script>window.bcsCustomer = {{ customer | json | default: 'null' }};</script>
 <script src="{{ 'algolia_custom_hooks.js' | asset_url }}" defer="defer"></script>
+
+<!-- C:Hub P21 Order Number Swap -->
+<script>
+(function () {
+  function swapAllOrderNumbers(root) {
+    const orders = window.__CHAE?.customer?.orders || [];
+    orders.forEach(order => {
+      const p21Number = order?.metaValues?.order_number || order?.metaValues?.p21_order_no;
+      if (!p21Number) return;
+
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.textContent.trim() === order.name) {
+          if (!node.parentElement?.closest('[class*="meta"], [class*="additional"], [class*="detail-bottom"]')) {
+            node.textContent = `#${p21Number}`;
+          }
+        }
+      }
+    });
+  }
+
+  function swapOrderNumber() {
+    const root = document.querySelector('accounts-hub')?.shadowRoot;
+    if (!root) return;
+    swapAllOrderNumbers(root);
+  }
+
+  window.addEventListener('hashchange', swapOrderNumber);
+
+  let attempts = 0;
+  const init = setInterval(() => {
+    const root = document.querySelector('accounts-hub')?.shadowRoot;
+    if (root || ++attempts > 33) {
+      clearInterval(init);
+      if (root) {
+        new MutationObserver(swapOrderNumber).observe(root, { childList: true, subtree: true });
+        swapOrderNumber();
+      }
+    }
+  }, 300);
+})();
+</script>
+<!-- End C:Hub P21 Order Number Swap -->
+
 </body>
 </html>

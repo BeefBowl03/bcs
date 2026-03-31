@@ -164,6 +164,19 @@
       assign messages = section.blocks | where: "type", "message"
       assign message_is_over_image = false
       for message in messages
+        comment
+          <locksmith:a27e> Code added automatically by the Locksmith app. Do not modify or remove.
+        endcomment
+        capture var
+          render 'locksmith-variables', scope: 'subject', subject: message, variable: 'transparent'
+        endcapture
+        if var == "true"
+        else
+          continue
+        endif
+        comment
+          </locksmith:a27e> End Locksmith code block.
+        endcomment
         assign stripped_title = message.settings.title | strip_html
         if stripped_title != blank and message.settings.show_over_media
           assign message_is_over_image = true
@@ -176,6 +189,9 @@
       {%- assign num_messages = 0 -%}
       <div class="product-messages absolute pointer-events-none">
         {%- for message in messages -%}
+          {%- comment %}<locksmith:97e0>{% endcomment -%}
+            {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: message, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+          {%- comment %}</locksmith:97e0>{% endcomment -%}
           {%- assign stripped_title = message.settings.title | strip_html -%}
           {%- if stripped_title != blank and message.settings.show_over_media -%}
             {%- assign num_messages = num_messages | plus: 1 -%}

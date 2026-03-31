@@ -88,6 +88,9 @@
     <ul class="{% if carousel %}slider__grid {% endif %}{{ grid_classes }}{% if settings.card_contain %} small__grid{% endif %}" role="list">
       {%- assign rec_count = 0 -%}
       {%- for product in recommendations.products -%}
+        {%- comment %}<locksmith:4f49>{% endcomment -%}
+          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: recommendations, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+        {%- comment %}</locksmith:4f49>{% endcomment -%}
         {%- if is_cart -%}
           {%- liquid
             if rec_count == products_to_show

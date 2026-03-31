@@ -1,15 +1,5 @@
 {{ 'customer.css' | asset_url | stylesheet_tag }}
 
-{%- liquid
-  assign show_dev_fields = request.design_mode
-
-  if show_dev_fields == false and request.query_string != blank
-    if request.query_string contains 'debug=1'
-      assign show_dev_fields = true
-    endif
-  endif
--%}
-
 <div class="container">
   {%- if customer -%}
     <bcs-b2b-profile-form>
@@ -21,44 +11,31 @@
       </div>
 
       <form class="form form-width mx-auto" data-b2b-profile-form novalidate>
-        {%- comment -%} Hidden customer info for API integration {%- endcomment -%}
-        <input type="hidden" name="customer_id" value="{{ customer.id }}" data-b2b-customer-id>
+        {%- comment -%} Hidden customer info for future API integration {%- endcomment -%}
+        <input type="hidden" name="customer_id" value="{{ customer.id }}">
         <input type="hidden" name="customer_email" value="{{ customer.email }}">
         <input type="hidden" name="customer_name" value="{{ customer.name }}">
 
-        {%- if show_dev_fields -%}
-          <div class="form__field">
-            <label class="label" for="shopify-customer-gid">Shopify Customer GID (dev override)</label>
-            <input
-                    type="text"
-                    class="input w-full"
-                    id="shopify-customer-gid"
-                    name="customer_gid"
-                    data-b2b-customer-gid
-                    placeholder="gid://shopify/Customer/<ID>"
-                    autocomplete="off">
-          </div>
-        {%- endif -%}
-
         <div class="form__field required">
-          <label class="label" for="bcs-account-number">BCS Account Number</label>
-          <input
-                  type="text"
-                  class="input w-full"
-                  id="bcs-account-number"
-                  name="bcs_account_number"
-                  data-b2b-account-number
-                  autocomplete="off"
-                  aria-required="true"
-                  required>
+          <label class="label" for="p21-account-number">P21 Account Number</label>
+          <input type="text"
+                 class="input w-full"
+                 id="p21-account-number"
+                 name="p21_account_number"
+                 data-b2b-account-number
+                 autocomplete="off"
+                 aria-required="true"
+                 required>
         </div>
 
+        {%- comment -%} Placeholder for future lookup fields (company name, address, etc.) {%- endcomment -%}
         <div data-b2b-profile-fields></div>
 
         <div class="mt-6">
           <button type="submit" class="btn btn--primary w-full" data-b2b-submit>Link Account</button>
         </div>
 
+        {%- comment -%} Success/error message area {%- endcomment -%}
         <div class="mt-6 hidden" data-b2b-message></div>
       </form>
     </bcs-b2b-profile-form>
@@ -86,7 +63,7 @@
       "type": "textarea",
       "id": "description",
       "label": "Description",
-      "default": "Enter your BCS account number to link your Shopify account with your company profile."
+      "default": "Enter your P21 account number to link your Shopify account with your company profile."
     }
   ]
 }

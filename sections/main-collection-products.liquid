@@ -55,6 +55,19 @@
     if settings.prod_card_image_ratio == 'shortest'
       assign image_ratio = 0
       for product in collection.products
+        comment
+          <locksmith:1478> Code added automatically by the Locksmith app. Do not modify or remove.
+        endcomment
+        capture var
+          render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: collection, variable: 'transparent'
+        endcapture
+        if var == "true"
+        else
+          continue
+        endif
+        comment
+          </locksmith:1478> End Locksmith code block.
+        endcomment
         if product.featured_media.preview_image.aspect_ratio > image_ratio
           assign image_ratio = product.featured_media.preview_image.aspect_ratio
         endif
@@ -62,6 +75,19 @@
     elsif settings.prod_card_image_ratio == 'tallest'
       assign image_ratio = 99
       for product in collection.products
+        comment
+          <locksmith:9041> Code added automatically by the Locksmith app. Do not modify or remove.
+        endcomment
+        capture var
+          render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: collection, variable: 'transparent'
+        endcapture
+        if var == "true"
+        else
+          continue
+        endif
+        comment
+          </locksmith:9041> End Locksmith code block.
+        endcomment
         if product.featured_media.preview_image.aspect_ratio < image_ratio
           assign image_ratio = product.featured_media.preview_image.aspect_ratio
         endif
@@ -155,8 +181,14 @@
             {%- endfor -%}
 
             {%- assign rendered_product_ids = "" -%}
+            {%- comment %}<locksmith:c25e>{% endcomment -%}
+              {%- assign locksmith_1e6f_forloop__size = 0 %}{%- for product in collection.products -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: collection, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_1e6f_forloop__size = locksmith_1e6f_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_1e6f_forloop__index = nil -%}
+            {%- comment %}</locksmith:c25e>{% endcomment -%}
             {%- for product in collection.products -%}
-              {%- assign product_index = forloop.index -%}
+              {%- comment %}<locksmith:985b>{% endcomment -%}
+                {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_1e6f_forloop__index == nil %}{% assign locksmith_1e6f_forloop__index = 1 %}{% assign locksmith_1e6f_forloop__index0 = 0 %}{% else %}{% assign locksmith_1e6f_forloop__index = locksmith_1e6f_forloop__index | plus: 1 %}{% assign locksmith_1e6f_forloop__index0 = locksmith_1e6f_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_1e6f_forloop__index == 1 %}{% assign locksmith_1e6f_forloop__first = true %}{% else %}{% assign locksmith_1e6f_forloop__first = false %}{% endif %}{% if locksmith_1e6f_forloop__index == locksmith_1e6f_forloop__size %}{% assign locksmith_1e6f_forloop__last = true %}{% else %}{% assign locksmith_1e6f_forloop__last = false %}{% endif %}{% assign locksmith_1e6f_forloop__rindex = locksmith_1e6f_forloop__size | minus: locksmith_1e6f_forloop__index | minus: 1 %}{% assign locksmith_1e6f_forloop__rindex0 = locksmith_1e6f_forloop__size | minus: locksmith_1e6f_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
+              {%- comment %}</locksmith:985b>{% endcomment -%}
+              {%- assign product_index = locksmith_1e6f_forloop__index -%}
               {%- for block in section.blocks -%}
                 {%- liquid
                   assign show_promo = false

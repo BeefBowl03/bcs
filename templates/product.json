@@ -41,7 +41,7 @@
         "variant-picker": {
           "type": "variant-picker",
           "settings": {
-            "selector_style": "dropdown",
+            "selector_style": "buttons",
             "enable_dynamic_availability": true,
             "dynamic_availability_downwards": false,
             "show_backorder_text": true,
@@ -103,7 +103,7 @@
           "type": "complementary",
           "settings": {
             "heading": "You may also need:",
-            "products_to_show": 2,
+            "products_to_show": 3,
             "layout": "list"
           }
         }
@@ -187,18 +187,17 @@
     "featured_collection_78aQPj": {
       "type": "featured-collection",
       "custom_css": [
-        "h2.section__heading {margin-top: 30px;}",
-        ".bcs-card__title {font-size: 18px; font-weight: 600;}"
+        "h2.section__heading {margin-top: 30px;}"
       ],
       "name": "Featured collection",
       "settings": {
-        "title": "You may also need",
+        "title": "Featured Products",
         "heading_align": "text-start",
         "show_view_all": true,
         "collection": "frontpage",
         "layout": "carousel",
         "card_size_mobile": "small",
-        "card_size": "medium",
+        "card_size": "small",
         "products_to_show": 8,
         "show_highlight_products": true,
         "show_promo_info": false,
@@ -213,32 +212,24 @@
     },
     "recommendations": {
       "type": "product-recommendations",
-      "custom_css": [
-        "h2.section__heading {margin-top: 30px;}",
-        ".bcs-card__title {font-size: 18px; font-weight: 400;}"
-      ],
       "settings": {
         "heading": "Related Products",
         "heading_align": "text-start",
         "layout": "carousel",
         "card_size_mobile": "small",
-        "card_size": "medium",
+        "card_size": "small",
         "products_to_show": 8
       }
     },
     "recently-viewed": {
       "type": "recently-viewed",
-      "custom_css": [
-        "h2.section__heading {margin-top: 30px;}",
-        ".bcs-card__title {font-size: 18px; font-weight: 400;}"
-      ],
       "name": "Recently Search",
       "settings": {
         "heading": "Recently Searched Products",
         "heading_align": "text-start",
         "layout": "carousel",
         "card_size_mobile": "small",
-        "card_size": "medium",
+        "card_size": "small",
         "limit": 8
       }
     },

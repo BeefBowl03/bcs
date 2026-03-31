@@ -104,7 +104,6 @@
     "custom_label_bg_color": "#ff580d",
     "custom_label_text_color": "#ffffff",
     "card_colors_style": "native",
-    "enable_predictive_search": false,
     "predictive_search_limit": 5,
     "predictive_search_show_vendor": true,
     "predictive_search_show_price": true,
@@ -112,7 +111,6 @@
     "search_input_placeholder_1": "Search by product, category, or keyword",
     "search_input_placeholder_2": "",
     "search_input_placeholder_3": "",
-    "search_input_font": "body",
     "speech_icon_color": "#ff580d",
     "superscript_decimals": false,
     "cart_icon": "cart",
@@ -167,6 +165,82 @@
         "disabled": false,
         "settings": {}
       },
+      "406024653658000078": {
+        "type": "shopify://apps/pluralcart/blocks/add-product-embed/6d5574dc-9fb8-484c-96e4-d6123e2934d8",
+        "disabled": true,
+        "settings": {
+          "use_default_carts": false,
+          "embed_button": true,
+          "customer_tags": "",
+          "button_class": "aasaved-cart-trigger",
+          "button_color": "",
+          "button_text_color": "",
+          "button_full_width": true,
+          "button_vertical_padding": 10,
+          "button_horizontal_padding": 10,
+          "button_border_radius": 0,
+          "button_icon": true,
+          "button_icon_html": "<svg width=\"24\" height=\"24\" viewbox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M23 17V22.5C23 22.7761 22.7761 23 22.5 23H1.5C1.22386 23 1 22.7761 1 22.5V17\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"></path><path d=\"M12 1V16M12 16L6 10M12 16L18 10\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+          "show_id": true,
+          "trigger_button_text": "Save Product",
+          "modal_title_text": "Save Product",
+          "create_new_section_text": "Create new",
+          "create_new_placeholder_text": "My new collection",
+          "existing_section_text": "Save to existing",
+          "create_new_text": "Save",
+          "view_all_text": "View all",
+          "load_more_text": "Load More",
+          "success_text": "Item saved to",
+          "error_text": "An error occurred",
+          "login_text": "Log in to save",
+          "login_create_text": "Log in to create a new collection"
+        }
+      },
+      "5073133894706448843": {
+        "type": "shopify://apps/pluralcart/blocks/save-cart-embed/6d5574dc-9fb8-484c-96e4-d6123e2934d8",
+        "disabled": false,
+        "settings": {
+          "target": "cart-summary",
+          "embed_parent_container": "cart-summary",
+          "button_class": "button btn btn--secondary w-full",
+          "allow_outside_cart_page": true,
+          "show_view_carts": false,
+          "show_save_cart": true,
+          "show_send_to_sales": false,
+          "customer_tags": "",
+          "show_modal": true,
+          "show_id": true,
+          "view_carts_button": "View Carts",
+          "save_cart_button": "Save Cart for Later",
+          "send_to_sales_button": "Send to Sales",
+          "empty_cart_text": "You must have items in your cart",
+          "modal_title_text": "Save Cart",
+          "create_new_section_text": "Create new",
+          "create_new_placeholder_text": "My new cart",
+          "existing_section_text": "Save to existing",
+          "create_new_text": "Save",
+          "view_all_text": "View all",
+          "load_more_text": "Load More",
+          "success_text": "Cart saved to",
+          "error_text": "An error occurred",
+          "login_text": "Log in to save",
+          "login_create_text": "Log in to create a new saved cart"
+        }
+      },
+      "15683396631634586217": {
+        "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
+        "disabled": true,
+        "settings": {
+          "button_color": "#168935",
+          "secondary_color": "#ffffff",
+          "ternary_color": "#6a6a6a",
+          "button_icon": "chat_bubble",
+          "button_text": "no_text",
+          "button_horizontal_position": "bottom_right",
+          "button_vertical_position": "lowest",
+          "greeting_message": "Hello - we're happy you're here! How can we help you find what you're looking for today?"
+        }
+      },
       "9776720720251544092": {
         "type": "shopify://apps/helium-customer-fields/blocks/app-embed/bab58598-3e6a-4377-aaaa-97189b15f131",
         "disabled": false,
@@ -179,9 +253,58 @@
           "enable_js_api": false
         }
       },
+      "16881471024131275657": {
+        "type": "shopify://apps/searchanise-search-filter/blocks/app-embed/d8f24ada-02b1-458a-bbeb-5bf16d5c921e",
+        "disabled": true,
+        "settings": {}
+      },
+      "3703718642129649661": {
+        "type": "shopify://apps/casper-cart-sync/blocks/cross-device-cart/3e8e9213-3920-4806-a1c5-772d07bb1e4e",
+        "disabled": true,
+        "settings": {
+          "reload": true,
+          "not_replace_with_empty": false,
+          "clear_after_logout": false
+        }
+      },
       "14082181514032464150": {
         "type": "shopify://apps/o-request-a-quote/blocks/omgrfq_script/5f4ac0e6-8a57-4f3d-853e-0194eab86273",
+        "disabled": false,
+        "settings": {}
+      },
+      "11391643856454973168": {
+        "type": "shopify://apps/pluralcart/blocks/tools/6d5574dc-9fb8-484c-96e4-d6123e2934d8",
+        "disabled": false,
+        "settings": {}
+      },
+      "14832512241302024094": {
+        "type": "shopify://apps/pluralcart/blocks/list-carts/6d5574dc-9fb8-484c-96e4-d6123e2934d8",
+        "disabled": false,
+        "settings": {
+          "target": "list-saved-carts",
+          "table_class": "",
+          "items_per_page": 20,
+          "section_title_text": "Saved Lists",
+          "empty_text": "You haven't saved any lists yet. You can add products to a saved list from the product or cart page.",
+          "table_head_id_text": "ID",
+          "table_head_date_text": "Date",
+          "table_head_title_text": "Title",
+          "table_head_count_text": "Item Count"
+        }
+      },
+      "13786924369225772985": {
+        "type": "shopify://apps/c-hub-customer-accounts/blocks/accounts-everywhere/0fb3ba0b-4c65-4919-a85a-48bc2d368e9c",
+        "disabled": false,
+        "settings": {}
+      },
+      "5017882195547572635": {
+        "type": "shopify://apps/sc-easy-redirects/blocks/app/be3f8dbd-5d43-46b4-ba43-2d65046054c2",
         "disabled": true,
+        "settings": {}
+      },
+      "9305901301634205573": {
+        "type": "shopify://apps/firecart/blocks/firecart/0602273e-dcaf-4351-87e2-9b7ab0328598",
+        "disabled": false,
         "settings": {}
       },
       "855628211100114053": {
@@ -189,10 +312,17 @@
         "disabled": false,
         "settings": {}
       },
-      "11735689235857492391": {
-        "type": "shopify://apps/algolia-ai-search-discovery/blocks/autocomplete/57bb7f86-d5fe-4d43-96ca-3953324494cf",
-        "disabled": false,
-        "settings": {}
+      "3369304065641927139": {
+        "type": "shopify://apps/b2b-order-agent/blocks/moonlight/6a0a62a4-d336-4c2a-98d9-5000b60d9626",
+        "disabled": true,
+        "settings": {
+          "primary_background_colour": "#6a6a6a",
+          "primary_foreground_colour": "#ffffff",
+          "secondary_background_colour": "#dfdfdf",
+          "secondary_foreground_colour": "#000000",
+          "border_colour": "#e5e7eb",
+          "accent_colour": "#39b54a"
+        }
       }
     }
   },

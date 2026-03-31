@@ -10,9 +10,6 @@
   <script src="{{ 'cart-items.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
 
-{{ 'cart-item-tagging.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'cart-item-tagging.js' | asset_url }}" defer="defer"></script>
-
 {%- liquid
   if is_drawer
     assign section_id = 'cart-drawer'
@@ -242,76 +239,6 @@
               {%- endif -%}
             </td>
           </tr>
-
-          {%- comment -%} ── Tagging row ────────────────────────────────────── {%- endcomment -%}
-          <tr class="cart-item__tagging-row" id="cart-tagging-row-{{ item.index | plus: 1 }}">
-            <td colspan="4" class="cart-item__tagging-cell pb-4 pt-0">
-              <div class="cart-item-tagging"
-                   data-item-index="{{ item.index | plus: 1 }}"
-                   data-item-key="{{ item.key }}"
-                   data-item-qty="{{ item.quantity }}"
-                   data-unit-tags="{{ item.properties['_unit_tags'] | escape }}">
-
-                <button type="button"
-                        class="cart-item-tagging__trigger"
-                        aria-expanded="false"
-                        aria-controls="tagging-panel-{{ item.index | plus: 1 }}">
-                  {% render 'icon-tags' %}
-                  <span>Tagging</span>
-                  {%- if item.properties['Tag'] != blank -%}
-                    <span class="cart-item-tagging__badge">{{ item.properties['Tag'] }}</span>
-                  {%- elsif item.properties['_unit_tags'] != blank -%}
-                    <span class="cart-item-tagging__badge">
-                      {{ item.properties['_unit_tags'] | split: '|' | size }} tags applied
-                    </span>
-                  {%- endif -%}
-                </button>
-
-                <div class="cart-item-tagging__panel" id="tagging-panel-{{ item.index | plus: 1 }}" hidden>
-                  <p class="text-sm mt-3 mb-2">
-                    How do you want to tag your product?
-                    <span class="text-theme-light">(Tags are limited to 1–20 characters)</span>
-                  </p>
-                  <div class="flex items-center gap-6 flex-wrap">
-                    <label class="flex items-center gap-2 text-sm cursor-pointer">
-                      <input type="radio"
-                             name="tag-mode-{{ item.index | plus: 1 }}"
-                             value="same"
-                             class="cart-item-tagging__mode-radio"
-                             {% if item.properties['Tag'] != blank %}checked{% endif %}>
-                      Same tag for all items.
-                    </label>
-                    <label class="flex items-center gap-2 text-sm cursor-pointer">
-                      <input type="radio"
-                             name="tag-mode-{{ item.index | plus: 1 }}"
-                             value="individual"
-                             class="cart-item-tagging__mode-radio"
-                             {% if item.properties['_unit_tags'] != blank %}checked{% endif %}>
-                      Tag every item individually.
-                    </label>
-                  </div>
-
-                  <div class="cart-item-tagging__same-tag mt-3"
-                       {% if item.properties['Tag'] == blank %}hidden{% endif %}>
-                    <div class="flex items-center gap-3 flex-wrap">
-                      <input type="text"
-                             class="input cart-item-tagging__same-input"
-                             placeholder="Enter a tag"
-                             maxlength="20"
-                             value="{{ item.properties['Tag'] | escape }}"
-                             style="max-width: 240px;">
-                      <button type="button" class="btn btn--secondary cart-item-tagging__same-apply">
-                        Apply
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </td>
-          </tr>
-          {%- comment -%} ── End tagging row ─────────────────────────────────── {%- endcomment -%}
-
         {%- endfor -%}
       </tbody>
     </table>
@@ -327,52 +254,4 @@
   {%- if is_drawer -%}
     <div class="alert mt-6 bg-error-bg text-error-text" id="cart-errors" role="alert" hidden></div>
   {%- endif -%}
-
-  {%- comment -%} ── Individual tagging modal ──────────────────────────────── {%- endcomment -%}
-  <div class="cart-tagging-modal" id="cart-tagging-modal" role="dialog"
-       aria-modal="true" aria-labelledby="cart-tagging-modal-title" hidden>
-    <div class="cart-tagging-modal__overlay"></div>
-    <div class="cart-tagging-modal__dialog">
-      <button type="button" class="cart-tagging-modal__close" aria-label="Close">
-        {% render 'icon-close' %}
-      </button>
-
-      <h2 class="h5 mb-6" id="cart-tagging-modal-title">Tag every item individually.</h2>
-
-      <div class="cart-tagging-modal__content">
-        <div class="cart-tagging-modal__inputs-col">
-          <div class="cart-tagging-modal__col-header">
-            <span class="cart-tagging-modal__item-label font-bold text-sm">Item #</span>
-            <span class="font-bold text-sm">Tag</span>
-          </div>
-          <div id="cart-tagging-modal-rows"></div>
-          <p class="text-sm mt-4 mb-4">To apply tagging, all fields are required.</p>
-          <div class="flex gap-3 flex-wrap">
-            <button type="button" class="btn btn--primary" id="cart-tagging-modal-apply">Apply</button>
-            <button type="button" class="btn btn--secondary cart-tagging-modal__cancel">Cancel</button>
-            <button type="button" class="btn" id="cart-tagging-modal-reset">Reset</button>
-          </div>
-        </div>
-
-        <div class="cart-tagging-modal__paste-col">
-          <p class="text-sm mb-4">
-            Enter tags one per line, or copy and paste from Excel.
-            For fixed tagging, fill out one line. For flex tagging enter
-            as many tags as items. Tags are limited to 20 characters.
-          </p>
-          <label class="font-bold text-sm block mb-2" for="cart-tagging-modal-paste">
-            Paste tags here.
-          </label>
-          <textarea class="input w-full"
-                    id="cart-tagging-modal-paste"
-                    rows="8"></textarea>
-          <button type="button" class="btn btn--secondary mt-3" id="cart-tagging-modal-paste-apply">
-            Update tags
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-  {%- comment -%} ── End individual tagging modal ──────────────────────────── {%- endcomment -%}
-
 </cart-items>

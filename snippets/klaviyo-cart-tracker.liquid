@@ -1,0 +1,114 @@
+<script>
+(function() {
+
+  let bcsKlaviyoTimer;
+
+  {% if customer %}
+  klaviyo.identify({
+    '$email': '{{ customer.email }}',
+    '$first_name': '{{ customer.first_name }}',
+    '$last_name': '{{ customer.last_name }}'
+  });
+  {% endif %}
+
+  function getBranchLocation() {
+    var cityEl = document.querySelector('.branch-location-info .city');
+    var stateEl = document.querySelector('.branch-location-info .state');
+    if (cityEl && stateEl) {
+      var city = cityEl.textContent.trim();
+      var state = stateEl.textContent.trim();
+      if (city && state) return city + ', ' + state;
+    }
+    return '';
+  }
+
+  function bcsKlaviyoTrackCart() {
+    clearTimeout(bcsKlaviyoTimer);
+    bcsKlaviyoTimer = setTimeout(function() {
+
+      fetch('/cart.js')
+        .then(function(r) { return r.json(); })
+        .then(function(cart) {
+
+          if (!cart.items || cart.items.length === 0) return;
+
+          var nearestBranch = getBranchLocation();
+
+          var items = cart.items.map(function(item) {
+            return {
+              product_title: item.product_title,
+              variant_title: item.variant_title,
+              vendor: item.vendor,
+              product_url: window.location.origin + item.url,
+              image_url: item.image,
+              sku: item.sku,
+              price: (item.price / 100).toFixed(2),
+              line_price: (item.line_price / 100).toFixed(2),
+              quantity: item.quantity
+            };
+          });
+
+          var payload = {
+            cart_token: cart.token,
+            cart_total: (cart.total_price / 100).toFixed(2),
+            item_count: cart.item_count,
+            checkout_url: window.location.origin + "/checkout",
+            nearest_branch: nearestBranch,
+            line_items: items
+          };
+
+          klaviyo.isIdentified().then(function(identified) {
+            if (identified) {
+              klaviyo.track('Cart Updated', payload);
+            } else {
+              setTimeout(function() {
+                klaviyo.isIdentified().then(function(identified2) {
+                  if (identified2) {
+                    klaviyo.track('Cart Updated', payload);
+                  }
+                });
+              }, 2000);
+            }
+          });
+
+        })
+        .catch(function(err) {
+          console.error('Klaviyo cart track error:', err);
+        });
+
+    }, 3000);
+  }
+
+  window.addEventListener('on:line-item:change', function() {
+    bcsKlaviyoTrackCart();
+  });
+
+  document.addEventListener('on:line-item:change', function() {
+    bcsKlaviyoTrackCart();
+  });
+
+  var originalFetch = window.fetch;
+  window.fetch = function() {
+    var url = arguments[0];
+    var promise = originalFetch.apply(this, arguments);
+    if (typeof url === 'string' && url.includes('/cart/add')) {
+      promise.then(function(response) {
+        if (response.ok) { bcsKlaviyoTrackCart(); }
+        return response;
+      });
+    }
+    return promise;
+  };
+
+  var originalXHROpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method, url) {
+    if (typeof url === 'string' && url.includes('/cart/add')) {
+      this.addEventListener('load', function() {
+        if (this.status === 200) { bcsKlaviyoTrackCart(); }
+      });
+    }
+    return originalXHROpen.apply(this, arguments);
+  };
+
+})();
+</script>

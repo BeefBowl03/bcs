@@ -19,6 +19,24 @@
     },
     "17618754386e40a972": {
       "type": "apps",
+      "blocks": {
+        "pluralcart_list_carts_block_NBAnmG": {
+          "type": "shopify://apps/pluralcart/blocks/list-carts-block/6d5574dc-9fb8-484c-96e4-d6123e2934d8",
+          "settings": {
+            "table_class": "",
+            "items_per_page": 20,
+            "section_title_text": "Saved Lists",
+            "empty_text": "You haven't saved any lists yet. You can add products to a saved list from the product or cart page.",
+            "table_head_id_text": "List ID",
+            "table_head_date_text": "Date",
+            "table_head_title_text": "Title",
+            "table_head_count_text": "Item Count"
+          }
+        }
+      },
+      "block_order": [
+        "pluralcart_list_carts_block_NBAnmG"
+      ],
       "settings": {
         "full_width": false
       }

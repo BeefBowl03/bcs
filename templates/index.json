@@ -32,7 +32,7 @@
         "collection": "frontpage",
         "layout": "carousel",
         "card_size_mobile": "small",
-        "card_size": "medium",
+        "card_size": "small",
         "products_to_show": 24,
         "show_highlight_products": false,
         "show_promo_info": false,
@@ -49,7 +49,7 @@
       "type": "custom-liquid",
       "name": "Custom HTML/Liquid",
       "settings": {
-        "custom_liquid": "<div class=\"section-header\">\n<h2 class=\"h4\">Featured Partners</h2>\n</div>\n<div class=\"gallery grid sm:grid-cols-1 lg:grid-cols-1\">\n<div class=\"bcs-feature\">\n<a href=\"/collections/honeywell\"><img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Honeywell_Home_Page_Banner_Feb2026_2.png?v=1771266984\" style=\"margin-bottom:25px;\" /></a>\n</div>\n</div>\n<div class=\"gallery grid sm:grid-cols-2 lg:grid-cols-2\">\n<div class=\"bcs-feature\">\n<a href=\"/collections/belimo-products\"><img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Belimo_Home_Page_Banner_Feb2026.png?v=1771261784\" style=\"margin-bottom:25px;\"  /></a>\n</div>\n<div class=\"bcs-feature\">\n<a href=\"/collections/functional-devices\"><img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/FunctionalDevices-HomePage-Feb2026.png?v=1770745483\" style=\"margin-bottom:25px;\"  /></a>\n</div>\n</div>\n<div class=\"gallery grid sm:grid-cols-2 lg:grid-cols-2\">\n<div class=\"bcs-feature\">\n<a href=\"/collections/vykon\"><img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Vykon_Home_Page_Web_Banner_-_1240x250px.png?v=1769451702\" /></a>\n</div>\n<div class=\"bcs-feature\">\n<a href=\"/collections/siemens\"><img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Siemens-HomePage-Feb2026.png?v=1770745483\" /></a>\n</div>\n</div>",
+        "custom_liquid": "<div class=\"section-header\">\n<h2 class=\"h4\">Featured Partners</h2>\n</div>\n<div class=\"gallery grid sm:grid-cols-1 lg:grid-cols-1\">\n<div class=\"bcs-feature\">\n<a href=\"/collections/belimo-products\"><img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Belimo_Homepage_Web_Banner_Jan2026.png?v=1767731586\"\nstyle=\"margin-bottom:25px;\" /></a>\n</div>\n</div>\n<div class=\"gallery grid sm:grid-cols-2 lg:grid-cols-2\">\n<div class=\"bcs-feature\">\n<a href=\"/collections/honeywell\"><img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Honeywell_Web_Banner_Mar2026.png?v=1774896693\"  /></a>\n</div>\n<div class=\"bcs-feature\">\n<a href=\"/collections/functional-devices\"><img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/FunctionalDevices-HomePage-Feb2026.png?v=1770745483\" style=\"margin-bottom:25px;\"  /></a>\n</div>\n</div>\n<div class=\"gallery grid sm:grid-cols-2 lg:grid-cols-2\">\n<div class=\"bcs-feature\">\n<a href=\"/collections/vykon\"><img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Vykon_Home_Page_Web_Banner_-_1240x250px.png?v=1769451702\" /></a>\n</div>\n<div class=\"bcs-feature\">\n<a href=\"/collections/siemens\"><img src=\"https://cdn.shopify.com/s/files/1/0777/5118/9744/files/Siemens-HomePage-Feb2026.png?v=1770745483\" /></a>\n</div>\n</div>",
         "section_height": "default",
         "full_width": false,
         "dividers": "none",

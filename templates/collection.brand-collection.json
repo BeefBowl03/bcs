@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "collection-banner": {
@@ -16,16 +25,13 @@
     "1763057238a0c9e555": {
       "type": "apps",
       "blocks": {
-        "algolia_ai_search_discovery_instantsearch_brand": {
-          "type": "shopify://apps/algolia-ai-search-discovery/blocks/instantsearch/57bb7f86-d5fe-4d43-96ca-3953324494cf",
-          "settings": {
-            "disable_skeleton_loader": false,
-            "custom_skeleton_mockup": ""
-          }
+        "searchanise_search_filter_app_block_MfnqY3": {
+          "type": "shopify://apps/searchanise-search-filter/blocks/app-block/d8f24ada-02b1-458a-bbeb-5bf16d5c921e",
+          "settings": {}
         }
       },
       "block_order": [
-        "algolia_ai_search_discovery_instantsearch_brand"
+        "searchanise_search_filter_app_block_MfnqY3"
       ],
       "settings": {
         "full_width": false
@@ -34,7 +40,6 @@
     "collection-products": {
       "type": "main-collection-products",
       "name": "Collection Grid Fallback",
-      "disabled": true,
       "settings": {
         "products_per_page": 50,
         "card_size_mobile": "small",
