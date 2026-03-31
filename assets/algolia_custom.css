@@ -3,10 +3,14 @@
    B2B Industrial Product Catalog - Polished UI
    ========================================================================== */
 
-/* Hide search hits until Algolia routing populates the query,
-   preventing flash of empty content on page refresh with ?q= */
-body.bcs-search-pending .ais-block {
-  visibility: hidden;
+/* Hide search content until Algolia fully renders results,
+   preventing flash of empty/default content on page refresh with ?q= */
+body.bcs-search-pending #main-content {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+body.bcs-search-revealed #main-content {
+  transition: opacity 0.15s ease;
 }
 
 /* --- Reset Algolia defaults that conflict --- */
