@@ -19,6 +19,19 @@
 // ---------------------------------------------------------------
 var BCS_REQUEST_ACCESS_URL = "/pages/contact";
 
+function bcsGetBranchCity() {
+  try {
+    var stored = sessionStorage.getItem("branchLocationInformation");
+    if (!stored) return "";
+    var parsed = JSON.parse(stored);
+    if (!parsed) return "";
+    var city = parsed.city || parsed.name || "";
+    var lc = city.toLowerCase();
+    if (lc === "ecommerce" || lc === "e-commerce") return "";
+    return city;
+  } catch (e) { return ""; }
+}
+
 function bcsIsRestricted(hit) {
   var classId = hit.meta && hit.meta.custom && hit.meta.custom["restricted-class-id"];
   if (!classId) {
@@ -68,18 +81,9 @@ document.addEventListener("algolia.hooks.initialize", function () {
       var _rawLabel = hit.named_tags && hit.named_tags.label;
       var labelBadge = Array.isArray(_rawLabel) ? (_rawLabel[0] || "") : (_rawLabel || "");
 
-      // Read branch city from sessionStorage for pickup label
-      var branchCity = "";
-      try {
-        var stored = sessionStorage.getItem("branchLocationInformation");
-        if (stored) {
-          var parsed = JSON.parse(stored);
-          if (parsed) branchCity = parsed.city || parsed.name || "";
-        }
-      } catch (e) { /* ignore */ }
+      var branchCity = bcsGetBranchCity();
       var pickupLabel = branchCity ? "Pickup in " + branchCity : "Pickup";
 
-      // Use plain string vars for +/- to avoid tagged template literal issues
       var minusSign = "-";
       var plusSign = "+";
 
@@ -227,15 +231,7 @@ document.addEventListener("algolia.hooks.initialize", function () {
       var _rawLabel = hit.named_tags && hit.named_tags.label;
       var labelBadge = Array.isArray(_rawLabel) ? (_rawLabel[0] || "") : (_rawLabel || "");
 
-      // Read branch city from sessionStorage for pickup label
-      var branchCity = "";
-      try {
-        var stored = sessionStorage.getItem("branchLocationInformation");
-        if (stored) {
-          var parsed = JSON.parse(stored);
-          if (parsed) branchCity = parsed.city || parsed.name || "";
-        }
-      } catch (e) { /* ignore */ }
+      var branchCity = bcsGetBranchCity();
       var pickupLabel = branchCity ? "Pickup in " + branchCity : "Pickup";
 
       var isRestricted = bcsIsRestricted(hit);
@@ -1095,8 +1091,15 @@ var _bcsRedirected = false;
     stockSection.setAttribute("data-bcs-inv-fetched", "true");
   }
 
+  function isEcommerceBranch(b) {
+    if (!b) return false;
+    var c = (b.city || b.name || "").toLowerCase();
+    return c === "ecommerce" || c === "e-commerce";
+  }
+
   function processCards() {
     var branch = getBranchInfo();
+    if (isEcommerceBranch(branch)) branch = null;
     var cards = document.querySelectorAll("[data-bcs-stock][data-bcs-sku]:not([data-bcs-inv-fetched])");
     if (cards.length === 0) return;
 
@@ -1171,6 +1174,7 @@ var _bcsRedirected = false;
   function onBranchChange() {
     _storefrontCache = {};
     var branch = getBranchInfo();
+    if (isEcommerceBranch(branch)) branch = null;
     var branchCity = branch ? (branch.city || branch.name || "") : "";
     var pickupLabelText = branchCity ? "Pickup in " + branchCity : "Pickup";
 
