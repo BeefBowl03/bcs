@@ -210,16 +210,44 @@
         "button_style": "btn btn--primary"
       }
     },
-    "recommendations": {
-      "type": "product-recommendations",
-      "settings": {
-        "heading": "Related Products",
-        "heading_align": "text-start",
-        "layout": "carousel",
-        "card_size_mobile": "small",
-        "card_size": "small",
-        "products_to_show": 8
-      }
+    "algolia_recommend_related": {
+      "type": "apps",
+      "blocks": {
+        "algolia_recommend_related_block": {
+          "type": "shopify://apps/algolia-ai-search-discovery/blocks/recommend/57bb7f86-d5fe-4d43-96ca-3953324494cf",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "algolia_recommend_related_block"
+      ],
+      "settings": {}
+    },
+    "algolia_recommend_fbt": {
+      "type": "apps",
+      "blocks": {
+        "algolia_recommend_fbt_block": {
+          "type": "shopify://apps/algolia-ai-search-discovery/blocks/recommend/57bb7f86-d5fe-4d43-96ca-3953324494cf",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "algolia_recommend_fbt_block"
+      ],
+      "settings": {}
+    },
+    "algolia_recommend_similar": {
+      "type": "apps",
+      "blocks": {
+        "algolia_recommend_similar_block": {
+          "type": "shopify://apps/algolia-ai-search-discovery/blocks/recommend/57bb7f86-d5fe-4d43-96ca-3953324494cf",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "algolia_recommend_similar_block"
+      ],
+      "settings": {}
     },
     "recently-viewed": {
       "type": "recently-viewed",
@@ -256,7 +284,9 @@
     "main",
     "details",
     "featured_collection_78aQPj",
-    "recommendations",
+    "algolia_recommend_related",
+    "algolia_recommend_fbt",
+    "algolia_recommend_similar",
     "recently-viewed",
     "custom_liquid_C4FBTB",
     "17617964026bc09483"

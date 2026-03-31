@@ -217,11 +217,25 @@
       "settings": {
         "full_width": false
       }
+    },
+    "algolia_recommend_trending": {
+      "type": "apps",
+      "blocks": {
+        "algolia_recommend_trending_block": {
+          "type": "shopify://apps/algolia-ai-search-discovery/blocks/recommend/57bb7f86-d5fe-4d43-96ca-3953324494cf",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "algolia_recommend_trending_block"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "custom_liquid_mRVCjD",
     "2b6638e0-7b54-4420-a891-39abab8a2a2b",
+    "algolia_recommend_trending",
     "custom_liquid_Tj6PPQ",
     "promo_grid_dCeapW",
     "featured_blog_37Jx98",
