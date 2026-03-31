@@ -312,6 +312,11 @@
         "disabled": false,
         "settings": {}
       },
+      "11735689235857492391": {
+        "type": "shopify://apps/algolia-ai-search-discovery/blocks/autocomplete/57bb7f86-d5fe-4d43-96ca-3953324494cf",
+        "disabled": false,
+        "settings": {}
+      },
       "3369304065641927139": {
         "type": "shopify://apps/b2b-order-agent/blocks/moonlight/6a0a62a4-d336-4c2a-98d9-5000b60d9626",
         "disabled": true,
