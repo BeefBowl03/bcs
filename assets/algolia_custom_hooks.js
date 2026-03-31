@@ -897,26 +897,52 @@ function extractQtyFromTaggedData(source, keyPattern) {
     return _storefrontCache[cacheKey];
   }
 
-  // Match branch to a Storefront API storeAvailability node by Shopify location ID.
+  // BCS branch name → Shopify location name aliases (when they diverge)
+  var BRANCH_NAME_ALIASES = {
+    "Virginia Beach": "San Diego"
+  };
+
+  // Match branch to a Storefront API storeAvailability node.
+  // Primary: match by branch name against location name.
+  // Fallback: match by shopifyLocationId against location GID suffix.
   function getPickupQty(locations, branch) {
     if (!locations || locations.length === 0) return 0;
-    var shopifyId = (branch && branch.shopifyLocationId) || "";
-    if (!shopifyId) {
-      console.warn("[BCS-Inv] No shopifyLocationId on branch — cannot match pickup location");
+    var branchName = (branch && (branch.name || branch.city)) || "";
+    if (!branchName) {
+      console.warn("[BCS-Inv] No branch name — cannot match pickup location");
       return 0;
     }
 
+    var namesToMatch = [branchName.toLowerCase()];
+    if (BRANCH_NAME_ALIASES[branchName]) namesToMatch.push(BRANCH_NAME_ALIASES[branchName].toLowerCase());
+
     for (var i = 0; i < locations.length; i++) {
       var node = locations[i] || {};
-      var nodeLocId = node.locationId || "";
-      if (nodeLocId && (nodeLocId === shopifyId || nodeLocId.endsWith("/" + shopifyId))) {
+      var locName = (node.locationName || "").toLowerCase();
+      if (locName && namesToMatch.indexOf(locName) !== -1) {
         var qty = Number(node.quantityAvailable || 0);
         if (Number.isNaN(qty) || qty < 0) qty = 0;
-        console.log("[BCS-Inv] Matched location:", node.locationName, "id:", nodeLocId, "qty:", qty);
+        console.log("[BCS-Inv] Matched location by name:", node.locationName, "qty:", qty);
         return qty;
       }
     }
-    console.log("[BCS-Inv] No location matched shopifyId:", shopifyId, "in", locations.map(function (n) { return n.locationName + ":" + n.locationId; }));
+
+    // Fallback: ID match
+    var shopifyId = (branch && branch.shopifyLocationId) || "";
+    if (shopifyId) {
+      for (var j = 0; j < locations.length; j++) {
+        var n = locations[j] || {};
+        var nodeLocId = n.locationId || "";
+        if (nodeLocId && (nodeLocId === shopifyId || nodeLocId.endsWith("/" + shopifyId))) {
+          var q = Number(n.quantityAvailable || 0);
+          if (Number.isNaN(q) || q < 0) q = 0;
+          console.log("[BCS-Inv] Matched location by ID:", n.locationName, "id:", nodeLocId, "qty:", q);
+          return q;
+        }
+      }
+    }
+
+    console.log("[BCS-Inv] No location matched branch:", branchName, "in", locations.map(function (n) { return n.locationName; }));
     return 0;
   }
 
