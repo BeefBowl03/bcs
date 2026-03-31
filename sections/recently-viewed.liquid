@@ -105,7 +105,7 @@
             {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: search, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_2b34_forloop__index == nil %}{% assign locksmith_2b34_forloop__index = 1 %}{% assign locksmith_2b34_forloop__index0 = 0 %}{% else %}{% assign locksmith_2b34_forloop__index = locksmith_2b34_forloop__index | plus: 1 %}{% assign locksmith_2b34_forloop__index0 = locksmith_2b34_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_2b34_forloop__index == 1 %}{% assign locksmith_2b34_forloop__first = true %}{% else %}{% assign locksmith_2b34_forloop__first = false %}{% endif %}{% if locksmith_2b34_forloop__index == locksmith_2b34_forloop__size %}{% assign locksmith_2b34_forloop__last = true %}{% else %}{% assign locksmith_2b34_forloop__last = false %}{% endif %}{% assign locksmith_2b34_forloop__rindex = locksmith_2b34_forloop__size | minus: locksmith_2b34_forloop__index | minus: 1 %}{% assign locksmith_2b34_forloop__rindex0 = locksmith_2b34_forloop__size | minus: locksmith_2b34_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
           {%- comment %}</locksmith:ea78>{% endcomment -%}
           <li{% if carousel %} class="slider__item"{% endif %}{% if settings.animations_enabled != "disabled" %} data-cc-animate data-cc-animate-delay="{{ locksmith_2b34_forloop__index | times: 0.07 }}s"{% endif %}>
-            {% render 'product-card', product: product %}
+            {% render 'bcs-product-card', product: product %}
           </li>
         {%- endfor -%}
       </ul>

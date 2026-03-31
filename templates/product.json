@@ -191,7 +191,7 @@
       ],
       "name": "Featured collection",
       "settings": {
-        "title": "Featured Products",
+        "title": "You may also need",
         "heading_align": "text-start",
         "show_view_all": true,
         "collection": "frontpage",

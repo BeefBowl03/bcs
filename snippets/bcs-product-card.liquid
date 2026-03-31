@@ -1,0 +1,122 @@
+{%- liquid
+  assign variant       = product.selected_or_first_available_variant
+  assign product_url   = product.url
+  assign product_image = product.featured_image
+  assign short_desc    = product.metafields.custom['short-desc'] | default: product.title
+  assign supplier_part = product.metafields.custom['supplier-part-number'] | default: variant.sku | default: ''
+  assign in_stock      = product.available
+
+  assign price_cents         = variant.price | default: 0
+  assign compare_price_cents = variant.compare_at_price | default: 0
+  assign price_dollars         = price_cents | divided_by: 100.0
+  assign compare_price_dollars = compare_price_cents | divided_by: 100.0
+
+  assign is_restricted = false
+  if product.metafields.custom['restricted-item'] == true
+    assign is_restricted = true
+  endif
+
+  assign label_badge = ''
+  for tag in product.tags
+    if tag contains 'label:'
+      assign label_badge = tag | remove_first: 'label:'
+      break
+    endif
+  endfor
+
+  assign display_badge = label_badge
+  if is_restricted
+    assign display_badge = 'Restricted Product'
+  endif
+
+  assign is_logged_in = false
+  if customer
+    assign is_logged_in = true
+  endif
+
+  assign has_discount = false
+  if is_logged_in == false and compare_price_cents > 0 and compare_price_cents > price_cents
+    assign has_discount = true
+  endif
+-%}
+
+<div class="{% if is_restricted %}bcs-card bcs-card--restricted{% else %}bcs-card{% endif %}">
+  {%- if display_badge != blank -%}
+    <span class="{% if is_restricted %}bcs-card__label-badge bcs-card__label-badge--restricted{% else %}bcs-card__label-badge{% endif %}">{{ display_badge | escape }}</span>
+  {%- endif -%}
+
+  <a href="{{ product_url }}" class="bcs-card__img-wrap">
+    {%- if product_image -%}
+      <img src="{{ product_image | image_url: width: 400 }}" alt="{{ short_desc | escape }}" loading="lazy" />
+    {%- else -%}
+      <div class="bcs-card__no-img" aria-hidden="true"></div>
+    {%- endif -%}
+  </a>
+
+  <div class="bcs-card__info">
+    <h3 class="bcs-card__title bcs-product">
+      <a href="{{ product_url }}">{{ short_desc | escape }}</a>
+    </h3>
+    <div class="bcs-card__meta-group">
+      {%- if product.vendor != blank -%}
+        <p class="bcs-card__meta bcs-card__meta--brand">Brand: {{ product.vendor | escape }}</p>
+      {%- endif -%}
+      {%- if supplier_part != blank -%}
+        <p class="bcs-card__meta bcs-card__meta--sku"><strong>SKU:</strong> {{ supplier_part | escape }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="bcs-card__bottom">
+    <div class="bcs-card__stock-section"
+         data-bcs-stock
+         data-bcs-sku="{{ variant.sku | default: '' | escape }}"
+         data-bcs-handle="{{ product.handle }}"
+         data-bcs-available="{{ in_stock }}"
+         data-bcs-shopify-qty="{{ variant.inventory_quantity | default: '' }}"
+         data-bcs-variant-id="{{ variant.id }}">
+      <div class="bcs-card__stock bcs-card__stock--green" data-bcs-pickup-row style="display:none">
+        <span class="bcs-card__dot" data-bcs-pickup-dot></span>
+        <span class="bcs-card__stock-label" data-bcs-pickup-label>Pickup</span>
+        <strong class="bcs-card__stock-qty" data-bcs-pickup-qty></strong>
+      </div>
+      <div class="bcs-card__stock bcs-card__stock--green" data-bcs-ship-row>
+        <span class="bcs-card__dot" data-bcs-ship-dot></span>
+        <span class="bcs-card__stock-label">Ready to ship:</span>
+        <strong class="bcs-card__stock-qty" data-bcs-ship-qty></strong>
+      </div>
+    </div>
+
+    <div class="bcs-card__footer">
+      {%- if is_restricted -%}
+        <div class="bcs-card__restricted-notice">
+          <span class="bcs-card__restricted-notice-icon">⊘</span>
+          <span>Account approval required to view pricing and purchase this product</span>
+        </div>
+      {%- else -%}
+        <div class="bcs-qty" data-id="{{ variant.id }}">
+          <button type="button" data-bcs-qty-delta="-1" aria-label="Decrease quantity">-</button>
+          <span class="bcs-qty__value" aria-hidden="true">1</span>
+          <input type="hidden" value="1" class="bcs-qty__input" />
+          <button type="button" data-bcs-qty-delta="1" aria-label="Increase quantity">+</button>
+        </div>
+        <div class="bcs-card__price{% if is_logged_in %} bcs-price-loading{% endif %}"
+             data-bcs-unit-price="{{ price_dollars }}"
+             data-bcs-compare-price="{{ compare_price_dollars }}">
+          {%- if has_discount -%}
+            <span class="bcs-card__compare-price" data-bcs-compare-display>{{ compare_price_cents | money }}</span>
+          {%- endif -%}
+          <span class="bcs-card__price-value" data-bcs-price-display>
+            {%- if is_logged_in -%}---{%- else -%}{{ price_cents | money }}{%- endif -%}
+          </span>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if is_restricted -%}
+      <a href="/pages/contact" class="bcs-atc bcs-atc--request">Request Access</a>
+    {%- else -%}
+      <button type="button" class="bcs-atc" data-variant-id="{{ variant.id }}" data-bcs-add-to-cart>Add to cart</button>
+    {%- endif -%}
+  </div>
+</div>

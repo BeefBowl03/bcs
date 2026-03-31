@@ -2731,7 +2731,7 @@ body:has(.ais-page) custom-pagination.main-products-grid {
   display: block !important;
   width: 100% !important;
   box-sizing: border-box !important;
-  padding: 8px 6px !important;
+  padding: 12px 6px !important;
   border: none !important;
   border-radius: 8px !important;
   background: #2478CC !important;
@@ -2744,7 +2744,7 @@ body:has(.ais-page) custom-pagination.main-products-grid {
   transition: background-color 0.15s ease !important;
   flex-shrink: 0 !important;
   line-height: normal !important;
-  margin-top: 8px !important;
+  
 }
 
 .bcs-atc--request:hover {
@@ -2764,7 +2764,7 @@ body:has(.ais-page) custom-pagination.main-products-grid {
 
 @media (max-width: 768px) {
   .bcs-atc--request {
-    padding: 8px 4px !important;
+    padding: 12px 4px !important;
     margin-top: 6px !important;
   }
 }
@@ -2785,15 +2785,15 @@ body:has(.ais-page) custom-pagination.main-products-grid {
   grid-column: 1 / -1;
   width: 100%;
   box-sizing: border-box;
-  margin-top: 10px;
-  padding: 16px 16px;
+  
+  padding: 0 16px;
   background: #FCEBEB;
   border: 1px solid #FFD7D9;
   border-radius: 4px;
   font-size: 10px !important;
   color: #555;
   line-height: 1.3;
-  margin-bottom: 8px;
+  
 }
 
 .bcs-card__restricted-notice-icon {
@@ -2807,7 +2807,7 @@ body:has(.ais-page) custom-pagination.main-products-grid {
 .bcs-card__restricted-notice span:not(.bcs-card__restricted-notice-icon) {
   font-size: 11px !important;
   line-height: 1.3;
-  padding: 8px 0 8px 2px;
+  padding: 3px 0 3px 2px;
 }
 
 /* "Request Access" button — same look as .bcs-atc */

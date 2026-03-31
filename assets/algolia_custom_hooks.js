@@ -104,7 +104,7 @@ document.addEventListener("algolia.hooks.initialize", function () {
 
       // Product URL
       var url = hit.handle ? "/products/" + hit.handle : "#";
-      var shortDesc = (hit.meta && hit.meta.custom && hit.meta.custom["short-desc"]) || buildDisplayTitle(hit);
+      var shortDesc = (hit.meta && hit.meta.custom && hit.meta.custom["short-desc"]) || hit.title || "";
       var supplierPart = (hit.meta && hit.meta.custom && hit.meta.custom["supplier-part-number"]) || hit.sku || "";
 
       // Stock status
@@ -252,7 +252,7 @@ document.addEventListener("algolia.hooks.initialize", function () {
       var hasDiscount = !isLoggedIn && comparePrice > 0 && comparePrice > price;
 
       var url = hit.handle ? "/products/" + hit.handle : "#";
-      var shortDesc = (hit.meta && hit.meta.custom && hit.meta.custom["short-desc"]) || buildDisplayTitle(hit);
+      var shortDesc = (hit.meta && hit.meta.custom && hit.meta.custom["short-desc"]) || hit.title || "";
       var supplierPart = (hit.meta && hit.meta.custom && hit.meta.custom["supplier-part-number"]) || hit.sku || "";
       var minusSign = "-";
       var plusSign = "+";
