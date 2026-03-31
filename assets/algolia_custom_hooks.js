@@ -371,7 +371,41 @@ document.addEventListener("algolia.hooks.initialize", function () {
     }
   );
 
-  // 6. Autocomplete: hits per page + Query Suggestions via built-in factory
+  // 6. Direct-to-PDP redirect on exact match (title, SKU, supplier-part-number)
+  // ---------------------------------------------------------------
+  algoliaShopify.hooks.registerHook(
+    "beforeInstantSearchTransformItems",
+    function (items) {
+      if (_bcsRedirected || !items || items.length === 0) return items;
+      var params = new URLSearchParams(location.search);
+      var q = (params.get("q") || "").trim().toLowerCase();
+      if (!q || q.length < 3) return items;
+
+      var hit = items[0];
+      var title = (hit.title || "").toLowerCase();
+      var sku = (hit.sku || "").toLowerCase();
+      var supplierPart = ((hit.meta && hit.meta.custom && hit.meta.custom["supplier-part-number"]) || "").toLowerCase();
+      var handle = (hit.handle || "").toLowerCase();
+      var stripped = q.replace(/[\s\-_]+/g, "");
+
+      var isExact = (
+        (title && (title === q || title === stripped)) ||
+        (supplierPart && (supplierPart === q || supplierPart === stripped)) ||
+        (sku && (sku === q || sku === stripped)) ||
+        (handle && (handle === q || handle === stripped)) ||
+        (items.length === 1 && title.indexOf(q) !== -1)
+      );
+
+      if (isExact && hit.handle) {
+        _bcsRedirected = true;
+        console.log("[BCS] Exact match redirect:", q, "→", hit.handle);
+        window.location.replace("/products/" + hit.handle);
+      }
+      return items;
+    }
+  );
+
+  // 7. Autocomplete: hits per page + Query Suggestions via built-in factory
   // ---------------------------------------------------------------
   algoliaShopify.hooks.registerHook(
     "beforeAutocompleteOptions",
@@ -788,44 +822,10 @@ function extractQtyFromTaggedData(source, keyPattern) {
 // Direct-to-PDP redirect for high-confidence exact matches
 // On the search results page, if the query exactly matches a product's
 // title, supplier-part-number, or SKU, redirect straight to the PDP
-// instead of showing search results. Only fires on initial page load.
+// instead of showing search results. Only fires on initial page load
+// via beforeInstantSearchTransformItems (documented Algolia hook).
 // =================================================================
-(function () {
-  if (!/[?&]q=/.test(location.search)) return;
-  var redirected = false;
-
-  document.addEventListener("algolia.hooks.initialize", function () {
-    algoliaShopify.hooks.registerHook(
-      "afterInstantSearchSearchResult",
-      function (results) {
-        if (redirected || !results || !results.hits || results.hits.length === 0) return;
-        var q = (results.query || "").trim().toLowerCase();
-        if (!q || q.length < 3) return;
-
-        var hit = results.hits[0];
-        var title = (hit.title || "").toLowerCase();
-        var sku = (hit.sku || "").toLowerCase();
-        var supplierPart = ((hit.meta && hit.meta.custom && hit.meta.custom["supplier-part-number"]) || "").toLowerCase();
-        var handle = (hit.handle || "").toLowerCase();
-        var stripped = q.replace(/[\s\-_]+/g, "");
-
-        var isExact = (
-          (title && (title === q || title === stripped)) ||
-          (supplierPart && (supplierPart === q || supplierPart === stripped)) ||
-          (sku && (sku === q || sku === stripped)) ||
-          (handle && (handle === q || handle === stripped)) ||
-          (results.nbHits === 1 && title.indexOf(q) !== -1)
-        );
-
-        if (isExact && hit.handle) {
-          redirected = true;
-          console.log("[BCS] Exact match redirect:", q, "→", hit.handle);
-          window.location.replace("/products/" + hit.handle);
-        }
-      }
-    );
-  });
-})();
+var _bcsRedirected = false;
 
 // =================================================================
 // Shopify Inventory for Algolia product cards
