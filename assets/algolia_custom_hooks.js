@@ -57,21 +57,28 @@ document.addEventListener("algolia.hooks.initialize", function () {
   //    Uses searchClient directly — fires before InstantSearch renders.
   // ---------------------------------------------------------------
   (function () {
+    console.error("[BCS-Redirect] IIFE entered");
+    console.error("[BCS-Redirect] pending:", document.documentElement.classList.contains('bcs-search-pending'));
+    console.error("[BCS-Redirect] algoliaShopify keys:", Object.keys(window.algoliaShopify || {}));
     if (!document.documentElement.classList.contains('bcs-search-pending')) return;
     var params = new URLSearchParams(location.search);
     var q = (params.get("q") || "").trim();
+    console.error("[BCS-Redirect] q:", q);
     if (!q || q.length < 3) return;
     var ql = q.toLowerCase();
     var stripped = ql.replace(/[\s\-_]+/g, "");
     var client = window.algoliaShopify && algoliaShopify.searchClient;
+    console.error("[BCS-Redirect] client:", !!client);
     if (!client) return;
     var cfg = algoliaShopify.config || {};
     var indexName = (cfg.index_prefix || "") + "products";
+    console.error("[BCS-Redirect] indexName:", indexName, "config keys:", Object.keys(cfg));
 
     client.search([{ indexName: indexName, query: q, params: { hitsPerPage: 1 } }])
       .then(function (resp) {
+        console.error("[BCS-Redirect] resp:", JSON.stringify(resp).substring(0, 500));
         var hits = resp && resp.results && resp.results[0] && resp.results[0].hits;
-        if (!hits || hits.length === 0) return;
+        if (!hits || hits.length === 0) { console.error("[BCS-Redirect] no hits"); return; }
         var hit = hits[0];
         var title = (hit.title || "").toLowerCase();
         var sku = (hit.sku || "").toLowerCase();
@@ -83,11 +90,12 @@ document.addEventListener("algolia.hooks.initialize", function () {
           (sku && (sku === ql || sku === stripped || sku.replace(/^[a-z]+-/i, "") === stripped)) ||
           (handle && (handle === ql || handle === stripped))
         );
+        console.error("[BCS-Redirect] title=" + title + " sku=" + sku + " part=" + part + " handle=" + handle + " isExact=" + isExact);
         if (isExact && hit.handle) {
           window.location.replace("/products/" + hit.handle);
         }
       })
-      .catch(function () { /* non-blocking — search page renders normally */ });
+      .catch(function (err) { console.error("[BCS-Redirect] error:", err); });
   })();
 
   // ---------------------------------------------------------------
