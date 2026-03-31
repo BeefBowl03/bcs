@@ -22,22 +22,18 @@ var BCS_REQUEST_ACCESS_URL = "/pages/contact";
 function bcsIsRestricted(hit) {
   var classId = hit.meta && hit.meta.custom && hit.meta.custom["restricted-class-id"];
   if (!classId) {
-    console.debug("[BCS-Restrict]", hit.handle || hit.objectID, "— no restricted-class-id → unrestricted");
     return false;
   }
   var customer = window.bcsCustomer;
   if (!customer || !Array.isArray(customer.tags)) {
-    console.debug("[BCS-Restrict]", hit.handle || hit.objectID, "— classId:", classId, "but no customer/tags → restricted");
     return true;
   }
   var needle = String(classId).trim().toLowerCase();
   for (var i = 0; i < customer.tags.length; i++) {
     if (String(customer.tags[i]).trim().toLowerCase() === needle) {
-      console.debug("[BCS-Restrict]", hit.handle || hit.objectID, "— classId:", classId, "matched tag:", customer.tags[i], "→ unrestricted");
       return false;
     }
   }
-  console.debug("[BCS-Restrict]", hit.handle || hit.objectID, "— classId:", classId, "no match in tags:", customer.tags, "→ restricted");
   return true;
 }
 
@@ -49,13 +45,6 @@ document.addEventListener("algolia.hooks.initialize", function () {
   algoliaShopify.hooks.registerHook(
     "beforeInstantSearchProductTemplate",
     function (_defaultTemplate, hit, html) {
-      console.debug("[BCS-Card:IS]", hit.handle, {
-        price: hit.price, compare_at_price: hit.compare_at_price,
-        inventory_quantity: hit.inventory_quantity, inventory_available: hit.inventory_available,
-        restricted_class_id: hit.meta && hit.meta.custom && hit.meta.custom["restricted-class-id"],
-        objectID: hit.objectID, __queryID: hit.__queryID
-      });
-
       // Image
       var image = hit.image || hit.product_image || "";
       if (image && image.indexOf("//") === 0) image = "https:" + image;
@@ -216,13 +205,6 @@ document.addEventListener("algolia.hooks.initialize", function () {
       var hit = params.item;
       var html = params.html;
 
-      console.debug("[BCS-Card:AC]", hit.handle, {
-        price: hit.price, compare_at_price: hit.compare_at_price,
-        inventory_quantity: hit.inventory_quantity, inventory_available: hit.inventory_available,
-        restricted_class_id: hit.meta && hit.meta.custom && hit.meta.custom["restricted-class-id"],
-        objectID: hit.objectID, __queryID: hit.__queryID
-      });
-
       var image = hit.image || hit.product_image || "";
       if (image && image.indexOf("//") === 0) image = "https:" + image;
 
@@ -376,7 +358,7 @@ document.addEventListener("algolia.hooks.initialize", function () {
   algoliaShopify.hooks.registerHook(
     "beforeInstantSearchTransformItems",
     function (items) {
-      if (_bcsRedirected || !items || items.length === 0) return items;
+      if (_bcsRedirected || !items || items.length === 0 || !items[0]) return items;
       var params = new URLSearchParams(location.search);
       var q = (params.get("q") || "").trim().toLowerCase();
       if (!q || q.length < 3) return items;
@@ -398,7 +380,6 @@ document.addEventListener("algolia.hooks.initialize", function () {
 
       if (isExact && hit.handle) {
         _bcsRedirected = true;
-        console.log("[BCS] Exact match redirect:", q, "→", hit.handle);
         window.location.replace("/products/" + hit.handle);
       }
       return items;
@@ -468,9 +449,6 @@ document.addEventListener("algolia.hooks.initialize", function () {
           }
         });
         options.plugins.push(qsPlugin);
-        console.log("[BCS] Query Suggestions plugin added via createQuerySuggestionsPlugin");
-      } else {
-        console.warn("[BCS] createQuerySuggestionsPlugin not available:", Object.keys(externals));
       }
 
       return options;
@@ -484,7 +462,6 @@ document.addEventListener("algolia.hooks.initialize", function () {
     "beforeAutocompleteMainTemplate",
     function (_defaultTemplate, templateOptions, elements) {
       var html = templateOptions.html;
-      console.log("[BCS] beforeAutocompleteMainTemplate elements:", Object.keys(elements || {}));
 
       return html`
         <div class="aa-PanelLayout aa-Panel--scrollable">
@@ -498,6 +475,49 @@ document.addEventListener("algolia.hooks.initialize", function () {
             </div>
           </div>
         </div>
+      `;
+    }
+  );
+
+  // ---------------------------------------------------------------
+  // 8. Algolia Recommend — simplified product card
+  // ---------------------------------------------------------------
+  algoliaShopify.hooks.registerHook(
+    "beforeRecommendHitTemplate",
+    function (_defaultTemplate, html, item) {
+      var image = item.image || item.product_image || "";
+      if (image && image.indexOf("//") === 0) image = "https:" + image;
+
+      var url = item.handle ? "/products/" + item.handle : "#";
+      var title = item.title || "Untitled";
+      var supplierPart = (item.meta && item.meta.custom && item.meta.custom["supplier-part-number"]) || item.sku || "";
+
+      var isLoggedIn = !!window.bcsCustomer;
+      var price = parseFloat(item.price) || 0;
+      var comparePrice = parseFloat(item.compare_at_price) || 0;
+      var priceStr = isLoggedIn ? "---" : "$" + price.toFixed(2);
+      var hasDiscount = !isLoggedIn && comparePrice > 0 && comparePrice > price;
+
+      return html`
+        <a href="${url}" class="bcs-rec-card">
+          <div class="bcs-rec-card__img-wrap">
+            ${image
+              ? html`<img src="${image}" alt="${title}" loading="lazy" />`
+              : html`<div class="bcs-card__no-img" aria-hidden="true"></div>`
+            }
+          </div>
+          <div class="bcs-rec-card__info">
+            <p class="bcs-rec-card__title">${title}</p>
+            ${supplierPart ? html`<p class="bcs-rec-card__sku">${supplierPart}</p>` : ""}
+            <div class="bcs-rec-card__price">
+              ${hasDiscount
+                ? html`<span class="bcs-rec-card__compare-price">$${comparePrice.toFixed(2)}</span> `
+                : ""
+              }
+              <span class="bcs-rec-card__current-price">${priceStr}</span>
+            </div>
+          </div>
+        </a>
       `;
     }
   );
@@ -834,8 +854,6 @@ var _bcsRedirected = false;
 // cards that carry data-bcs-stock + data-bcs-sku + data-bcs-variant-id.
 // =================================================================
 (function () {
-  console.log("[BCS-Inv] IIFE starting");
-  console.info("[BCS-Inv] Inventory hook loaded");
   var STOREFRONT_TOKENS = {
     "www.building-controls.com":     "2df441e871f9fa35f908d4001ca03977",
     "building-controls.com":         "2df441e871f9fa35f908d4001ca03977",
@@ -845,7 +863,6 @@ var _bcsRedirected = false;
   };
   var STOREFRONT_TOKEN = STOREFRONT_TOKENS[location.hostname] || STOREFRONT_TOKENS["www.building-controls.com"];
   var STOREFRONT_ENDPOINT = location.origin + "/api/2024-10/graphql.json";
-  console.info("[BCS-Inv] Shopify Storefront endpoint:", STOREFRONT_ENDPOINT);
 
   // Promise cache for Storefront fetches: key is "{handle}::{sku}".
   var _storefrontCache = {};
@@ -863,7 +880,6 @@ var _bcsRedirected = false;
       if (!parsed.city && !parsed.name && !parsed.shopify) return null;
       var shopifyId = parsed.shopify || parsed.shopifyId || "";
       if (shopifyId) parsed.shopifyLocationId = String(shopifyId).trim();
-      console.log("[BCS-Inv] getBranchInfo:", { city: parsed.city, name: parsed.name, shopifyLocationId: parsed.shopifyLocationId || "(none)" });
       return parsed;
     } catch (e) { /* ignore */ }
     return null;
@@ -933,9 +949,6 @@ var _bcsRedirected = false;
               quantityAvailable: n.quantityAvailable || 0
             };
           });
-          console.log("[BCS-Inv]", handle, "sku:", sku || "(none)", "variantSku:", variant && variant.sku ? variant.sku : "(none)",
-            "totalQty:", totalQty, "locations:", locations.length,
-            locations.map(function (n) { return n.locationName + ":" + n.quantityAvailable; }));
           return { totalQty: totalQty, locations: locations };
         })
         .catch(function (err) {
@@ -959,7 +972,6 @@ var _bcsRedirected = false;
     if (!locations || locations.length === 0) return 0;
     var branchName = (branch && (branch.name || branch.city)) || "";
     if (!branchName) {
-      console.warn("[BCS-Inv] No branch name — cannot match pickup location");
       return 0;
     }
 
@@ -972,7 +984,6 @@ var _bcsRedirected = false;
       if (locName && namesToMatch.indexOf(locName) !== -1) {
         var qty = Number(node.quantityAvailable || 0);
         if (Number.isNaN(qty) || qty < 0) qty = 0;
-        console.log("[BCS-Inv] Matched location by name:", node.locationName, "qty:", qty);
         return qty;
       }
     }
@@ -986,13 +997,11 @@ var _bcsRedirected = false;
         if (nodeLocId && (nodeLocId === shopifyId || nodeLocId.endsWith("/" + shopifyId))) {
           var q = Number(n.quantityAvailable || 0);
           if (Number.isNaN(q) || q < 0) q = 0;
-          console.log("[BCS-Inv] Matched location by ID:", n.locationName, "id:", nodeLocId, "qty:", q);
           return q;
         }
       }
     }
 
-    console.log("[BCS-Inv] No location matched branch:", branchName, "in", locations.map(function (n) { return n.locationName; }));
     return 0;
   }
 
@@ -1078,27 +1087,21 @@ var _bcsRedirected = false;
   function processCards() {
     var branch = getBranchInfo();
     var cards = document.querySelectorAll("[data-bcs-stock][data-bcs-sku]:not([data-bcs-inv-fetched])");
-    console.log("[BCS-Inv] processCards: found", cards.length, "cards, branch:", branch ? (branch.city || branch.name) : "none");
     if (cards.length === 0) return;
 
     // Failsafe: if cards rendered but bcs-search-pending is still on body, remove it
     if (document.body.classList.contains('bcs-search-pending')) {
-      console.log("[BCS-Inv] Failsafe: removing bcs-search-pending (cards already in DOM)");
       document.body.classList.remove('bcs-search-pending');
     }
 
     if (!branch) {
       var fallbackCity = getZipFallbackCity();
       if (fallbackCity && fallbackCity.toLowerCase() !== "ecommerce") {
-        console.log("[BCS-Inv] No branch selected, using zip fallback city:", fallbackCity);
         branch = { city: fallbackCity, name: fallbackCity };
-      } else if (fallbackCity) {
-        console.log("[BCS-Inv] eCommerce branch — showing national inventory only");
       }
     }
 
     var branchCity = branch ? (branch.city || branch.name || "") : "";
-    console.log("[BCS-Inv] Processing", cards.length, "cards, branch:", branchCity || "(none)", "shopifyId:", (branch && branch.shopifyLocationId) || "(none)");
 
     cards.forEach(function (stockSection) {
       var sku = stockSection.getAttribute("data-bcs-sku") || "";
@@ -1117,7 +1120,6 @@ var _bcsRedirected = false;
             applyInventoryData(stockSection, null, branch);
             return;
           }
-          console.log("[BCS-Inv] handle:", handle, "totalQty:", result.totalQty, "locations:", result.locations.length);
           applyInventoryData(stockSection, result, branch);
         })
         .catch(function (err) {
@@ -1150,7 +1152,6 @@ var _bcsRedirected = false;
     var target = document.body;
     if (target) {
       observer.observe(target, { childList: true, subtree: true });
-      console.log("[BCS-Inv] Observer attached to document.body");
     }
     processCards();
   }
@@ -1218,11 +1219,8 @@ var _bcsRedirected = false;
 (function () {
   // Only run if a customer is logged in (injected by theme.liquid)
   if (!window.bcsCustomer) {
-    console.log('[BCS-Price] Guest session — using Algolia indexed prices.');
     return;
   }
-
-  console.log('[BCS-Price] Customer logged in:', window.bcsCustomer.email, '— will fetch catalog prices.');
 
   // Cache: handle -> Promise<{ price, compare }>
   var _priceCache = {};
@@ -1237,15 +1235,11 @@ var _bcsRedirected = false;
             price: (parseFloat(parts[0]) || 0) / 100,
             compare: (parseFloat(parts[1]) || 0) / 100
           };
-          console.log('[BCS-Price] Fetched:', handle, '→ $' + result.price.toFixed(2) + (result.compare > result.price ? ' (compare: $' + result.compare.toFixed(2) + ')' : '') + ' [cached]');
           return result;
         })
         .catch(function (err) {
-          console.warn('[BCS-Price] Failed to fetch price for:', handle, err);
           return null;
         });
-    } else {
-      console.log('[BCS-Price] Cache hit:', handle);
     }
     return _priceCache[handle];
   }
@@ -1254,7 +1248,6 @@ var _bcsRedirected = false;
     var priceWrap = card.querySelector('[data-bcs-unit-price]');
     if (!priceWrap) return;
 
-    var oldPrice = parseFloat(priceWrap.getAttribute('data-bcs-unit-price')) || 0;
     priceWrap.setAttribute('data-bcs-unit-price', price);
     priceWrap.setAttribute('data-bcs-compare-price', compare);
 
@@ -1281,20 +1274,12 @@ var _bcsRedirected = false;
     }
 
     priceWrap.classList.remove('bcs-price-loading');
-
-    if (oldPrice !== price) {
-      console.log('[BCS-Price] Applied catalog price — was: $' + oldPrice.toFixed(2) + ' → now: $' + price.toFixed(2));
-    } else {
-      console.log('[BCS-Price] Catalog price matches Algolia index ($' + price.toFixed(2) + ') — no change.');
-    }
   }
 
   function processCatalogPrices() {
     // handle lives on the stock-section div; walk up to the card
     var stockSections = document.querySelectorAll('[data-bcs-stock][data-bcs-handle]');
     if (stockSections.length === 0) return;
-
-    console.log('[BCS-Price] Processing', stockSections.length, 'card(s)...');
 
     stockSections.forEach(function (section) {
       var handle = section.getAttribute('data-bcs-handle');
