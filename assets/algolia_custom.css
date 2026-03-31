@@ -3,13 +3,13 @@
    B2B Industrial Product Catalog - Polished UI
    ========================================================================== */
 
-/* Hide search content until Algolia fully renders results,
-   preventing flash of empty/default content on page refresh with ?q= */
-body.bcs-search-pending #main-content {
+/* Critical hiding rule is inlined in <head> of theme.liquid for zero-FOUC.
+   This external rule is a fallback and adds the reveal transition. */
+.bcs-search-pending #main-content {
   opacity: 0 !important;
   pointer-events: none;
 }
-body.bcs-search-revealed #main-content {
+.bcs-search-revealed #main-content {
   transition: opacity 0.15s ease;
 }
 

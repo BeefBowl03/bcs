@@ -312,71 +312,56 @@ document.addEventListener("algolia.hooks.initialize", function () {
     function (options) {
       options.hitsPerPage = 24;
 
-      // Prevent flash of empty content on page refresh when URL has ?q=
-      // The Algolia routing reads the URL on the 2nd render cycle; we hide
-      // results until Algolia populates them, then reveal via class removal.
-      if (document.body.classList.contains('bcs-search-pending')) {
+      // Prevent flash of empty content on page refresh when URL has ?q=.
+      // Inline <head> style sets opacity:0 on #main-content via .bcs-search-pending
+      // on <html>. We reveal after Algolia returns results. If the top hit is an
+      // exact match for the query, redirect to its PDP without ever revealing.
+      if (document.documentElement.classList.contains('bcs-search-pending')) {
         var origRender = options.searchFunction;
         var revealed = false;
+        var redirectChecked = false;
 
         var _revealSearch = function () {
           if (revealed) return;
           revealed = true;
-          document.body.classList.add('bcs-search-revealed');
-          document.body.classList.remove('bcs-search-pending');
+          document.documentElement.classList.add('bcs-search-revealed');
+          document.documentElement.classList.remove('bcs-search-pending');
         };
 
-        // Check first card for exact-match redirect before revealing.
-        // Returns true if redirecting (caller should NOT reveal).
-        var _tryRedirectBeforeReveal = function () {
-          var params = new URLSearchParams(location.search);
-          var q = (params.get("q") || "").trim().toLowerCase();
-          if (!q || q.length < 3) return false;
-          var card = document.querySelector(".bcs-card[data-bcs-object-id]");
-          if (!card) return false;
-          var el = card.querySelector("[data-bcs-sku]");
-          var sku = el ? (el.getAttribute("data-bcs-sku") || "").toLowerCase() : "";
-          el = card.querySelector("[data-bcs-handle]");
-          var handle = el ? (el.getAttribute("data-bcs-handle") || "").toLowerCase() : "";
-          var titleEl = card.querySelector(".bcs-card__title a");
-          var title = titleEl ? (titleEl.textContent || "").trim().toLowerCase() : "";
-          var href = titleEl ? titleEl.getAttribute("href") || "" : "";
-          var stripped = q.replace(/[\s\-_]+/g, "");
-          var isExact = (
-            (title && (title === q || title === stripped)) ||
-            (sku && (sku === q || sku === stripped || sku.replace(/^[a-z]+-/i, "") === stripped)) ||
-            (handle && (handle === q || handle === stripped))
-          );
-          if (isExact && href) {
-            window.location.replace(href);
-            return true;
-          }
-          return false;
-        };
-
-        // Max failsafe — always reveal after 5s
         setTimeout(_revealSearch, 5000);
 
         options.searchFunction = function (helper) {
-          if (!revealed && helper.state.query) {
-            setTimeout(function () {
-              var hits = document.querySelectorAll('.bcs-card[data-bcs-object-id]');
-              if (hits.length > 0) {
-                if (!_tryRedirectBeforeReveal()) _revealSearch();
+          // On the first search that has a query, attach a one-time result
+          // listener that fires BEFORE widget rendering. Check for exact
+          // match redirect there; reveal only if not redirecting.
+          if (!redirectChecked && helper.state.query) {
+            redirectChecked = true;
+            var params = new URLSearchParams(location.search);
+            var q = (params.get("q") || "").trim().toLowerCase();
+            var stripped = q ? q.replace(/[\s\-_]+/g, "") : "";
+
+            helper.on("result", function onResult(event) {
+              helper.removeListener("result", onResult);
+              if (revealed || !q || q.length < 3) { _revealSearch(); return; }
+              var hits = (event && event.results && event.results.hits) || [];
+              if (hits.length === 0) { _revealSearch(); return; }
+              var hit = hits[0];
+              var title = (hit.title || "").toLowerCase();
+              var sku = (hit.sku || "").toLowerCase();
+              var part = ((hit.meta && hit.meta.custom && hit.meta.custom["supplier-part-number"]) || "").toLowerCase();
+              var handle = (hit.handle || "").toLowerCase();
+              var isExact = (
+                (title && (title === q || title === stripped)) ||
+                (part && (part === q || part === stripped)) ||
+                (sku && (sku === q || sku === stripped || sku.replace(/^[a-z]+-/i, "") === stripped)) ||
+                (handle && (handle === q || handle === stripped))
+              );
+              if (isExact && hit.handle) {
+                window.location.replace("/products/" + hit.handle);
                 return;
               }
-              var obs = new MutationObserver(function () {
-                var h = document.querySelectorAll('.bcs-card[data-bcs-object-id]');
-                if (h.length > 0) {
-                  obs.disconnect();
-                  if (!_tryRedirectBeforeReveal()) _revealSearch();
-                }
-              });
-              var block = document.querySelector('.ais-block') || document.getElementById('main-content');
-              if (block) obs.observe(block, { childList: true, subtree: true });
-              else _revealSearch();
-              setTimeout(function () { obs.disconnect(); _revealSearch(); }, 4000);
-            }, 0);
+              _revealSearch();
+            });
           }
           if (origRender) return origRender(helper);
           helper.search();
@@ -1100,9 +1085,8 @@ function extractQtyFromTaggedData(source, keyPattern) {
     var cards = document.querySelectorAll("[data-bcs-stock][data-bcs-sku]:not([data-bcs-inv-fetched])");
     if (cards.length === 0) return;
 
-    // Failsafe: if cards rendered but bcs-search-pending is still on body, remove it
-    if (document.body.classList.contains('bcs-search-pending')) {
-      document.body.classList.remove('bcs-search-pending');
+    if (document.documentElement.classList.contains('bcs-search-pending')) {
+      document.documentElement.classList.remove('bcs-search-pending');
     }
 
     if (!branch) {

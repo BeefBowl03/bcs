@@ -331,6 +331,8 @@
         {{- settings.custom_html_head -}}
         <!-- CC Custom Head End -->
     {%- endif -%}
+    <script>if(/[?&]q=/.test(location.search))document.documentElement.classList.add('bcs-search-pending');</script>
+    <style>.bcs-search-pending #main-content{opacity:0!important;pointer-events:none}</style>
 </head>
 
 <body{% if settings.animations_enabled != "disabled" %} class="cc-animate-enabled"{% endif %}>
@@ -507,7 +509,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 {% render 'zip-code-modal', context: 'entry' %}
 {% render 'klaviyo-cart-tracker' %}
 {{ 'algolia_custom.css' | asset_url | stylesheet_tag }}
-<script>if(/[?&]q=/.test(location.search))document.body.classList.add('bcs-search-pending');</script>
+<script>/* bcs-search-pending now set in <head> on documentElement */</script>
 <script>window.bcsCustomer = {{ customer | json | default: 'null' }};</script>
 <script src="{{ 'algolia_custom_hooks.js' | asset_url }}" defer="defer"></script>
 
